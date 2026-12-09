@@ -11,6 +11,12 @@ Ogni risorsa presenta il sistema da esplorare, il modello che lo descrive e alcu
 
 ## Risorse disponibili
 
+### [Logica booleana e mappe di Karnaugh](logica-booleana.qmd)
+
+Costruisci una funzione partendo da tutti 0 o da tutti 1, modifica una tabella oppure scrivi un’espressione. Segui i termini per passi, confronta forme canoniche e semplificate e raggruppa le celle della mappa automaticamente o a mano, anche con indifferenze X. Da due a quattro variabili.
+
+[Apri il laboratorio di logica →](logica-booleana.qmd){.btn .btn-primary}
+
 ### [Circuito RC — Due circuiti a confronto](rc.qmd)
 
 Esplora la **carica del condensatore** e il significato della **costante di tempo**. Confronta due circuiti, modifica resistenza e capacità e misura la tensione sul grafico.

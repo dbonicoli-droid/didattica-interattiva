@@ -245,6 +245,8 @@ website:
         - section: "Laboratorio"
           href: laboratori/index.qmd
           contents:
+            - href: laboratori/logica-booleana.qmd
+              text: Logica booleana e Karnaugh
             - href: laboratori/rc.qmd
               text: Circuito RC
             - href: laboratori/sinusoidi.qmd

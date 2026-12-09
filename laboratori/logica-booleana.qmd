@@ -1,0 +1,65 @@
+---
+title: "Logica booleana e mappe di Karnaugh"
+sidebar: risorse
+page-layout: full
+toc: true
+description: "Costruzione per termini, tabella di verità, forme canoniche e semplificazione automatica o manuale con indifferenze."
+---
+
+[← Indice del laboratorio](index.qmd)
+
+## Dalla tabella alla funzione, e viceversa
+
+Una funzione booleana associa a ogni combinazione degli ingressi un’uscita **0 oppure 1**. In questo laboratorio puoi costruirla per passi, scriverne l’espressione oppure partire dalla tabella di verità. La **mappa di Karnaugh** rappresenta le stesse righe in un ordine che aiuta a riconoscere le semplificazioni.
+
+Scegli da **due a quattro variabili**. Tabella, mappa e formule si aggiornano insieme.
+
+::: {.content-visible when-format="html"}
+{{< include _logica-app.html >}}
+:::
+
+[Apri l’app separatamente](/downloads/laboratori/logica/index.html){target="_blank"} · [Scarica l’app HTML per usarla offline](/downloads/laboratori/logica/index.html){download="logica-booleana.html"}
+
+## Quattro modi per esplorare
+
+- **Da tutti 0 — somma di prodotti (SOP):** ogni termine prodotto porta a 1 le righe in cui vale 1. Gli 1 già presenti restano 1: la somma è un OR, quindi $1+1=1$.
+- **Da tutti 1 — prodotto di somme (POS):** ogni fattore somma porta a 0 le righe in cui vale 0. Gli zeri già presenti restano 0.
+- **Tabella → funzione:** clicca le uscite per alternare 0, 1 e X. Ottieni le due forme canoniche e le due forme semplificate.
+- **Funzione → tabella:** scrivi un’espressione con AND, OR, NOT e parentesi; l’app ne calcola la tabella e la mappa.
+
+Nei primi due modi, **cliccare l’uscita di una riga aggiunge il termine completo**: un mintermine che vale 1 solo lì, oppure un maxtermine che vale 0 solo lì. Può non cambiare un’uscita già raggiunta da un termine precedente. Da tastiera o con i pulsanti dei letterali puoi inserire anche termini incompleti: per esempio $AB$, con tre variabili, interessa sia $ABC=110$ sia $ABC=111$.
+
+**Avanti** prima evidenzia il contributo di un termine e poi lo applica all’uscita. Usa **Indietro**, **Inizio** o **Riproduci/Pausa** per rivedere la costruzione; il tempo fra i passi è regolabile. Le etichette T identificano i termini, G i gruppi, r gli indici delle righe.
+
+### Scrivere le negazioni
+
+Puoi scrivere `AB` oppure `A*B` per il prodotto, `A+B` per la somma, `!A` oppure `A'` per la negazione. Le formule mostrate usano la barra sopra ciò che viene negato. Per esempio `!(A+B)` nega **l’intera somma**, mentre `!A+!B` somma le due variabili negate.
+
+## Indifferenze e raggruppamenti
+
+Una **X** indica che, per quella combinazione degli ingressi, non è richiesto un particolare valore dell’uscita. Non è un terzo valore logico: nella semplificazione la si può trattare come 0 o come 1. Non è necessario includere tutte le X nei gruppi.
+
+La mappa propone automaticamente una copertura minima. Puoi scegliere se raggruppare **gli 1 per la SOP** oppure **gli 0 per la POS**. Attiva **Raggruppamento manuale**, seleziona le celle e premi **Aggiungi gruppo** per costruire una tua espressione. I gruppi devono:
+
+- contenere 1, 2, 4, 8 o 16 celle, formando rettangoli validi nell’ordine Gray;
+- includere solo il valore scelto e, facoltativamente, X;
+- coprire complessivamente tutte le righe richieste; sono ammesse sovrapposizioni e adiacenze attraverso i bordi opposti.
+
+Le celle di ciascun gruppo riportano lo stesso colore e la stessa etichetta G del termine corrispondente. L’app segnala le righe ancora da coprire e confronta la tua espressione con il minimo automatico.
+
+### Che cosa significa «minima»
+
+Il criterio è **meno termini e, a parità, meno letterali**, nelle forme a due livelli SOP e POS. L’app confronta anche le due forme e suggerisce quella di costo minore secondo questo criterio; possono esistere più risposte equivalenti con lo stesso costo.
+
+In presenza di X, le forme semplificate possono scegliere valori diversi sulle indifferenze: devono coincidere sulle sole uscite specificate. Per rendere esplicita la differenza, la forma canonica SOP elenca gli 1 assegnati (X poste a 0), mentre la forma canonica POS elenca gli 0 assegnati (X poste a 1).
+
+## Prova tu
+
+1. Con tre variabili parti da tutti 0 e aggiungi $AB$. Quali righe passano a 1? Aggiungi $AC$: perché l’uscita nell’ultima riga rimane 1?
+2. Parti da tutti 1 e aggiungi i fattori $A+B$ e $A+C$. Osserva separatamente il valore del fattore e quello dell’uscita complessiva.
+3. Scegli l’esempio **Quattro angoli**. Raggruppa manualmente gli angoli della mappa: quali variabili rimangono nel termine?
+4. Scegli l’esempio **Indifferenze X**. Confronta la funzione minima con quella ottenuta sostituendo tutte le X con 0.
+
+![Esempio a tre variabili: AB più AC. Le righe 5, 6 e 7 valgono 1; i due gruppi della mappa si sovrappongono sulla riga 7.](/assets/logica/esempio.svg)
+
+Puoi esportare la situazione corrente come **SVG** per conservarla negli appunti o inserirla in una dispensa.

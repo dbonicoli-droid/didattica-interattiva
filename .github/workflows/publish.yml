@@ -33,6 +33,8 @@ jobs:
       - run: node scripts/build_light_wiring.cjs
       - run: node scripts/build_sta_diagrams.cjs
       - run: node scripts/build_classification.cjs
+      - run: node scripts/check_logica.cjs
+      - run: node scripts/build_logica.cjs
       - run: quarto render
       - run: node scripts/check_components.cjs
       - uses: actions/configure-pages@v5

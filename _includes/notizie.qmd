@@ -8,6 +8,11 @@
 </header>
 <div id="news-feed" class="news-feed" tabindex="0" role="region" aria-label="Aggiornamenti recenti: scorri per leggere le altre notizie">
 <article class="news-item">
+<time datetime="2026-12-09T21:23:59+01:00">09/12/2026 · 21:23</time>
+<h3><a href="laboratori/logica-booleana.qmd">Logica booleana e mappe di Karnaugh interattive</a></h3>
+<p>Quattro modalità per costruire funzioni, compilare tabelle e ricavare forme canoniche e minime. Animazione dei termini, indifferenze X e raggruppamenti automatici o manuali fino a quattro variabili; app disponibile anche offline.</p>
+</article>
+<article class="news-item">
 <time datetime="2026-11-27T20:10:31+01:00">27/11/2026 · 20:10</time>
 <h3><a href="lezioni/2026-2027/2026-11-27-cisterna-5b-etc.qmd">Esercizio cisterna · 5B ETC</a></h3>
 <p>Appunti sul controllo sequenziale della cisterna, con diagrammi di stato, transizioni e confronto tra modelli di Mealy e di Moore. Consultabili nel lettore integrato e scaricabili in PDF.</p>

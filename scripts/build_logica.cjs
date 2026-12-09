@@ -1,0 +1,17 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),write=(p,s)=>{fs.mkdirSync(path.dirname(path.join(root,p)),{recursive:true});fs.writeFileSync(path.join(root,p),s);};
+const html='<!doctype html>\n<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Costruisci funzioni booleane, tabelle di verità e mappe di Karnaugh con indifferenze e gruppi manuali."><title>Logica booleana e Karnaugh</title><style>'+read('assets/tema-logica.scss')+'</style></head><body>'+read('assets/logica/app.html')+'<script>'+read('assets/logica/model.js')+'</script><script>'+read('assets/logica/app.js')+'</script></body></html>\n';
+write('downloads/laboratori/logica/index.html',html);
+const hash=crypto.createHash('sha256').update(html).digest('hex').slice(0,12);
+write('laboratori/_logica-app.html','<iframe class="light-lab-frame" src="../downloads/laboratori/logica/index.html?v='+hash+'" title="Laboratorio interattivo di logica booleana e Karnaugh" loading="lazy" allow="fullscreen" allowfullscreen></iframe>\n<script src="../assets/luci/embed.js"></script>\n');
+const M=require('../assets/logica/model.js'),theme=read('assets/tema-logica.scss'),token=name=>{const m=theme.match(new RegExp('--bl-'+name+':([^;}]+)'));if(!m)throw Error('Variabile tema mancante: '+name);return m[1];};
+const ink=token('ink'),bg=token('panel'),line=token('line'),g0=token('g0'),g1=token('g1'),grid=M.layout(3),ast=M.parse('AB+AC',3),v=Array.from({length:8},(_,r)=>M.evaluate(ast,M.inputs(3,r)));
+const text=(x,y,s,size=18,color=ink)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'">'+M.esc(s)+'</text>';
+const svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img"><title>Y = AB + AC: tabella e mappa di Karnaugh</title><rect width="1000" height="420" rx="16" fill="'+bg+'"/><g font-family="system-ui,sans-serif">',text(28,38,'Y = AB + AC',25)];
+['Riga','A','B','C','Y'].forEach((label,i)=>svg.push(text([28,150,210,270,350][i],78,label,17)));
+v.forEach((value,r)=>[r,...M.inputs(3,r),value].forEach((x,i)=>svg.push(text([28,150,210,270,350][i],113+32*r,x,17))));
+svg.push('<path d="M28 88H385M327 60V375" fill="none" stroke="'+ink+'"/>');
+svg.push(text(450,78,'A / BC',17));grid.colCodes.forEach((c,j)=>svg.push(text(550+j*102,78,c,17)));
+grid.rows.forEach((row,i)=>{svg.push(text(465,135+i*90,grid.rowCodes[i],17));row.forEach((r,j)=>{svg.push('<rect x="'+(520+j*102)+'" y="'+(95+i*90)+'" width="94" height="80" rx="8" fill="none" stroke="'+line+'"/>',text(532+j*102,116+i*90,'r'+r,12),text(555+j*102,149+i*90,v[r],25));if([6,7].includes(r))svg.push('<rect x="'+(523+j*102)+'" y="'+(98+i*90)+'" width="88" height="74" rx="6" fill="none" stroke="'+g0+'" stroke-width="3"/>');if([5,7].includes(r))svg.push('<rect x="'+(528+j*102)+'" y="'+(103+i*90)+'" width="78" height="64" rx="5" fill="none" stroke="'+g1+'" stroke-width="3"/>');});});
+svg.push(text(450,330,'G1: AB → righe 6, 7',18,g0),text(450,363,'G2: AC → righe 5, 7',18,g1),text(450,395,'La riga 7 appartiene a entrambi i gruppi.',15),'</g></svg>');write('assets/logica/esempio.svg',svg.join(''));
+console.log('Logica: HTML autonomo e inclusione aggiornati ('+hash+').');

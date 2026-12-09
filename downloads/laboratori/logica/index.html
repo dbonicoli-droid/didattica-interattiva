@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Costruisci funzioni booleane, tabelle di verità e mappe di Karnaugh con indifferenze e gruppi manuali."><title>Logica booleana e Karnaugh</title><style>/* Tema della web app autonoma. CSS puro, inserito dal generatore anche nell'HTML offline. */
+#bl-built-expression{max-height:88px;overflow:auto;margin-top:5px}
+.bl-truth tr[data-highlight=true] td:first-child{box-shadow:inset 4px 0 var(--bl-term-color);color:var(--bl-term-color)}
+:root{color-scheme:light;--bl-bg:#f3f6fb;--bl-panel:#ffffff;--bl-ink:#172a40;--bl-muted:#52657b;--bl-line:#c6d3e2;--bl-soft:#eaf0f8;--bl-accent:#075e74;--bl-accent-bg:#def2f5;--bl-on-accent:#ffffff;--bl-error:#a12235;--bl-error-bg:#fff0f2;--bl-focus:#9b5200;--bl-zero:#50647c;--bl-one:#075c4b;--bl-one-bg:#dff4e8;--bl-dc:#755415;--bl-dc-bg:#fff2cf;--bl-selected:#2e478c;--bl-g0:#006a85;--bl-g1:#a94a00;--bl-g2:#713bb0;--bl-g3:#ad2562;--bl-g4:#326b18;--bl-g5:#60561c;--bl-highlight:#fff0bc;--bl-shadow:0 10px 28px rgb(21 42 73 / 7%);--bl-radius:14px;--bl-font:system-ui,-apple-system,"Segoe UI",sans-serif;--bl-mono:"Cascadia Mono","Consolas",monospace}
+:root[data-theme=dark]{color-scheme:dark;--bl-bg:#101923;--bl-panel:#192633;--bl-ink:#eef3fc;--bl-muted:#b1c2d5;--bl-line:#465c72;--bl-soft:#243446;--bl-accent:#7ee1e6;--bl-accent-bg:#153e49;--bl-on-accent:#0d2630;--bl-error:#ffb8c5;--bl-error-bg:#442032;--bl-focus:#ffca76;--bl-zero:#c2cede;--bl-one:#a2ecc5;--bl-one-bg:#184434;--bl-dc:#ffe19b;--bl-dc-bg:#4a3b1a;--bl-selected:#9ab9ff;--bl-g0:#71dbec;--bl-g1:#ffb77f;--bl-g2:#cab0ff;--bl-g3:#ffa7d1;--bl-g4:#b1e58a;--bl-g5:#e8d984;--bl-highlight:#514426;--bl-shadow:0 10px 28px rgb(0 0 0 / 20%)}
+*{box-sizing:border-box}body{margin:0;background:var(--bl-bg);color:var(--bl-ink);font:14px/1.45 var(--bl-font)}button,input,select{font:inherit}button,select,input{color:var(--bl-ink)}button{cursor:pointer;background:var(--bl-panel);border:1px solid var(--bl-line);border-radius:8px;padding:7px 10px;min-height:34px;font-weight:600}button:hover{background:var(--bl-soft);border-color:var(--bl-accent)}button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--bl-focus);outline-offset:3px}input[type=text],input[type=number],select{background:var(--bl-panel);border:1px solid var(--bl-line);border-radius:7px;padding:6px 8px;min-height:34px}input[type=checkbox]{accent-color:var(--bl-accent)}[hidden]{display:none!important}
+#boolean-lab{max-width:1700px;margin:auto;padding:16px}.bl-header,.bl-header-actions,.bl-settings,.bl-entry,.bl-literals,.bl-transport,.bl-panel-heading,.bl-manual-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bl-header{justify-content:space-between;margin-bottom:12px}.bl-eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--bl-accent);margin:0 0 2px;font-weight:750}.bl-header h1{font-size:clamp(20px,2.1vw,29px);letter-spacing:-.03em;line-height:1.15;margin:0}.bl-header-actions button{font-size:12px}.bl-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}.bl-modes button{text-align:left;padding:9px 12px;border-radius:11px;font-size:13px}.bl-modes button span{display:block;color:var(--bl-muted);font-size:11px;font-weight:500;margin-bottom:3px}.bl-modes button[aria-pressed=true]{border:2px solid var(--bl-accent);background:var(--bl-accent-bg);padding:8px 11px}.bl-modes button[aria-pressed=true] span{color:var(--bl-accent)}.bl-settings{margin-bottom:5px;font-size:12px}.bl-settings label{display:flex;align-items:center;gap:6px}.bl-settings select{max-width:280px;font-size:12px}.bl-settings button{font-size:12px}.bl-badge{border-radius:99px;background:var(--bl-soft);padding:5px 9px;color:var(--bl-muted);font-variant-numeric:tabular-nums}.bl-help{font-size:12px;color:var(--bl-muted);margin:7px 0}.bl-editor{border:1px solid var(--bl-line);background:var(--bl-panel);border-radius:var(--bl-radius);padding:10px 12px;margin:9px 0;box-shadow:var(--bl-shadow)}.bl-entry{gap:7px}.bl-entry label{font-size:12px;font-weight:700}.bl-entry input{flex:1;min-width:120px;font-family:var(--bl-mono)}.bl-entry button{background:var(--bl-accent);color:var(--bl-on-accent);border-color:var(--bl-accent)}.bl-entry button:hover{filter:brightness(.93)}.bl-literals{font-size:12px;margin-top:8px}.bl-literals>div{display:flex;gap:5px}.bl-literals button{font-size:12px;min-width:34px}.bl-literals button[data-literal=absent]{color:var(--bl-muted)}.bl-literals button[data-literal=positive],.bl-literals button[data-literal=negative]{background:var(--bl-accent-bg);border-color:var(--bl-accent)}.bl-transport{padding-top:8px;margin-top:8px;border-top:1px solid var(--bl-line);font-size:12px}.bl-transport button{font-size:12px;padding:5px 8px;min-height:30px}.bl-transport label{display:flex;align-items:center;gap:5px}.bl-transport input{width:63px;font-size:12px;min-height:29px;padding:3px 4px}.bl-terms{display:flex;gap:6px;flex-wrap:wrap;max-height:88px;overflow:auto;margin-top:7px}.bl-term{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--bl-line);border-left:4px solid var(--bl-g0);border-radius:7px;padding:4px 6px;font-size:12px}.bl-term[data-pending=true]{opacity:.55}.bl-term[data-current=true]{background:var(--bl-highlight)}.bl-term button{border:0;min-height:22px;padding:0 3px;font-size:15px}.bl-term strong{font-family:var(--bl-font);font-size:10px}.bl-math{font-family:var(--bl-mono);font-size:15px;line-height:1.8;overflow-wrap:anywhere;letter-spacing:.02em}.bl-not{display:inline-block;text-decoration-line:overline;text-decoration-thickness:1.5px;text-decoration-skip-ink:none}.bl-error{color:var(--bl-error);background:var(--bl-error-bg);border:1px solid currentColor;border-radius:9px;padding:10px;margin:8px 0}.bl-step-note{font-size:13px;min-height:20px;margin:8px 0;color:var(--bl-accent)}
+.bl-workspace{display:grid;grid-template-columns:minmax(230px,.82fr) minmax(310px,1.15fr) minmax(290px,1fr);gap:12px;align-items:start}.bl-panel{background:var(--bl-panel);border:1px solid var(--bl-line);border-radius:var(--bl-radius);padding:12px;box-shadow:var(--bl-shadow);min-width:0}.bl-panel-heading{justify-content:space-between;margin-bottom:9px;gap:5px}.bl-panel h2{font-size:15px;line-height:1.2;letter-spacing:-.02em;margin:0}.bl-panel-heading>span{font-size:10px;color:var(--bl-muted)}.bl-truth{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:center}.bl-truth th{font-weight:650;font-size:12px;padding:4px 3px 7px;border-bottom:1px solid var(--bl-ink)}.bl-truth td{height:27px;padding:0 3px;font-family:var(--bl-mono);font-size:13px}.bl-truth th.bl-output,.bl-truth td.bl-output{border-left:1px solid var(--bl-ink)}.bl-truth th:first-child,.bl-truth td:first-child{color:var(--bl-muted);font:10px var(--bl-font);padding-right:7px}.bl-row-pick,.bl-value,.bl-dc-toggle{font-size:12px;padding:1px 5px;min-height:25px;border:0;border-radius:5px;background:transparent}.bl-value{font-size:14px;font-family:var(--bl-mono);min-width:29px}.bl-value[data-value="1"]{color:var(--bl-one);background:var(--bl-one-bg);font-weight:800}.bl-value[data-value="X"]{color:var(--bl-dc);background:var(--bl-dc-bg);font-weight:750}.bl-dc-toggle{font-size:10px;color:var(--bl-muted)}.bl-dc-toggle[aria-pressed=true]{background:var(--bl-dc-bg);color:var(--bl-dc)}.bl-truth tr[data-highlight=true]{background:var(--bl-highlight)}.bl-truth tr[data-linked=true]{outline:2px solid var(--bl-selected);outline-offset:-2px}.bl-contribution{color:var(--bl-accent)}
+.bl-map-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12px}.bl-map-tools label{display:flex;align-items:center;gap:5px}.bl-map-tools select{font-size:11px;max-width:215px;padding:4px}.bl-check{cursor:pointer}.bl-kmap{border-collapse:separate;border-spacing:5px;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}.bl-kmap th{font:11px var(--bl-mono);color:var(--bl-muted);font-weight:600;height:25px}.bl-kmap th:first-child{width:43px}.bl-kmap td{padding:0;vertical-align:middle}.bl-cell{position:relative;width:100%;min-height:67px;padding:5px;background:var(--bl-soft);border-radius:9px;border:1px solid var(--bl-line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;isolation:isolate}.bl-cell .bl-cell-value{font:700 22px var(--bl-mono)}.bl-cell[data-value="1"] .bl-cell-value{color:var(--bl-one)}.bl-cell[data-value="X"] .bl-cell-value{color:var(--bl-dc)}.bl-cell small{font-size:9px;font-weight:500;color:var(--bl-muted)}.bl-cell[data-highlight=true]{background:var(--bl-highlight)}.bl-cell[aria-pressed=true]{outline:3px solid var(--bl-selected);outline-offset:1px}.bl-cell[data-linked=true]{outline:3px dashed var(--bl-selected);outline-offset:1px}.bl-cell:focus-visible{outline:3px solid var(--bl-focus);outline-offset:2px}.bl-ring{position:absolute;border:2px solid var(--bl-g0);border-radius:7px;pointer-events:none;z-index:-1}.bl-group-tags{font-size:8px;line-height:1.2;min-height:10px;color:var(--bl-muted)}.bl-group-legend{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.bl-group-chip{border-left:4px solid var(--bl-g0);background:var(--bl-soft);padding:4px 7px;border-radius:5px;font-size:11px}.bl-group-chip button{padding:0 3px;min-height:20px;border:0;background:transparent}.bl-group-chip .bl-math{font-size:12px}.bl-manual-actions button{font-size:11px;padding:5px 7px}.bl-manual-result{border-top:1px solid var(--bl-line);margin-top:9px;padding-top:7px;font-size:12px}.bl-manual-result[data-complete=true]{color:var(--bl-one)}.bl-manual-result[data-complete=false]{color:var(--bl-muted)}
+.bl-answer{padding:9px 0;border-top:1px solid var(--bl-line)}.bl-answer:first-child{border-top:0;padding-top:0}.bl-answer-label{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--bl-muted);font-size:11px;font-weight:650}.bl-answer-label button{font-size:10px;min-height:23px;padding:2px 6px}.bl-answer .bl-math{font-size:14px;max-height:130px;overflow:auto;padding:5px 0}.bl-answer[data-best=true]{background:var(--bl-accent-bg);border-radius:8px;padding:9px;margin:5px -5px}.bl-answer-cost{font-size:10px;color:var(--bl-muted)}.bl-canonical{margin-top:10px}.bl-canonical summary,.bl-explainer summary{font-size:12px;cursor:pointer;color:var(--bl-accent);font-weight:650}.bl-explainer{margin-top:11px}.bl-explainer p{font-size:12px;color:var(--bl-muted)}.bl-footer{font-size:11px;color:var(--bl-muted);margin-top:11px}.bl-footer p{margin:4px 0}.bl-expanded,#boolean-lab:fullscreen{max-width:none;width:100%;height:100dvh;overflow:auto;background:var(--bl-bg);padding:16px}.bl-expanded{position:fixed;inset:0;z-index:100}body.bl-open{overflow:hidden}
+@media(max-width:1100px){.bl-workspace{grid-template-columns:minmax(230px,.8fr) minmax(300px,1.2fr)}.bl-solutions{grid-column:1/-1}.bl-solutions #bl-solutions{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.bl-canonical{grid-column:1/-1}.bl-settings select{max-width:240px}}
+@media(max-width:620px){#boolean-lab{padding:10px}.bl-modes{grid-template-columns:repeat(2,1fr)}.bl-workspace{grid-template-columns:1fr}.bl-solutions{grid-column:auto}.bl-solutions #bl-solutions{display:block}.bl-header-actions{gap:5px}.bl-header-actions button{font-size:11px}.bl-settings{gap:6px}.bl-settings label{flex:1 1 140px}.bl-settings select{min-width:0;max-width:100%;width:100%}.bl-entry label{flex-basis:100%}.bl-entry button{font-size:12px}.bl-literals{gap:6px}.bl-literals>span:first-child{flex-basis:100%}.bl-kmap{max-width:430px;margin:auto}.bl-cell{min-height:65px}.bl-panel{padding:10px}.bl-help{font-size:12px}.bl-math{font-size:14px}}
+@media(pointer:coarse){button{min-height:40px}.bl-truth td{height:37px}.bl-value,.bl-row-pick,.bl-dc-toggle{min-height:35px}.bl-cell{min-height:72px}}
+@media(prefers-reduced-motion:no-preference){.bl-value,.bl-cell{transition:background .22s ease,color .22s ease}.bl-truth tr{transition:background .18s ease}}
+@media print{body{background:var(--bl-panel);font-size:11px}.bl-header-actions,.bl-modes,.bl-settings,.bl-editor,.bl-map-tools,.bl-manual-actions,.bl-dc-toggle,.bl-footer,#bl-mode-help{display:none!important}.bl-workspace{display:block}.bl-panel{break-inside:avoid;box-shadow:none;margin:10px 0}.bl-truth td{height:22px}.bl-solutions #bl-solutions{display:block}}
+</style></head><body><main id="boolean-lab">
+  <header class="bl-header"><div><p class="bl-eyebrow">Laboratorio di logica</p><h1>Tabella, funzione e Karnaugh</h1></div><div class="bl-header-actions"><button id="bl-theme" type="button">Tema scuro</button><button id="bl-full" type="button">Schermo intero</button><button id="bl-export" type="button">Esporta SVG</button></div></header>
+  <nav class="bl-modes" aria-label="Modalità del laboratorio">
+    <button type="button" data-mode="sop" aria-pressed="true"><span>Da tutti 0</span>Somma di prodotti</button>
+    <button type="button" data-mode="pos" aria-pressed="false"><span>Da tutti 1</span>Prodotto di somme</button>
+    <button type="button" data-mode="table" aria-pressed="false"><span>Compila le uscite</span>Tabella → funzione</button>
+    <button type="button" data-mode="function" aria-pressed="false"><span>Inserisci un’espressione</span>Funzione → tabella</button>
+  </nav>
+  <div class="bl-settings"><label>Variabili <select id="bl-n"><option value="2">2 · A, B</option><option value="3" selected>3 · A, B, C</option><option value="4">4 · A, B, C, D</option></select></label><label>Esempio <select id="bl-preset"><option value="">Scegli un esempio…</option><option value="overlap">AB + AC · termini sovrapposti</option><option value="pos">(A + B)(A + C) · zeri progressivi</option><option value="irrelevant">!A!B · una variabile non influisce</option><option value="xor">A!B + !AB · OR esclusivo</option><option value="wrap">Quattro angoli · 4 variabili</option><option value="dc">Indifferenze X · 4 variabili</option></select></label><button id="bl-reset" type="button">Ricomincia</button><button id="bl-to-table" type="button">Lavora su questa tabella</button><span id="bl-counts" class="bl-badge"></span></div>
+  <p id="bl-mode-help" class="bl-help"></p>
+  <section id="bl-builder" class="bl-editor" aria-label="Costruzione per termini">
+    <form id="bl-term-form" class="bl-entry"><label id="bl-term-label" for="bl-term-input">Termine prodotto</label><input id="bl-term-input" type="text" autocomplete="off" spellcheck="false" placeholder="AB oppure A*!B"><button type="submit">Aggiungi termine</button></form>
+    <div class="bl-literals"><span>Scegli i letterali:</span><div id="bl-literal-buttons"></div><span id="bl-literal-preview" class="bl-math"></span><button id="bl-add-picked" type="button">Aggiungi selezione</button></div>
+    <div class="bl-transport"><button id="bl-first" type="button" aria-label="Torna all’inizio della costruzione">↤ Inizio</button><button id="bl-back" type="button">← Indietro</button><button id="bl-next" type="button">Avanti →</button><button id="bl-play" type="button">▶ Riproduci</button><label>Secondi per passo <input id="bl-speed" type="number" min="0.3" max="10" step="0.1" value="1.5"></label><span id="bl-progress"></span></div>
+    <div id="bl-terms" class="bl-terms" aria-label="Termini della costruzione"></div>
+    <div id="bl-built-expression" class="bl-math" aria-label="Espressione costruita finora"></div>
+  </section>
+  <section id="bl-function-editor" class="bl-editor" hidden aria-label="Funzione da tastiera"><form id="bl-function-form" class="bl-entry"><label for="bl-function-input">Y =</label><input id="bl-function-input" type="text" autocomplete="off" spellcheck="false" value="AB + AC"><button type="submit">Calcola tabella e mappa</button></form><p class="bl-help">AND: AB, A*B o A·B · OR: A+B · NOT: !A, ¬A o A' · Sono ammesse parentesi e costanti 0 e 1.</p><div id="bl-function-preview" class="bl-math"></div></section>
+  <div id="bl-error" class="bl-error" role="alert" hidden></div>
+  <p id="bl-step-note" class="bl-step-note" aria-live="polite"></p>
+  <div class="bl-workspace">
+    <section class="bl-panel bl-truth-panel" aria-labelledby="bl-truth-title"><div class="bl-panel-heading"><h2 id="bl-truth-title">Tabella di verità</h2><span>Ordine binario</span></div><div id="bl-truth"></div><p class="bl-help" id="bl-table-help"></p></section>
+    <section class="bl-panel bl-map-panel" aria-labelledby="bl-map-title"><div class="bl-panel-heading"><h2 id="bl-map-title">Mappa di Karnaugh</h2><span>Ordine Gray</span></div><div class="bl-map-tools"><label>Raggruppa <select id="bl-group-form"><option value="sop">gli 1 · somma di prodotti</option><option value="pos">gli 0 · prodotto di somme</option></select></label><label class="bl-check"><input id="bl-manual" type="checkbox">Raggruppamento manuale</label></div><div id="bl-map"></div><div id="bl-group-legend" class="bl-group-legend"></div><div id="bl-manual-tools" hidden><p class="bl-help">Seleziona le celle, anche attraverso i bordi, poi aggiungi il gruppo. Le X sono facoltative.</p><div class="bl-manual-actions"><button id="bl-add-group" type="button">Aggiungi gruppo</button><button id="bl-clear-selection" type="button">Deseleziona</button><button id="bl-clear-groups" type="button">Svuota gruppi</button></div><div id="bl-manual-result" class="bl-manual-result"></div></div><p class="bl-help">I lati opposti sono adiacenti. Un gruppo valido contiene 1, 2, 4, 8 o 16 celle; i gruppi possono sovrapporsi.</p></section>
+    <section class="bl-panel bl-solutions" aria-labelledby="bl-solutions-title"><div class="bl-panel-heading"><h2 id="bl-solutions-title">Le forme della funzione</h2><span id="bl-solution-count"></span></div><div id="bl-solutions"></div><p id="bl-dc-note" class="bl-help"></p><details class="bl-explainer"><summary>Come leggere termini e indifferenze</summary><p>Un prodotto completo vale 1 in una sola riga. Una somma completa vale 0 in una sola riga: per annullarla, ogni letterale deve valere 0.</p><p>Una X indica una combinazione per cui l’uscita non è vincolata. Non è un valore logico da sommare o moltiplicare. Può essere usata come 0 oppure 1 per semplificare.</p><p>La soluzione automatica minimizza prima il numero di termini e poi il numero di letterali nelle forme a due livelli SOP e POS. Possono esistere più soluzioni minime. Questo criterio non è una stima del costo di qualsiasi circuito reale.</p></details></section>
+  </div>
+  <footer class="bl-footer"><p>Una riga e la cella corrispondente hanno lo stesso indice. Le etichette T1, T2… identificano i termini; G1, G2… i gruppi, anche senza distinguere i colori.</p><p id="bl-export-note" aria-live="polite"></p></footer>
+  <noscript>Per usare il laboratorio abilita JavaScript. La pagina del sito contiene anche una spiegazione e una figura statica.</noscript>
+</main>
+<script>(function (root) {
+  'use strict';
+  const NAMES = ['A', 'B', 'C', 'D'];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function countVars(n) { if (!Number.isInteger(n) || n < 2 || n > 4) throw Error('Scegli da 2 a 4 variabili.'); }
+  function inputs(n, row) { countVars(n); return NAMES.slice(0,n).map((_,i) => (row >> (n-i-1)) & 1); }
+  function tokenize(source, n) {
+    countVars(n);
+    if (typeof source !== 'string' || source.length > 700) throw Error('Scrivi una funzione di al massimo 700 caratteri.');
+    const text = source.replace(/^\s*(?:Y|F)\s*=\s*/i,'').replace(/([a-d])\u0305/gi,'!$1').replace(/\bNOT\b/gi,'!').replace(/\bAND\b/gi,'*').replace(/\bOR\b/gi,'+').toUpperCase();
+    const tokens = [];
+    for (let i=0;i<text.length;i++) {
+      const c=text[i];
+      if (/\s/.test(c)) continue;
+      if (/[A-D]/.test(c)) { if (!NAMES.slice(0,n).includes(c)) throw Error('La variabile '+c+' richiede un numero maggiore di variabili.'); tokens.push(c); }
+      else if (/[01()+*]/.test(c)) tokens.push(c);
+      else if ('!~¬'.includes(c)) tokens.push('!');
+      else if ("'′".includes(c)) tokens.push("'");
+      else if ('&·.∧'.includes(c)) tokens.push('*');
+      else if ('|∨'.includes(c)) tokens.push('+');
+      else throw Error('Simbolo non riconosciuto: '+c+'. Usa +, *, !, apostrofo e parentesi.');
+    }
+    if (!tokens.length) throw Error('Inserisci una funzione.');
+    return tokens;
+  }
+  function parse(source,n) {
+    const ts=tokenize(source,n);let p=0,depth=0;
+    function atom() {
+      if (++depth>40) throw Error('Troppe parentesi o negazioni annidate.');
+      let a;
+      if (ts[p]==='!') {p++;a={op:'not',a:atom()};}
+      else if (ts[p]==='(') {p++;a=or();if(ts[p++]!==')')throw Error('Manca una parentesi di chiusura.');}
+      else if (/^[A-D]$/.test(ts[p]||'')) a={op:'var',name:ts[p++]};
+      else if (ts[p]==='0'||ts[p]==='1') a={op:'const',value:Number(ts[p++])};
+      else throw Error('Manca una variabile o un operando vicino a '+(ts[p]||'fine formula')+'.');
+      while(ts[p]==="'"){p++;a={op:'not',a};}
+      depth--;return a;
+    }
+    function and() {
+      let a=atom();
+      while(p<ts.length && (ts[p]==='*'||ts[p]==='!'||ts[p]==='('||/^[A-D01]$/.test(ts[p]))) {
+        if(ts[p]==='*')p++;
+        a={op:'and',a,b:atom()};
+      }
+      return a;
+    }
+    function or(){let a=and();while(ts[p]==='+'){p++;a={op:'or',a,b:and()};}return a;}
+    const ast=or();if(p!==ts.length)throw Error('Controlla parentesi e operatori vicino a '+ts[p]+'.');return ast;
+  }
+  function evaluate(ast,bits) {
+    switch(ast.op){
+      case 'const':return ast.value;
+      case 'var':return bits[NAMES.indexOf(ast.name)];
+      case 'not':return 1-evaluate(ast.a,bits);
+      case 'and':return evaluate(ast.a,bits)&evaluate(ast.b,bits);
+      case 'or':return evaluate(ast.a,bits)|evaluate(ast.b,bits);
+      default:throw Error('Operazione non valida.');
+    }
+  }
+  function plain(ast) {
+    if(ast.op==='var')return ast.name;
+    if(ast.op==='const')return String(ast.value);
+    if(ast.op==='not')return '!'+(ast.a.op==='var'||ast.a.op==='const'?plain(ast.a):'('+plain(ast.a)+')');
+    return '('+plain(ast.a)+(ast.op==='or'?' + ':' · ')+plain(ast.b)+')';
+  }
+  function math(ast) {
+    if(ast.op==='var')return esc(ast.name);
+    if(ast.op==='const')return String(ast.value);
+    if(ast.op==='not')return '<span class="bl-not">'+math(ast.a)+'</span>';
+    if(ast.op==='or')return math(ast.a)+' + '+math(ast.b);
+    const child=a=>a.op==='or'?'('+math(a)+')':math(a);
+    return child(ast.a)+' · '+child(ast.b);
+  }
+  function term(source,n,form) {
+    const ast=parse(source,n), kind=form==='sop'?'and':'or';
+    function valid(a){return a.op==='var'||a.op==='const'||(a.op==='not'&&(a.a.op==='var'||a.a.op==='const'))||(a.op===kind&&valid(a.a)&&valid(a.b));}
+    if(!valid(ast))throw Error(form==='sop'?'Inserisci un solo prodotto di letterali, per esempio A*!B oppure AB.':'Inserisci una sola somma di letterali, per esempio A+!B.');
+    return {ast,source:plain(ast),values:Array.from({length:1<<n},(_,r)=>evaluate(ast,inputs(n,r)))};
+  }
+  function completeTerm(n,row,form) {
+    return inputs(n,row).map((v,i)=>((form==='sop'?v:1-v)?'':'!')+NAMES[i]).join(form==='sop'?'*':'+');
+  }
+  function construction(n,form,terms,applied,dc=[]) {
+    countVars(n);const values=Array(1<<n).fill(form==='sop'?0:1);
+    terms.slice(0,applied).forEach(t=>t.values.forEach((v,r)=>{values[r]=form==='sop'?values[r]|v:values[r]&v;}));
+    dc.forEach(r=>{if(r>=0&&r<values.length)values[r]='X';});return values;
+  }
+  function validateValues(values){
+    const n=Math.log2(values.length);countVars(n);
+    if(values.some(v=>v!==0&&v!==1&&v!=='X'))throw Error('Usa solo 0, 1 oppure X.');return n;
+  }
+  function cubeRows(pattern) {
+    const n=pattern.length;countVars(n);
+    return Array.from({length:1<<n},(_,r)=>r).filter(r=>pattern.every((v,i)=>v===-1||v===((r>>(n-i-1))&1)));
+  }
+  function cubeTerm(pattern,form) {
+    const literals=pattern.flatMap((v,i)=>v===-1?[]:[((form==='sop'?v:1-v)?'':'!')+NAMES[i]]);
+    return literals.length?literals.join(form==='sop'?'*':'+'):(form==='sop'?'1':'0');
+  }
+  function groupFromRows(values,rows,form) {
+    const n=validateValues(values), selected=[...new Set(rows)].sort((a,b)=>a-b),target=form==='sop'?1:0;
+    if(!selected.length)throw Error('Seleziona le celle del gruppo.');
+    if(selected.some(r=>!Number.isInteger(r)||r<0||r>=values.length))throw Error('Cella non valida.');
+    if(selected.length&(selected.length-1))throw Error('Il gruppo deve contenere 1, 2, 4, 8 o 16 celle.');
+    if(selected.some(r=>values[r]!==target&&values[r]!=='X'))throw Error('Un gruppo '+(target?'di 1':'di 0')+' non può includere '+(target?'zeri':'uni')+'.');
+    if(!selected.some(r=>values[r]===target))throw Error('Il gruppo deve includere almeno un '+target+': le sole X non richiedono un gruppo.');
+    const pattern=inputs(n,selected[0]).map((v,i)=>selected.every(r=>inputs(n,r)[i]===v)?v:-1),actual=cubeRows(pattern);
+    if(actual.length!==selected.length||actual.some(r=>!selected.includes(r)))throw Error('Le celle devono formare un rettangolo valido in codice Gray, anche attraverso i bordi.');
+    return {pattern,rows:selected,source:cubeTerm(pattern,form),literals:pattern.filter(v=>v!==-1).length};
+  }
+  function minimize(values,form) {
+    const n=validateValues(values),target=form==='sop'?1:0;
+    const required=values.reduce((mask,v,r)=>v===target?mask|(1<<r):mask,0);
+    if(!required)return {form,groups:[],terms:0,literals:0,source:form==='sop'?'0':'1'};
+    const valid=[];
+    for(let code=0;code<3**n;code++){
+      let c=code;const pattern=Array.from({length:n},()=>{const v=c%3;c=Math.floor(c/3);return v-1;});
+      const rows=cubeRows(pattern);
+      if(rows.every(r=>values[r]===target||values[r]==='X')&&rows.some(r=>values[r]===target)){
+        const cover=rows.reduce((mask,r)=>values[r]===target?mask|(1<<r):mask,0);
+        valid.push({pattern,rows,cover,source:cubeTerm(pattern,form),literals:pattern.filter(v=>v!==-1).length});
+      }
+    }
+    const primes=valid.filter(g=>!valid.some(h=>h.rows.length>g.rows.length&&g.rows.every(r=>h.rows.includes(r)))).sort((a,b)=>a.source.localeCompare(b.source,'en'));
+    const memo=new Map();
+    function better(a,b){
+      if(!b)return true;
+      if(a.length!==b.length)return a.length<b.length;
+      const la=a.reduce((s,i)=>s+primes[i].literals,0),lb=b.reduce((s,i)=>s+primes[i].literals,0);
+      return la!==lb?la<lb:a.join(',')<b.join(',');
+    }
+    function solve(left){
+      if(!left)return [];
+      if(memo.has(left))return memo.get(left);
+      let options=null;
+      for(let r=0;r<values.length;r++)if(left&(1<<r)){
+        const available=primes.map((_,i)=>i).filter(i=>primes[i].cover&(1<<r));
+        if(options===null||available.length<options.length)options=available;
+      }
+      let best=null;
+      for(const i of options){
+        const candidate=[i,...solve(left&~primes[i].cover)].sort((a,b)=>a-b);
+        if(better(candidate,best))best=candidate;
+      }
+      memo.set(left,best);return best;
+    }
+    const groups=solve(required).map(i=>primes[i]);
+    return solution(groups,form);
+  }
+  function solution(groups,form){
+    return {form,groups,terms:groups.length,literals:groups.reduce((s,g)=>s+g.literals,0),source:groups.length?groups.map(g=>form==='pos'?'('+g.source+')':g.source).join(form==='sop'?' + ':'*'):(form==='sop'?'0':'1')};
+  }
+  function canonical(values,form){
+    const n=validateValues(values),target=form==='sop'?1:0;
+    const rows=values.flatMap((v,r)=>v===target?[r]:[]);
+    return {form,rows,source:rows.length?rows.map(r=>form==='pos'?'('+completeTerm(n,r,form)+')':completeTerm(n,r,form)).join(form==='sop'?' + ':'*'):(form==='sop'?'0':'1')};
+  }
+  function compare(a,b){return a.terms-b.terms||a.literals-b.literals;}
+  function layout(n){
+    countVars(n);const nr=Math.floor(n/2),nc=n-nr,gray=k=>Array.from({length:1<<k},(_,i)=>i^(i>>1));
+    return {rowNames:NAMES.slice(0,nr).join(''),colNames:NAMES.slice(nr,n).join(''),rowCodes:gray(nr).map(v=>v.toString(2).padStart(nr,'0')),colCodes:gray(nc).map(v=>v.toString(2).padStart(nc,'0')),rows:gray(nr).map(r=>gray(nc).map(c=>(r<<nc)|c))};
+  }
+  function manualStatus(values,groups,form){
+    const target=form==='sop'?1:0,covered=new Set(groups.flatMap(g=>g.rows));
+    const missing=values.flatMap((v,r)=>v===target&&!covered.has(r)?[r]:[]);
+    const answer=solution(groups,form),optimum=minimize(values,form);
+    return {...answer,missing,complete:!missing.length,optimal:!missing.length&&compare(answer,optimum)===0};
+  }
+  function factors(ast,op){return ast.op===op?[...factors(ast.a,op),...factors(ast.b,op)]:[ast];}
+  const API={NAMES,esc,inputs,parse,evaluate,plain,math,term,completeTerm,construction,validateValues,cubeRows,cubeTerm,groupFromRows,minimize,canonical,compare,solution,layout,manualStatus,factors};
+  if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.BooleanLab=API;
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script><script>(()=>{'use strict';
+const M=BooleanLab,$=id=>document.getElementById('bl-'+id),root=document.getElementById('boolean-lab');
+let n=3,mode='sop',terms=[],cursor=0,base=Array(8).fill(0),dc=new Set(),formula='AB + AC',picked=[0,0,0],manual=false,form='sop',locked=false,groups=[],selected=new Set(),linked=null,timer=null,snapshots={};
+const color=i=>'var(--bl-g'+(i%6)+')',math=s=>M.math(M.parse(s,n));
+function error(e){$('error').hidden=!e;$('error').textContent=e?e.message||String(e):'';height();}
+function stop(){if(timer)clearTimeout(timer);timer=null;$('play').textContent='▶ Riproduci';}
+function values(){return mode==='sop'||mode==='pos'?M.construction(n,mode,terms,Math.floor(cursor/2),[...dc]):base.map((v,r)=>dc.has(r)?'X':v);}
+function clearGroups(){groups=[];selected.clear();linked=null;}
+function changed(){clearGroups();error(null);render();}
+function capture(){return {terms,cursor,base,dc:[...dc],formula};}
+function restore(s){terms=s.terms||[];cursor=s.cursor||0;base=s.base||Array(1<<n).fill(0);dc=new Set(s.dc||[]);formula=s.formula||'AB + AC';}
+function switchMode(next,transfer=false){
+ stop();const current=values();snapshots[mode]=capture();mode=next;
+ if(!transfer&&snapshots[mode])restore(snapshots[mode]);else{terms=[];cursor=0;base=current.map(v=>v==='X'?0:v);dc=new Set(current.flatMap((v,r)=>v==='X'?[r]:[]));if(mode==='sop'||mode==='pos')dc.clear();if(mode==='function')formula=M.minimize(current,'sop').source;}
+ locked=false;clearGroups();error(null);render();
+}
+function addTerm(source){try{const t=M.term(source,n,mode);stop();terms=terms.slice(0,Math.ceil(cursor/2));terms.push(t);cursor=terms.length*2;$('term-input').value='';changed();}catch(e){error(e);}}
+function rowAction(r){stop();linked=r;if(mode==='sop'||mode==='pos'){addTerm(M.completeTerm(n,r,mode));linked=r;}else if(mode==='table'){const v=values()[r];if(v===0)base[r]=1;else if(v===1)dc.add(r);else{dc.delete(r);base[r]=0;}changed();linked=r;}render();}
+function toggleX(r){stop();dc.has(r)?dc.delete(r):dc.add(r);changed();}
+function renderPicker(){
+ $('literal-buttons').innerHTML=M.NAMES.slice(0,n).map((name,i)=>'<button type="button" data-pick="'+i+'" data-literal="'+['absent','positive','negative'][picked[i]]+'" aria-label="'+name+': '+['non presente','diretta','negata'][picked[i]]+'">'+(picked[i]===2?'<span class="bl-not">'+name+'</span>':name)+(picked[i]===0?' ·':'')+'</button>').join('');
+ const src=picked.flatMap((p,i)=>p?[(p===2?'!':'')+M.NAMES[i]]:[]).join(mode==='pos'?'+':'*');$('literal-preview').innerHTML=src?math(src):'Nessun letterale';$('add-picked').disabled=!src;
+}
+function render(){
+ const v=values(),sop=M.minimize(v,'sop'),pos=M.minimize(v,'pos'),best=M.compare(sop,pos)<=0?'sop':'pos';if(!locked)form=best;
+ const build=mode==='sop'||mode==='pos',idx=cursor?Math.floor((cursor-1)/2):-1,active=build&&idx>=0?terms[idx]:null;
+ const drawn=manual?groups:(form==='sop'?sop:pos).groups;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ $('n').value=n;$('builder').hidden=!build;$('function-editor').hidden=mode!=='function';$('function-input').value=formula;
+ $('mode-help').textContent={sop:'Parti da tutti 0. Ogni prodotto aggiunge gli 1 alle righe in cui vale 1. Clicca Y per un termine completo, oppure inserisci un termine incompleto.',pos:'Parti da tutti 1. Ogni fattore somma azzera le righe in cui vale 0. Clicca Y per un termine completo, oppure inserisci un fattore incompleto.',table:'Clicca un’uscita Y per cambiarla: 0 → 1 → X → 0. La funzione e la mappa si aggiornano subito.',function:'Scrivi la funzione e premi Calcola. Puoi poi assegnare X alle combinazioni non vincolate.'}[mode];
+ $('term-label').textContent=mode==='pos'?'Fattore somma':'Termine prodotto';$('term-input').placeholder=mode==='pos'?'A+B oppure A+!B':'AB oppure A*!B';
+ renderPicker();$('counts').textContent=v.filter(x=>x===1).length+' uni · '+v.filter(x=>x===0).length+' zeri · '+dc.size+' X';
+ const applied=terms.slice(0,Math.floor(cursor/2));$('built-expression').innerHTML='Y = '+(applied.length?applied.map((t,i)=>'<span style="color:'+color(i)+'">'+(mode==='pos'?'(':'')+math(t.source)+(mode==='pos'?')':'')+'</span>').join(mode==='pos'?' · ':' + '):mode==='pos'?'1':'0');
+ $('progress').textContent=Math.floor(cursor/2)+' / '+terms.length+' termini applicati';$('first').disabled=$('back').disabled=cursor===0;$('next').disabled=cursor>=terms.length*2;$('play').disabled=!terms.length;
+ $('terms').innerHTML=terms.map((t,i)=>'<span class="bl-term" style="border-left-color:'+color(i)+'" data-current="'+(i===idx)+'" data-pending="'+(i>=Math.floor(cursor/2))+'"><strong>T'+(i+1)+'</strong><span class="bl-math" style="color:'+color(i)+'">'+math(t.source)+'</span><button type="button" data-delete="'+i+'" aria-label="Rimuovi T'+(i+1)+'">×</button></span>').join('')||'<span class="bl-help">Aggiungi il primo termine oppure scegli un esempio.</span>';
+ $('step-note').innerHTML=build?(active?'<strong>T'+(idx+1)+'</strong> '+math(active.source)+(cursor%2?' — osserva il contributo; Avanti lo applica.':' — applicato. Le righe evidenziate sono quelle in cui il termine '+(mode==='sop'?'vale 1.':'vale 0.')):'Nessun termine applicato: Y = '+(mode==='sop'?'0':'1')+'.'):'Le due forme semplificate rispettano tutte le uscite specificate.';
+ if(mode==='function')$('function-preview').innerHTML='Y = '+math(formula);
+ $('truth').innerHTML='<table class="bl-truth"><thead><tr><th scope="col">Riga</th>'+M.NAMES.slice(0,n).map(x=>'<th scope="col">'+x+'</th>').join('')+'<th scope="col" class="bl-output">Y</th><th scope="col">X</th>'+(active?'<th scope="col">T'+(idx+1)+'</th>':'')+'</tr></thead><tbody>'+v.map((x,r)=>{
+ const high=active&&active.values[r]===(mode==='sop'?1:0);
+ return '<tr style="--bl-term-color:'+color(Math.max(0,idx))+'" data-highlight="'+!!high+'" data-linked="'+(linked===r)+'"><td><button class="bl-row-pick" data-link="'+r+'" aria-label="Evidenzia riga '+r+' nella mappa">'+r+'</button></td>'+M.inputs(n,r).map(b=>'<td>'+b+'</td>').join('')+'<td class="bl-output"><button class="bl-value" data-row="'+r+'" data-value="'+x+'" aria-label="Riga '+r+', uscita '+x+(mode==='table'?', cambia valore':build?', aggiungi termine completo':', evidenzia nella mappa')+'">'+x+'</button></td><td><button class="bl-dc-toggle" data-x="'+r+'" aria-pressed="'+dc.has(r)+'" aria-label="Indifferenza per la riga '+r+'">X</button></td>'+(active?'<td class="bl-contribution" style="color:'+color(idx)+'">'+active.values[r]+'</td>':'')+'</tr>';
+ }).join('')+'</tbody></table>';
+ $('table-help').textContent=build?'Y aggiunge il termine completo della riga. X rende l’uscita non vincolata. La colonna T mostra il solo contributo del termine evidenziato.':'Gli indici di riga collegano tabella e mappa. X indica un’indifferenza, non un terzo valore logico.';
+ const grid=M.layout(n);$('group-form').value=form;$('manual').checked=manual;$('manual-tools').hidden=!manual;
+ $('map').innerHTML='<table class="bl-kmap" aria-label="Mappa di Karnaugh in codice Gray"><thead><tr><th scope="col">'+grid.rowNames+' ∖ '+grid.colNames+'</th>'+grid.colCodes.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+grid.rows.map((row,i)=>'<tr><th scope="row">'+grid.rowCodes[i]+'</th>'+row.map(r=>{
+ const ids=drawn.flatMap((g,i)=>g.rows.includes(r)?[i]:[]);
+ return '<td><button class="bl-cell" type="button" data-cell="'+r+'" data-value="'+v[r]+'" data-highlight="'+!!(active&&active.values[r]===(mode==='sop'?1:0))+'" data-linked="'+(linked===r)+'" aria-pressed="'+selected.has(r)+'" aria-label="Riga '+r+', ingressi '+M.inputs(n,r).join('')+', uscita '+v[r]+(ids.length?', gruppi '+ids.map(i=>i+1).join(', '):'')+'">'+ids.map((g,j)=>'<span class="bl-ring" style="inset:'+(2+j*3)+'px;border-color:'+color(g)+'"></span>').join('')+'<small>r'+r+'</small><span class="bl-cell-value">'+v[r]+'</span><span class="bl-group-tags">'+ids.map(i=>'G'+(i+1)).join(' · ')+'</span></button></td>';
+ }).join('')+'</tr>').join('')+'</tbody></table>';
+ $('group-legend').innerHTML=drawn.map((g,i)=>'<span class="bl-group-chip" style="border-left-color:'+color(i)+'"><strong>G'+(i+1)+'</strong> <span class="bl-math" style="color:'+color(i)+'">'+math(g.source)+'</span> <small>r'+g.rows.join(',')+'</small>'+(manual?' <button data-remove-group="'+i+'" aria-label="Rimuovi G'+(i+1)+'">×</button>':'')+'</span>').join('')||'<span class="bl-help">'+(manual?'Nessun gruppo aggiunto.':'Non servono gruppi: funzione costante '+(form==='sop'?sop:pos).source+'.')+'</span>';
+ if(manual){const own=M.manualStatus(v,groups,form);$('manual-result').dataset.complete=own.complete;$('manual-result').innerHTML='<strong>La tua espressione:</strong> <span class="bl-math">Y = '+math(own.source)+'</span><br>'+(own.complete?(own.optimal?'Copertura completa e minima.':'Copertura completa; puoi ancora ridurre termini o letterali.'):'Da coprire: righe '+own.missing.join(', ')+'. L’espressione è ancora incompleta.')+'<br>'+own.terms+' termini · '+own.literals+' letterali · '+selected.size+' celle selezionate.';}
+ $('solution-count').textContent=best.toUpperCase()+' consigliata';
+ $('solutions').innerHTML=[sop,pos].map(a=>'<div class="bl-answer" data-best="'+(a.form===best)+'"><div class="bl-answer-label">'+(a.form==='sop'?'SOP · somma di prodotti':'POS · prodotto di somme')+(M.compare(sop,pos)===0?' · pari costo':a.form===best?' · consigliata':'')+'<button type="button" data-use="'+a.form+'">Usa funzione</button></div><div class="bl-math">Y = '+math(a.source)+'</div><div class="bl-answer-cost">'+a.terms+' termini · '+a.literals+' letterali</div></div>').join('')+'<details class="bl-canonical"'+(mode==='table'?' open':'')+'><summary>Entrambe le forme canoniche</summary>'+['sop','pos'].map(f=>{const a=M.canonical(v,f);return '<div class="bl-answer"><div class="bl-answer-label">'+(f==='sop'?'Somma di mintermini':'Prodotto di maxtermini')+(dc.size?(f==='sop'?' · X assegnate a 0':' · X assegnate a 1'):'')+'</div><div class="bl-math">Y = '+math(a.source)+'</div><small>'+(f==='sop'?'Σm':'ΠM')+'('+a.rows.join(', ')+')</small></div>';}).join('')+'</details>';
+ $('dc-note').textContent=dc.size?'X alle righe '+[...dc].sort((a,b)=>a-b).join(', ')+'. Le forme possono differire sulle X, ma coincidono su tutte le uscite 0 e 1 assegnate.':'Ogni uscita è specificata: tutte le forme rappresentano la stessa tabella.';
+ height();
+}
+function height(){requestAnimationFrame(()=>{if(parent!==window)parent.postMessage({type:'light-lab-height',height:Math.min(2990,Math.ceil(root.scrollHeight+24))},location.origin);});}
+function advance(){if(cursor<terms.length*2){cursor++;clearGroups();render();}else stop();}
+function play(){if(timer){stop();return;}if(cursor>=terms.length*2)cursor=0;function tick(){advance();if(cursor<terms.length*2){timer=setTimeout(tick,Math.min(10,Math.max(.3,Number($('speed').value)||1.5))*1000);$('play').textContent='Ⅱ Pausa';}else stop();}timer=setTimeout(tick,100);$('play').textContent='Ⅱ Pausa';render();}
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.mode)switchMode(b.dataset.mode);
+ if(b.dataset.pick!==undefined){const i=+b.dataset.pick;picked[i]=(picked[i]+1)%3;renderPicker();}
+ if(b.dataset.row!==undefined)rowAction(+b.dataset.row);
+ if(b.dataset.x!==undefined)toggleX(+b.dataset.x);
+ if(b.dataset.link!==undefined){linked=+b.dataset.link;render();}
+ if(b.dataset.cell!==undefined){const r=+b.dataset.cell;if(manual){selected.has(r)?selected.delete(r):selected.add(r);error(null);render();}else rowAction(r);}
+ if(b.dataset.delete!==undefined){stop();terms.splice(+b.dataset.delete,1);cursor=Math.min(cursor,terms.length*2);changed();}
+ if(b.dataset.removeGroup!==undefined){groups.splice(+b.dataset.removeGroup,1);render();}
+ if(b.dataset.use){const src=M.minimize(values(),b.dataset.use).source;switchMode('function',true);formula=src;base=Array.from({length:1<<n},(_,r)=>M.evaluate(M.parse(src,n),M.inputs(n,r)));render();}
+});
+$('term-form').addEventListener('submit',e=>{e.preventDefault();addTerm($('term-input').value);});
+$('add-picked').onclick=()=>addTerm(picked.flatMap((p,i)=>p?[(p===2?'!':'')+M.NAMES[i]]:[]).join(mode==='pos'?'+':'*'));
+$('function-form').addEventListener('submit',e=>{e.preventDefault();try{const src=$('function-input').value,ast=M.parse(src,n);formula=src;base=Array.from({length:1<<n},(_,r)=>M.evaluate(ast,M.inputs(n,r)));changed();}catch(err){error(err);}});
+$('n').onchange=()=>{stop();n=+$('n').value;terms=[];cursor=0;base=Array(1<<n).fill(0);dc.clear();snapshots={};picked=Array(n).fill(0);formula=n===2?'A+B':'AB+AC';if(mode==='function')base=Array.from({length:1<<n},(_,r)=>M.evaluate(M.parse(formula,n),M.inputs(n,r)));locked=false;changed();};
+$('reset').onclick=()=>{stop();terms=[];cursor=0;base=Array(1<<n).fill(0);dc.clear();picked=Array(n).fill(0);formula='0';changed();};
+$('to-table').onclick=()=>switchMode('table',true);
+$('first').onclick=()=>{stop();cursor=0;changed();};$('back').onclick=()=>{stop();cursor=Math.max(0,cursor-1);changed();};$('next').onclick=()=>{stop();advance();};$('play').onclick=play;
+$('group-form').onchange=()=>{form=$('group-form').value;locked=true;clearGroups();error(null);render();};$('manual').onchange=()=>{manual=$('manual').checked;selected.clear();render();};
+$('add-group').onclick=()=>{try{const g=M.groupFromRows(values(),[...selected],form);if(groups.some(x=>x.source===g.source))throw Error('Questo gruppo è già presente.');groups.push(g);selected.clear();error(null);render();}catch(e){error(e);}};
+$('clear-selection').onclick=()=>{selected.clear();error(null);render();};$('clear-groups').onclick=()=>{clearGroups();error(null);render();};
+$('preset').onchange=()=>{stop();const key=$('preset').value;if(!key)return;n=['wrap','dc'].includes(key)?4:Math.max(n,3);picked=Array(n).fill(0);snapshots={};dc.clear();cursor=0;terms=[];manual=false;locked=false;
+ if(key==='wrap'||key==='dc'){mode='table';base=Array(16).fill(0);(key==='wrap'?[0,2,8,10]:[1,3,7,11,15]).forEach(r=>base[r]=1);if(key==='dc')dc=new Set([5,9,13]);}
+ else{mode=key==='pos'?'pos':'sop';const src={overlap:'AB+AC',pos:'(A+B)*(A+C)',irrelevant:'!A!B',xor:'A*!B+!A*B'}[key];terms=M.factors(M.parse(src,n),mode==='sop'?'or':'and').map(a=>M.term(M.plain(a),n,mode));cursor=0;}
+ $('preset').value='';changed();};
+function theme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'Tema chiaro':'Tema scuro';height();}
+$('theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+window.addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data?.type==='light-lab-theme')theme(e.data.theme==='dark'?'dark':'light');});
+theme(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+$('full').onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen();return;}if(root.classList.contains('bl-expanded')){root.classList.remove('bl-expanded');document.body.classList.remove('bl-open');$('full').textContent='Schermo intero';return;}try{await root.requestFullscreen();}catch{root.classList.add('bl-expanded');document.body.classList.add('bl-open');$('full').textContent='Esci dallo schermo intero';}};
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Esci dallo schermo intero':'Schermo intero';height();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){root.classList.remove('bl-expanded');document.body.classList.remove('bl-open');$('full').textContent='Schermo intero';}});
+$('export').onclick=()=>{
+ const v=values(),grid=M.layout(n),style=getComputedStyle(document.documentElement),ink=style.getPropertyValue('--bl-ink').trim(),bg=style.getPropertyValue('--bl-panel').trim(),line=style.getPropertyValue('--bl-line').trim(),svg=[];
+ const exports=['SOP: '+M.minimize(v,'sop').source,'POS: '+M.minimize(v,'pos').source];if(manual){const own=M.manualStatus(v,groups,form);exports.push('Gruppi manuali: '+own.source,own.complete?'Copertura completa':'Copertura incompleta');}
+ const lines=exports.flatMap(s=>[...s.matchAll(/.{1,60}/g)].map(m=>m[0]).concat([''])),svgHeight=Math.max(620,140+v.length*29,490+lines.length*22);
+ const txt=(x,y,s,size=16)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'">'+M.esc(s)+'</text>';
+ svg.push('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="'+svgHeight+'" viewBox="0 0 1200 '+svgHeight+'"><rect width="100%" height="100%" fill="'+bg+'"/><g fill="'+ink+'" font-family="monospace" xml:space="preserve">',txt(28,38,'Tabella, funzione e Karnaugh',24),txt(28,76,'Riga   '+M.NAMES.slice(0,n).join('   ')+'   | Y'));
+ v.forEach((x,r)=>svg.push(txt(28,108+r*29,String(r).padStart(2,' ')+'     '+M.inputs(n,r).join('   ')+'   | '+x)));
+ svg.push(txt(560,76,grid.rowNames+' / '+grid.colNames));grid.colCodes.forEach((c,j)=>svg.push(txt(663+j*105,108,c)));
+ grid.rows.forEach((row,i)=>{svg.push(txt(560,153+i*78,grid.rowCodes[i]));row.forEach((r,j)=>{svg.push('<rect x="'+(635+j*105)+'" y="'+(120+i*78)+'" width="95" height="68" fill="none" stroke="'+line+'"/>',txt(647+j*105,140+i*78,'r'+r,11),txt(668+j*105,168+i*78,v[r],22));});});
+ const exportGroups=manual?groups:M.minimize(v,form).groups;grid.rows.forEach((row,i)=>row.forEach((r,j)=>{exportGroups.forEach((g,k)=>{if(g.rows.includes(r))svg.push('<rect x="'+(638+j*105+k*2)+'" y="'+(123+i*78+k*2)+'" width="'+(89-k*4)+'" height="'+(62-k*4)+'" rx="4" fill="none" stroke="'+style.getPropertyValue('--bl-g'+k%6).trim()+'" stroke-width="2"/>');});}));
+ lines.forEach((s,i)=>svg.push(txt(560,470+i*22,s,14)));svg.push('</g></svg>');
+ const url=URL.createObjectURL(new Blob([svg.join('')],{type:'image/svg+xml;charset=utf-8'})),aTag=document.createElement('a');aTag.href=url;aTag.download='logica-booleana.svg';aTag.click();setTimeout(()=>URL.revokeObjectURL(url),2000);$('export-note').textContent='SVG esportato con i valori e le formule attuali.';
+};
+new ResizeObserver(height).observe(root);render();
+})();
+</script></body></html>
