@@ -1,7 +1,9 @@
 (()=>{'use strict';
 const M=BooleanLab,$=id=>document.getElementById('bl-'+id),root=document.getElementById('boolean-lab');
 let n=3,mode='sop',terms=[],cursor=0,base=Array(8).fill(0),dc=new Set(),formula='AB + AC',picked=[0,0,0],manual=false,form='sop',locked=false,groups=[],selected=new Set(),linked=null,timer=null,snapshots={};
-const color=i=>'var(--bl-g'+(i%6)+')',math=s=>M.math(M.parse(s,n));
+const color=i=>'var(--bl-g'+i+')',math=s=>M.math(M.parse(s,n));
+const coloredSolution=a=>a.groups?.length?a.groups.map((g,i)=>'<span style="color:'+color(i)+'">'+(a.form==='pos'?'(':'')+math(g.source)+(a.form==='pos'?')':'')+'</span>').join(a.form==='pos'?' · ':' + '):math(a.source);
+let mapGroups=[],mapGrid=null,mapDrawPending=false;
 function error(e){$('error').hidden=!e;$('error').textContent=e?e.message||String(e):'';height();}
 function stop(){if(timer)clearTimeout(timer);timer=null;$('play').textContent='▶ Riproduci';}
 function values(){return mode==='sop'||mode==='pos'?M.construction(n,mode,terms,Math.floor(cursor/2),[...dc]):base.map((v,r)=>dc.has(r)?'X':v);}
@@ -14,12 +16,30 @@ function switchMode(next,transfer=false){
  if(!transfer&&snapshots[mode])restore(snapshots[mode]);else{terms=[];cursor=0;base=current.map(v=>v==='X'?0:v);dc=new Set(current.flatMap((v,r)=>v==='X'?[r]:[]));if(mode==='sop'||mode==='pos')dc.clear();if(mode==='function')formula=M.minimize(current,'sop').source;}
  locked=false;clearGroups();error(null);render();
 }
-function addTerm(source){try{const t=M.term(source,n,mode);stop();terms=terms.slice(0,Math.ceil(cursor/2));terms.push(t);cursor=terms.length*2;$('term-input').value='';changed();}catch(e){error(e);}}
+function addTerm(source){try{
+ const t=M.term(source,n,mode),existing=terms.findIndex(item=>item.values.every((v,r)=>v===t.values[r]));stop();
+ if(existing!==-1){const next=Math.max(cursor,2*(existing+1));if(next!==cursor){cursor=next;clearGroups();}error(null);$('term-input').value='';render();$('step-note').textContent='Il termine è già presente come T'+(existing+1)+': non viene aggiunto di nuovo.';return;}
+ terms=terms.slice(0,Math.ceil(cursor/2));terms.push(t);cursor=terms.length*2;$('term-input').value='';changed();
+}catch(e){error(e);}}
 function rowAction(r){stop();linked=r;if(mode==='sop'||mode==='pos'){addTerm(M.completeTerm(n,r,mode));linked=r;}else if(mode==='table'){const v=values()[r];if(v===0)base[r]=1;else if(v===1)dc.add(r);else{dc.delete(r);base[r]=0;}changed();linked=r;}render();}
 function toggleX(r){stop();dc.has(r)?dc.delete(r):dc.add(r);changed();}
 function renderPicker(){
  $('literal-buttons').innerHTML=M.NAMES.slice(0,n).map((name,i)=>'<button type="button" data-pick="'+i+'" data-literal="'+['absent','positive','negative'][picked[i]]+'" aria-label="'+name+': '+['non presente','diretta','negata'][picked[i]]+'">'+(picked[i]===2?'<span class="bl-not">'+name+'</span>':name)+(picked[i]===0?' ·':'')+'</button>').join('');
  const src=picked.flatMap((p,i)=>p?[(p===2?'!':'')+M.NAMES[i]]:[]).join(mode==='pos'?'+':'*');$('literal-preview').innerHTML=src?math(src):'Nessun letterale';$('add-picked').disabled=!src;
+}
+function rectangles(grid,group){
+ const rowIds=[],colIds=[];grid.rows.forEach((row,i)=>row.forEach((r,j)=>{if(group.rows.includes(r)){if(!rowIds.includes(i))rowIds.push(i);if(!colIds.includes(j))colIds.push(j);}}));
+ const runs=ids=>{const out=[];ids.sort((a,b)=>a-b).forEach(i=>{const last=out.at(-1);if(last&&last[1]===i-1)last[1]=i;else out.push([i,i]);});return out;};
+ return runs(rowIds).flatMap(([top,bottom])=>runs(colIds).map(([left,right])=>({top,bottom,left,right})));
+}
+function queueMapDraw(){if(mapDrawPending)return;mapDrawPending=true;requestAnimationFrame(()=>{mapDrawPending=false;drawMap();});}
+function drawMap(){
+ const area=$('map');if(!mapGrid||!area.firstElementChild)return;const bounds=area.getBoundingClientRect();
+ const rects=mapGroups.flatMap((g,k)=>rectangles(mapGrid,g).map(part=>{
+  const first=area.querySelector('[data-cell="'+mapGrid.rows[part.top][part.left]+'"]').getBoundingClientRect(),last=area.querySelector('[data-cell="'+mapGrid.rows[part.bottom][part.right]+'"]').getBoundingClientRect(),inset=2+(k%3)*3;
+  return '<rect x="'+(first.left-bounds.left+inset)+'" y="'+(first.top-bounds.top+inset)+'" width="'+Math.max(1,last.right-first.left-2*inset)+'" height="'+Math.max(1,last.bottom-first.top-2*inset)+'" rx="8" style="--bl-group-color:'+color(k)+'"/>';
+ })).join('');
+ area.querySelector('.bl-map-overlay')?.remove();area.insertAdjacentHTML('beforeend','<svg class="bl-map-overlay" aria-hidden="true" viewBox="0 0 '+bounds.width+' '+bounds.height+'">'+rects+'</svg>');
 }
 function render(){
  const v=values(),sop=M.minimize(v,'sop'),pos=M.minimize(v,'pos'),best=M.compare(sop,pos)<=0?'sop':'pos';if(!locked)form=best;
@@ -43,14 +63,14 @@ function render(){
  const grid=M.layout(n);$('group-form').value=form;$('manual').checked=manual;$('manual-tools').hidden=!manual;
  $('map').innerHTML='<table class="bl-kmap" aria-label="Mappa di Karnaugh in codice Gray"><thead><tr><th scope="col">'+grid.rowNames+' ∖ '+grid.colNames+'</th>'+grid.colCodes.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+grid.rows.map((row,i)=>'<tr><th scope="row">'+grid.rowCodes[i]+'</th>'+row.map(r=>{
  const ids=drawn.flatMap((g,i)=>g.rows.includes(r)?[i]:[]);
- return '<td><button class="bl-cell" type="button" data-cell="'+r+'" data-value="'+v[r]+'" data-highlight="'+!!(active&&active.values[r]===(mode==='sop'?1:0))+'" data-linked="'+(linked===r)+'" aria-pressed="'+selected.has(r)+'" aria-label="Riga '+r+', ingressi '+M.inputs(n,r).join('')+', uscita '+v[r]+(ids.length?', gruppi '+ids.map(i=>i+1).join(', '):'')+'">'+ids.map((g,j)=>'<span class="bl-ring" style="inset:'+(2+j*3)+'px;border-color:'+color(g)+'"></span>').join('')+'<small>r'+r+'</small><span class="bl-cell-value">'+v[r]+'</span><span class="bl-group-tags">'+ids.map(i=>'G'+(i+1)).join(' · ')+'</span></button></td>';
+ return '<td><button class="bl-cell" type="button" data-cell="'+r+'" data-value="'+v[r]+'" data-highlight="'+!!(active&&active.values[r]===(mode==='sop'?1:0))+'" data-linked="'+(linked===r)+'" aria-pressed="'+selected.has(r)+'" aria-label="Riga '+r+', ingressi '+M.inputs(n,r).join('')+', uscita '+v[r]+(ids.length?', gruppi '+ids.map(i=>i+1).join(', '):'')+'"><small>r'+r+'</small><span class="bl-cell-value">'+v[r]+'</span><span class="bl-group-tags">'+ids.map(i=>'<span style="color:'+color(i)+'">G'+(i+1)+'</span>').join(' · ')+'</span></button></td>';
  }).join('')+'</tr>').join('')+'</tbody></table>';
  $('group-legend').innerHTML=drawn.map((g,i)=>'<span class="bl-group-chip" style="border-left-color:'+color(i)+'"><strong>G'+(i+1)+'</strong> <span class="bl-math" style="color:'+color(i)+'">'+math(g.source)+'</span> <small>r'+g.rows.join(',')+'</small>'+(manual?' <button data-remove-group="'+i+'" aria-label="Rimuovi G'+(i+1)+'">×</button>':'')+'</span>').join('')||'<span class="bl-help">'+(manual?'Nessun gruppo aggiunto.':'Non servono gruppi: funzione costante '+(form==='sop'?sop:pos).source+'.')+'</span>';
- if(manual){const own=M.manualStatus(v,groups,form);$('manual-result').dataset.complete=own.complete;$('manual-result').innerHTML='<strong>La tua espressione:</strong> <span class="bl-math">Y = '+math(own.source)+'</span><br>'+(own.complete?(own.optimal?'Copertura completa e minima.':'Copertura completa; puoi ancora ridurre termini o letterali.'):'Da coprire: righe '+own.missing.join(', ')+'. L’espressione è ancora incompleta.')+'<br>'+own.terms+' termini · '+own.literals+' letterali · '+selected.size+' celle selezionate.';}
+ if(manual){const own=M.manualStatus(v,groups,form);$('manual-result').dataset.complete=own.complete;$('manual-result').innerHTML='<strong>La tua espressione:</strong> <span class="bl-math">Y = '+coloredSolution(own)+'</span><br>'+(own.complete?(own.optimal?'Copertura completa e minima.':'Copertura completa; puoi ancora ridurre termini o letterali.'):'Da coprire: righe '+own.missing.join(', ')+'. L’espressione è ancora incompleta.')+'<br>'+own.terms+' termini · '+own.literals+' letterali · '+selected.size+' celle selezionate.';}
  $('solution-count').textContent=best.toUpperCase()+' consigliata';
- $('solutions').innerHTML=[sop,pos].map(a=>'<div class="bl-answer" data-best="'+(a.form===best)+'"><div class="bl-answer-label">'+(a.form==='sop'?'SOP · somma di prodotti':'POS · prodotto di somme')+(M.compare(sop,pos)===0?' · pari costo':a.form===best?' · consigliata':'')+'<button type="button" data-use="'+a.form+'">Usa funzione</button></div><div class="bl-math">Y = '+math(a.source)+'</div><div class="bl-answer-cost">'+a.terms+' termini · '+a.literals+' letterali</div></div>').join('')+'<details class="bl-canonical"'+(mode==='table'?' open':'')+'><summary>Entrambe le forme canoniche</summary>'+['sop','pos'].map(f=>{const a=M.canonical(v,f);return '<div class="bl-answer"><div class="bl-answer-label">'+(f==='sop'?'Somma di mintermini':'Prodotto di maxtermini')+(dc.size?(f==='sop'?' · X assegnate a 0':' · X assegnate a 1'):'')+'</div><div class="bl-math">Y = '+math(a.source)+'</div><small>'+(f==='sop'?'Σm':'ΠM')+'('+a.rows.join(', ')+')</small></div>';}).join('')+'</details>';
+ $('solutions').innerHTML=[sop,pos].map(a=>'<div class="bl-answer" data-best="'+(a.form===best)+'"><div class="bl-answer-label">'+(a.form==='sop'?'SOP · somma di prodotti':'POS · prodotto di somme')+(M.compare(sop,pos)===0?' · pari costo':a.form===best?' · consigliata':'')+'<button type="button" data-use="'+a.form+'">Usa funzione</button></div><div class="bl-math">Y = '+coloredSolution(a)+'</div><div class="bl-answer-cost">'+a.terms+' termini · '+a.literals+' letterali</div></div>').join('')+'<details class="bl-canonical"'+(mode==='table'?' open':'')+'><summary>Entrambe le forme canoniche</summary>'+['sop','pos'].map(f=>{const a=M.canonical(v,f);return '<div class="bl-answer"><div class="bl-answer-label">'+(f==='sop'?'Somma di mintermini':'Prodotto di maxtermini')+(dc.size?(f==='sop'?' · X assegnate a 0':' · X assegnate a 1'):'')+'</div><div class="bl-math">Y = '+coloredSolution(a)+'</div><small>'+(f==='sop'?'Σm':'ΠM')+'('+a.rows.join(', ')+')</small></div>';}).join('')+'</details>';
  $('dc-note').textContent=dc.size?'X alle righe '+[...dc].sort((a,b)=>a-b).join(', ')+'. Le forme possono differire sulle X, ma coincidono su tutte le uscite 0 e 1 assegnate.':'Ogni uscita è specificata: tutte le forme rappresentano la stessa tabella.';
- height();
+ mapGroups=drawn;mapGrid=grid;queueMapDraw();height();
 }
 function height(){requestAnimationFrame(()=>{if(parent!==window)parent.postMessage({type:'light-lab-height',height:Math.min(2990,Math.ceil(root.scrollHeight+24))},location.origin);});}
 function advance(){if(cursor<terms.length*2){cursor++;clearGroups();render();}else stop();}
@@ -97,9 +117,9 @@ $('export').onclick=()=>{
  v.forEach((x,r)=>svg.push(txt(28,108+r*29,String(r).padStart(2,' ')+'     '+M.inputs(n,r).join('   ')+'   | '+x)));
  svg.push(txt(560,76,grid.rowNames+' / '+grid.colNames));grid.colCodes.forEach((c,j)=>svg.push(txt(663+j*105,108,c)));
  grid.rows.forEach((row,i)=>{svg.push(txt(560,153+i*78,grid.rowCodes[i]));row.forEach((r,j)=>{svg.push('<rect x="'+(635+j*105)+'" y="'+(120+i*78)+'" width="95" height="68" fill="none" stroke="'+line+'"/>',txt(647+j*105,140+i*78,'r'+r,11),txt(668+j*105,168+i*78,v[r],22));});});
- const exportGroups=manual?groups:M.minimize(v,form).groups;grid.rows.forEach((row,i)=>row.forEach((r,j)=>{exportGroups.forEach((g,k)=>{if(g.rows.includes(r))svg.push('<rect x="'+(638+j*105+k*2)+'" y="'+(123+i*78+k*2)+'" width="'+(89-k*4)+'" height="'+(62-k*4)+'" rx="4" fill="none" stroke="'+style.getPropertyValue('--bl-g'+k%6).trim()+'" stroke-width="2"/>');});}));
+ const exportGroups=manual?groups:M.minimize(v,form).groups;exportGroups.forEach((g,k)=>rectangles(grid,g).forEach(part=>{const inset=2+(k%3)*3;svg.push('<rect x="'+(635+part.left*105+inset)+'" y="'+(120+part.top*78+inset)+'" width="'+((part.right-part.left)*105+95-2*inset)+'" height="'+((part.bottom-part.top)*78+68-2*inset)+'" rx="5" fill="none" stroke="'+style.getPropertyValue('--bl-g'+k).trim()+'" stroke-width="2"/>');}));
  lines.forEach((s,i)=>svg.push(txt(560,470+i*22,s,14)));svg.push('</g></svg>');
  const url=URL.createObjectURL(new Blob([svg.join('')],{type:'image/svg+xml;charset=utf-8'})),aTag=document.createElement('a');aTag.href=url;aTag.download='logica-booleana.svg';aTag.click();setTimeout(()=>URL.revokeObjectURL(url),2000);$('export-note').textContent='SVG esportato con i valori e le formule attuali.';
 };
-new ResizeObserver(height).observe(root);render();
+new ResizeObserver(()=>{height();queueMapDraw();}).observe(root);render();
 })();
