@@ -27,7 +27,7 @@ Scegli da **due a quattro variabili**. Tabella, mappa e formule si aggiornano in
 - **Tabella → funzione:** clicca le uscite per alternare 0, 1 e X. Ottieni le due forme canoniche e le due forme semplificate.
 - **Funzione → tabella:** scrivi un’espressione con AND, OR, NOT e parentesi; l’app ne calcola la tabella e la mappa.
 
-Nei primi due modi, **cliccare l’uscita di una riga aggiunge il termine completo**: un mintermine che vale 1 solo lì, oppure un maxtermine che vale 0 solo lì. Lo stesso termine viene inserito una sola volta, anche se scritto in un ordine diverso (per esempio `AB` e `BA`). Un termine diverso può non cambiare un’uscita già raggiunta da un termine precedente. Da tastiera o con i pulsanti dei letterali puoi inserire anche termini incompleti: per esempio $AB$, con tre variabili, interessa sia $ABC=110$ sia $ABC=111$.
+Nei primi due modi, **cliccare l’uscita di una riga aggiunge il termine completo; un secondo clic lo rimuove**: un mintermine che vale 1 solo lì, oppure un maxtermine che vale 0 solo lì. Lo stesso termine viene inserito una sola volta, anche se scritto in un ordine diverso (per esempio `AB` e `BA`). L’uscita è ricalcolata usando tutti i termini rimasti: se un altro termine copre la stessa riga, rimuovere il solo termine completo può lasciare invariata l’uscita. Da tastiera o con i pulsanti dei letterali puoi inserire anche termini incompleti: per esempio $AB$, con tre variabili, interessa sia $ABC=110$ sia $ABC=111$.
 
 **Avanti** prima evidenzia il contributo di un termine e poi lo applica all’uscita. Usa **Indietro**, **Inizio** o **Riproduci/Pausa** per rivedere la costruzione; il tempo fra i passi è regolabile. Le etichette T identificano i termini, G i gruppi, r gli indici delle righe.
 

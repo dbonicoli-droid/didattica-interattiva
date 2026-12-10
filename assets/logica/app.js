@@ -27,7 +27,11 @@ function addTerm(source){try{
  if(existing!==-1){const next=Math.max(cursor,2*(existing+1));if(next!==cursor){cursor=next;clearGroups();}error(null);$('term-input').value='';render();$('step-note').textContent='Il termine è già presente come T'+(existing+1)+': non viene aggiunto di nuovo.';return;}
  terms=terms.slice(0,Math.ceil(cursor/2));terms.push(t);cursor=terms.length*2;$('term-input').value='';changed();
 }catch(e){error(e);}}
-function rowAction(r){stop();linked=r;if(mode==='sop'||mode==='pos'){addTerm(M.completeTerm(n,r,mode));linked=r;}else if(mode==='table'){const v=values()[r];if(v===0)base[r]=1;else if(v===1)dc.add(r);else{dc.delete(r);base[r]=0;}changed();linked=r;}render();}
+function rowTermIndex(r){const target=mode==='sop'?1:0;return terms.findIndex(t=>t.values.every((v,i)=>v===(i===r?target:1-target)));}
+function removeTerm(i){if(cursor>2*i)cursor=Math.max(2*i,cursor-2);terms.splice(i,1);}
+function rowAction(r){stop();linked=r;if(mode==='sop'||mode==='pos'){
+ const i=rowTermIndex(r);if(i>=0)removeTerm(i);else{terms.push(M.term(M.completeTerm(n,r,mode),n,mode));cursor=terms.length*2;}changed();linked=r;
+}else if(mode==='table'){const v=values()[r];if(v===0)base[r]=1;else if(v===1)dc.add(r);else{dc.delete(r);base[r]=0;}changed();linked=r;}render();}
 function toggleX(r){stop();dc.has(r)?dc.delete(r):dc.add(r);changed();}
 function renderPicker(){
  $('literal-buttons').innerHTML=M.NAMES.slice(0,n).map((name,i)=>'<button type="button" data-pick="'+i+'" data-literal="'+['absent','positive','negative'][picked[i]]+'" aria-label="'+name+': '+['non presente','diretta','negata'][picked[i]]+'">'+(picked[i]===2?'<span class="bl-not">'+name+'</span>':name)+(picked[i]===0?' ·':'')+'</button>').join('');
@@ -53,7 +57,7 @@ function render(){
  const drawn=manual?groups:(form==='sop'?sop:pos).groups;
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
  $('n').value=n;$('builder').hidden=!build;$('function-editor').hidden=mode!=='function';$('function-input').value=formula;
- $('mode-help').textContent={sop:'Parti da tutti 0. Ogni prodotto aggiunge gli 1 alle righe in cui vale 1. Clicca Y per un termine completo, oppure inserisci un termine incompleto.',pos:'Parti da tutti 1. Ogni fattore somma azzera le righe in cui vale 0. Clicca Y per un termine completo, oppure inserisci un fattore incompleto.',table:'Clicca un’uscita Y per cambiarla: 0 → 1 → X → 0. La funzione e la mappa si aggiornano subito.',function:'Scrivi la funzione e premi Calcola. Puoi poi assegnare X alle combinazioni non vincolate.'}[mode];
+ $('mode-help').textContent={sop:'Parti da tutti 0. Ogni prodotto aggiunge gli 1 alle righe in cui vale 1. Clicca Y per aggiungere o rimuovere un termine completo, oppure inserisci un termine incompleto.',pos:'Parti da tutti 1. Ogni fattore somma azzera le righe in cui vale 0. Clicca Y per aggiungere o rimuovere un termine completo, oppure inserisci un fattore incompleto.',table:'Clicca un’uscita Y per cambiarla: 0 → 1 → X → 0. La funzione e la mappa si aggiornano subito.',function:'Scrivi la funzione e premi Calcola. Puoi poi assegnare X alle combinazioni non vincolate.'}[mode];
  $('term-label').textContent=mode==='pos'?'Fattore somma':'Termine prodotto';$('term-input').placeholder=mode==='pos'?'A+B oppure A+!B':'AB oppure A*!B';
  renderPicker();$('counts').textContent=v.filter(x=>x===1).length+' uni · '+v.filter(x=>x===0).length+' zeri · '+dc.size+' X';
  const applied=terms.slice(0,Math.floor(cursor/2));$('built-expression').innerHTML='Y = '+(applied.length?applied.map((t,i)=>'<span style="color:'+termColor(t.source)+'">'+(mode==='pos'?'(':'')+math(t.source)+(mode==='pos'?')':'')+'</span>').join(mode==='pos'?' · ':' + '):mode==='pos'?'1':'0');
@@ -62,10 +66,10 @@ function render(){
  $('step-note').innerHTML=build?(active?'<strong>T'+(idx+1)+'</strong> '+math(active.source)+(cursor%2?' — osserva il contributo; Avanti lo applica.':' — applicato. Le righe evidenziate sono quelle in cui il termine '+(mode==='sop'?'vale 1.':'vale 0.')):'Nessun termine applicato: Y = '+(mode==='sop'?'0':'1')+'.'):'Le due forme semplificate rispettano tutte le uscite specificate.';
  if(mode==='function')$('function-preview').innerHTML='Y = '+math(formula);
  $('truth').innerHTML='<table class="bl-truth"><thead><tr><th scope="col">Riga</th>'+M.NAMES.slice(0,n).map(x=>'<th scope="col">'+x+'</th>').join('')+'<th scope="col" class="bl-output">Y</th><th scope="col">X</th>'+(active?'<th scope="col">T'+(idx+1)+'</th>':'')+'</tr></thead><tbody>'+v.map((x,r)=>{
- const high=active&&active.values[r]===(mode==='sop'?1:0);
- return '<tr style="--bl-term-color:'+(active?termColor(active.source):color(0))+'" data-highlight="'+!!high+'" data-linked="'+(linked===r)+'"><td><button class="bl-row-pick" data-link="'+r+'" aria-label="Evidenzia riga '+r+' nella mappa">'+r+'</button></td>'+M.inputs(n,r).map(b=>'<td>'+b+'</td>').join('')+'<td class="bl-output"><button class="bl-value" data-row="'+r+'" data-value="'+x+'" aria-label="Riga '+r+', uscita '+x+(mode==='table'?', cambia valore':build?', aggiungi termine completo':', evidenzia nella mappa')+'">'+x+'</button></td><td><button class="bl-dc-toggle" data-x="'+r+'" aria-pressed="'+dc.has(r)+'" aria-label="Indifferenza per la riga '+r+'">X</button></td>'+(active?'<td class="bl-contribution" style="color:'+termColor(active.source)+'">'+active.values[r]+'</td>':'')+'</tr>';
+ const high=active&&active.values[r]===(mode==='sop'?1:0),present=build&&rowTermIndex(r)>=0;
+ return '<tr style="--bl-term-color:'+(active?termColor(active.source):color(0))+'" data-highlight="'+!!high+'" data-linked="'+(linked===r)+'"><td><button class="bl-row-pick" data-link="'+r+'" aria-label="Evidenzia riga '+r+' nella mappa">'+r+'</button></td>'+M.inputs(n,r).map(b=>'<td>'+b+'</td>').join('')+'<td class="bl-output"><button class="bl-value" data-row="'+r+'" data-value="'+x+'"'+(build?' aria-pressed="'+present+'"':'')+' aria-label="Riga '+r+', uscita '+x+(mode==='table'?', cambia valore':build?present?', rimuovi termine completo':', aggiungi termine completo':', evidenzia nella mappa')+'">'+x+'</button></td><td><button class="bl-dc-toggle" data-x="'+r+'" aria-pressed="'+dc.has(r)+'" aria-label="Indifferenza per la riga '+r+'">X</button></td>'+(active?'<td class="bl-contribution" style="color:'+termColor(active.source)+'">'+active.values[r]+'</td>':'')+'</tr>';
  }).join('')+'</tbody></table>';
- $('table-help').textContent=build?'Y aggiunge il termine completo della riga. X rende l’uscita non vincolata. La colonna T mostra il solo contributo del termine evidenziato.':'Gli indici di riga collegano tabella e mappa. X indica un’indifferenza, non un terzo valore logico.';
+ $('table-help').textContent=build?'Y aggiunge o rimuove il termine completo della riga. X rende l’uscita non vincolata. La colonna T mostra il solo contributo del termine evidenziato.':'Gli indici di riga collegano tabella e mappa. X indica un’indifferenza, non un terzo valore logico.';
  const grid=M.layout(n);$('group-form').value=form;$('manual').checked=manual;$('manual-tools').hidden=!manual;
  $('map').innerHTML='<table class="bl-kmap" aria-label="Mappa di Karnaugh in codice Gray"><thead><tr><th scope="col">'+grid.rowNames+' ∖ '+grid.colNames+'</th>'+grid.colCodes.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+grid.rows.map((row,i)=>'<tr><th scope="row">'+grid.rowCodes[i]+'</th>'+row.map(r=>{
  const ids=drawn.flatMap((g,i)=>g.rows.includes(r)?[i]:[]);
@@ -89,7 +93,7 @@ root.addEventListener('click',e=>{
  if(b.dataset.x!==undefined)toggleX(+b.dataset.x);
  if(b.dataset.link!==undefined){linked=+b.dataset.link;render();}
  if(b.dataset.cell!==undefined){const r=+b.dataset.cell;if(manual){selected.has(r)?selected.delete(r):selected.add(r);error(null);render();}else rowAction(r);}
- if(b.dataset.delete!==undefined){stop();terms.splice(+b.dataset.delete,1);cursor=Math.min(cursor,terms.length*2);changed();}
+ if(b.dataset.delete!==undefined){stop();removeTerm(+b.dataset.delete);changed();}
  if(b.dataset.removeGroup!==undefined){groups.splice(+b.dataset.removeGroup,1);render();}
  if(b.dataset.use){const src=M.minimize(values(),b.dataset.use).source;switchMode('function',true);formula=src;base=Array.from({length:1<<n},(_,r)=>M.evaluate(M.parse(src,n),M.inputs(n,r)));render();}
 });
