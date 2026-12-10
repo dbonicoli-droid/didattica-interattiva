@@ -12,7 +12,7 @@ description: "Costruzione per termini, tabella di verità, forme canoniche e sem
 
 Una funzione booleana associa a ogni combinazione degli ingressi un’uscita **0 oppure 1**. In questo laboratorio puoi costruirla per passi, scriverne l’espressione oppure partire dalla tabella di verità. La **mappa di Karnaugh** rappresenta le stesse righe in un ordine che aiuta a riconoscere le semplificazioni.
 
-Scegli da **due a quattro variabili**. Tabella, mappa e formule si aggiornano insieme.
+Scegli da **due a quattro variabili**. Tabella, mappa e formule si aggiornano insieme. Apri **Come si usa · le quattro modalità** nell’app per una guida rapida ai comandi; le spiegazioni dettagliate sono nelle sezioni successive.
 
 ::: {.content-visible when-format="html"}
 {{< include _logica-app.html >}}

@@ -1,5 +1,17 @@
 <main id="boolean-lab">
   <header class="bl-header"><div><p class="bl-eyebrow">Laboratorio di logica</p><h1>Tabella, funzione e Karnaugh</h1></div><div class="bl-header-actions"><button id="bl-theme" type="button">Tema scuro</button><button id="bl-full" type="button">Schermo intero</button><button id="bl-export" type="button">Esporta SVG</button></div></header>
+  <details class="bl-quick-guide bl-editor bl-explainer">
+    <summary>Come si usa · le quattro modalità</summary>
+    <p>Scegli da <strong>2 a 4 variabili</strong>, poi una delle quattro modalità in alto. Puoi anche caricare un <strong>Esempio</strong> pronto.</p>
+    <ol>
+      <li><strong>Da tutti 0 — somma di prodotti (SOP).</strong> Costruisci la funzione aggiungendo prodotti, per esempio <code>AB</code> o <code>A*!B</code>: ogni prodotto porta a 1 le righe in cui vale 1.</li>
+      <li><strong>Da tutti 1 — prodotto di somme (POS).</strong> Aggiungi fattori somma, per esempio <code>A+B</code>: ogni fattore porta a 0 le righe in cui vale 0.</li>
+      <li><strong>Tabella → funzione.</strong> Clicca le uscite Y per alternare <strong>0 → 1 → X → 0</strong>. L’app ricava le forme canoniche e semplificate e aggiorna la mappa di Karnaugh.</li>
+      <li><strong>Funzione → tabella.</strong> Scrivi un’espressione, per esempio <code>A*!B + !A*B</code>, poi premi <strong>Calcola tabella e mappa</strong>. Usa <code>*</code> per AND, <code>+</code> per OR e <code>!</code> per NOT; puoi inserire parentesi.</li>
+    </ol>
+    <p><strong>Nelle prime due modalità:</strong> cliccare Y aggiunge il termine completo della riga; ricliccare lo rimuove. Per termini incompleti usa la tastiera o i pulsanti dei letterali, poi <strong>Aggiungi termine</strong> o <strong>Aggiungi selezione</strong>. Con <strong>Avanti, Indietro e Riproduci/Pausa</strong> segui la costruzione passo per passo.</p>
+    <p><strong>Per semplificare:</strong> X indica un’uscita non vincolata. La mappa propone gruppi automatici; attiva <strong>Raggruppamento manuale</strong>, seleziona le celle e premi <strong>Aggiungi gruppo</strong> per ottenere una tua espressione. Colori uguali collegano i gruppi ai rispettivi termini.</p>
+  </details>
   <nav class="bl-modes" aria-label="Modalità del laboratorio">
     <button type="button" data-mode="sop" aria-pressed="true"><span>Da tutti 0</span>Somma di prodotti</button>
     <button type="button" data-mode="pos" aria-pressed="false"><span>Da tutti 1</span>Prodotto di somme</button>
