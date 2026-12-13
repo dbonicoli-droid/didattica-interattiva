@@ -8,6 +8,11 @@
 </header>
 <div id="news-feed" class="news-feed" tabindex="0" role="region" aria-label="Aggiornamenti recenti: scorri per leggere le altre notizie">
 <article class="news-item">
+<time datetime="2026-12-13T14:01:46+01:00">13/12/2026 · 14:01</time>
+<h3><a href="lezioni/2026-2027/2026-12-13-bozza-compito-recupero-3a-etc.qmd">3A ETC: bozza del compito di recupero</a></h3>
+<p>Disponibile in Lezioni in classe il documento con esercizi su circuiti, schemi a blocchi, logica combinatoria, cisterna e mappe di Karnaugh. Consultabile nel lettore integrato e scaricabile in PDF.</p>
+</article>
+<article class="news-item">
 <time datetime="2026-12-13T13:41:39+01:00">13/12/2026 · 13:41</time>
 <h3><a href="laboratori/logica-booleana.qmd">Karnaugh: entrambe le forme minime SOP e POS</a></h3>
 <p>Nel riquadro dei minimi automatici sono visibili insieme la SOP dai gruppi di 1 e la POS dai gruppi di 0, con costi e pulsanti separati. Entrambe le espressioni sono incluse anche nell’esportazione SVG.</p>
