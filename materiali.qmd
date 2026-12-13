@@ -15,6 +15,9 @@ Le edizioni PDF mantengono la forma delle dispense introduttive. Le pagine web p
 
 **Edizione delle dispense: 15 settembre 2026.** I PDF sono documenti in sviluppo: eventuali campi non ancora compilati o indicazioni provvisorie non costituiscono istruzioni operative del laboratorio.
 
+## TPSEE Elettrotecnici
+
+[Normativa e normazione (PDF, 15 pagine)](downloads/tpsee-elettrotecnici-normativa.pdf). Dispensa del [Modulo 1](corsi/tpsee-elettrotecnici/moduli/modulo-1.qmd#dispensa-normativa) con esempi di schemi, domande di autoverifica e sommario per il compito.
 
 ## Guida completa di laboratorio e sicurezza
 

@@ -16,6 +16,8 @@ Questa pagina offre una **sintesi introduttiva** degli argomenti del programma.
 
 [← Panoramica del Programma](index.qmd#panoramica-del-programma) · [PDF completo](/downloads/tpsee-elettrotecnici.pdf)
 
+[Dispensa di normativa del Modulo 1 (PDF)](/downloads/tpsee-elettrotecnici-normativa.pdf)
+
 []{#mod:1}
 
 **Primo periodo · 10 ore**
