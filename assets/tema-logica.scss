@@ -57,3 +57,7 @@
 
 .bl-map-tools button{font-size:12px}.bl-map-tools button[aria-pressed=true]{border:2px solid var(--bl-accent);background:var(--bl-accent-bg)}
 .bl-group-success{display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px;border:2px solid var(--bl-one);border-radius:10px;background:var(--bl-one-bg);color:var(--bl-one)}.bl-group-success>span{font-size:30px;font-weight:800;line-height:1}.bl-group-success strong{font-size:14px}.bl-group-success p{font-size:12px;line-height:1.5;margin:3px 0 0}
+
+/* Le forme minime SOP e POS si confrontano in verticale. */
+#bl-solutions .bl-minimum h4{font-size:15px;line-height:1.45;margin:0 0 5px;color:var(--bl-ink)}
+.bl-minimum+.bl-minimum{margin-top:16px;padding-top:16px;border-top:1px solid var(--bl-line)}

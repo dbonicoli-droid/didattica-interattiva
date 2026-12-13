@@ -53,7 +53,7 @@ function drawMap(){
  area.querySelector('.bl-map-overlay')?.remove();area.insertAdjacentHTML('beforeend','<svg class="bl-map-overlay" aria-hidden="true" viewBox="0 0 '+bounds.width+' '+bounds.height+'">'+rects+'</svg>');
 }
 function render(){
- const v=values(),sop=M.minimize(v,'sop'),pos=M.minimize(v,'pos'),best=M.compare(sop,pos)<=0?sop:pos;
+ const v=values(),sop=M.minimize(v,'sop'),pos=M.minimize(v,'pos');
  const build=mode==='sop'||mode==='pos',appliedCount=Math.floor(cursor/2),drawn=manual?groups:(form==='sop'?sop:pos).groups;
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
  $('n').value=n;$('builder').hidden=!build;$('function-editor').hidden=mode!=='function';$('function-input').value=formula;
@@ -64,7 +64,7 @@ function render(){
  $('built-expression').innerHTML='Y = '+(applied.length?applied.map(t=>'<span style="color:'+termColor(t.source)+'">'+(mode==='pos'?'(':'')+math(t.source)+(mode==='pos'?')':'')+'</span>').join(mode==='pos'?' · ':' + '):mode==='pos'?'1':'0');
  $('progress').textContent=appliedCount+' / '+terms.length+' termini applicati';$('first').disabled=$('back').disabled=cursor===0;$('next').disabled=cursor>=terms.length*2;$('play').disabled=!terms.length;
  $('terms').innerHTML=terms.map((t,i)=>'<span class="bl-term" style="border-left-color:'+termColor(t.source)+'" data-pending="'+(i>=appliedCount)+'"><strong>T'+(i+1)+'</strong><span class="bl-math" style="color:'+termColor(t.source)+'">'+math(t.source)+'</span><button type="button" data-delete="'+i+'" aria-label="Rimuovi T'+(i+1)+'">×</button></span>').join('')||'<span class="bl-help">Aggiungi il primo termine oppure scegli un esempio.</span>';
- $('step-note').textContent=build?(appliedCount?appliedCount+(appliedCount===1?' termine applicato.':' termini applicati.')+' Seleziona una riga per esaminarne il termine completo.':'Nessun termine applicato: Y = '+(mode==='pos'?'1':'0')+'.'):'Seleziona una riga per esaminarne il termine completo, oppure confronta le quattro espressioni sotto la mappa.';
+ $('step-note').textContent=build?(appliedCount?appliedCount+(appliedCount===1?' termine applicato.':' termini applicati.')+' Seleziona una riga per esaminarne il termine completo.':'Nessun termine applicato: Y = '+(mode==='pos'?'1':'0')+'.'):'Seleziona una riga per esaminarne il termine completo, oppure confronta le espressioni sotto la mappa.';
  if(mode==='function')$('function-preview').innerHTML='Y = '+math(formula);
  $('truth').innerHTML='<table class="bl-truth"><thead><tr><th scope="col">Riga</th>'+M.NAMES.slice(0,n).map(x=>'<th scope="col">'+x+'</th>').join('')+'<th scope="col" class="bl-output">Y</th><th scope="col">X</th></tr></thead><tbody>'+v.map((x,r)=>{
   const present=build&&rowTermIndex(r)>=0;
@@ -91,9 +91,13 @@ function render(){
   const a=M.canonical(v,f),isSop=f==='sop';
   return card('canonical-'+f,isSop?1:2,isSop?'Dagli 1 · somma di prodotti':'Dagli 0 · prodotto di somme',a.source,'<p class="bl-answer-caption">Tutti i termini completi, senza semplificazioni.</p><div class="bl-math">Y = '+math(a.source)+'</div><p class="bl-answer-cost">'+(isSop?'Σm':'ΠM')+'('+a.rows.join(', ')+')'+(dc.size?(isSop?' · X considerate 0':' · X considerate 1'):'')+'</p>');
  };
- const minimum=card('minimum',3,'Minimo automatico',best.source,'<p class="bl-answer-caption">'+best.form.toUpperCase()+' · '+costLabel(best)+(M.compare(sop,pos)===0?' · SOP e POS di pari costo':'')+'</p><div class="bl-math">Y = '+coloredSolution(best)+'</div><button type="button" data-use="'+best.form+'">Usa questa funzione</button>',' data-best="true"');
+ const minimumForm=a=>{
+  const isSop=a.form==='sop',count=a.terms+' '+(isSop?(a.terms===1?'prodotto':'prodotti'):(a.terms===1?'fattore somma':'fattori somma'))+' · '+a.literals+(a.literals===1?' letterale':' letterali');
+  return '<section class="bl-minimum" data-minimum-form="'+a.form+'" data-source="'+M.esc(a.source)+'"><h4>'+(isSop?'SOP minima · raggruppando gli 1':'POS minima · raggruppando gli 0')+'</h4><p class="bl-answer-cost">'+count+'</p><div class="bl-math">Y = '+coloredSolution(a)+'</div><button type="button" data-use="'+a.form+'">Usa la '+a.form.toUpperCase()+'</button></section>';
+ };
+ const minimum=card('minimum',3,'Minimi automatici · SOP e POS',null,minimumForm(sop)+minimumForm(pos),' data-best="true"');
  const ownContent=hasOwn?'<div id="bl-manual-result" class="bl-manual-result" data-complete="'+own.complete+'">'+(ownReady?'<div class="bl-math">Y = '+coloredSolution(own)+'</div>':'<p>Aggiungi il primo gruppo per costruire la tua espressione.</p>')+'<p>'+(own.complete?(own.optimal?'Copertura completa e minima.':'Copertura completa; puoi ancora ridurre termini o letterali.'):'Da coprire: righe '+own.missing.join(', ')+'. Espressione incompleta.')+'</p><p class="bl-answer-cost">'+costLabel(own)+' · '+form.toUpperCase()+'</p></div>':'<p>Attiva il raggruppamento manuale, seleziona le celle nella mappa e aggiungi i gruppi.</p><button type="button" data-enable-manual="true">Inizia a raggruppare</button>';
- $('solution-count').textContent='Canoniche, minimo e soluzione manuale';
+ $('solution-count').textContent='Canoniche, minime SOP/POS e soluzione manuale';
  $('solutions').innerHTML=canonicalCard('sop')+canonicalCard('pos')+minimum+card('manual',4,'Con i tuoi gruppi',hasOwn&&ownReady?own.source:null,ownContent,' data-complete="'+(hasOwn&&own.complete)+'"');
  $('dc-note').textContent=dc.size?'X alle righe '+[...dc].sort((a,b)=>a-b).join(', ')+'. Le forme possono differire sulle X, ma coincidono su tutte le uscite 0 e 1 assegnate.':'Ogni uscita è specificata: tutte le forme complete rappresentano la stessa tabella.';
  mapGroups=drawn;mapGrid=grid;queueMapDraw();height();
@@ -140,7 +144,7 @@ document.addEventListener('fullscreenchange',()=>{$('full').textContent=document
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){root.classList.remove('bl-expanded');document.body.classList.remove('bl-open');$('full').textContent='Schermo intero';}});
 $('export').onclick=()=>{
  const v=values(),grid=M.layout(n),style=getComputedStyle(document.documentElement),ink=style.getPropertyValue('--bl-ink').trim(),bg=style.getPropertyValue('--bl-panel').trim(),line=style.getPropertyValue('--bl-line').trim(),svg=[];
- const sop=M.minimize(v,'sop'),pos=M.minimize(v,'pos'),best=M.compare(sop,pos)<=0?sop:pos;const exports=['Dagli 1 (senza semplificare): '+M.canonical(v,'sop').source,'Dagli 0 (senza semplificare): '+M.canonical(v,'pos').source,'Minimo automatico: '+best.source];if(manual){const own=M.manualStatus(v,groups,form);exports.push('Gruppi manuali: '+own.source,own.complete?'Copertura completa':'Copertura incompleta');}
+ const sop=M.minimize(v,'sop'),pos=M.minimize(v,'pos');const exports=['Dagli 1 (senza semplificare): '+M.canonical(v,'sop').source,'Dagli 0 (senza semplificare): '+M.canonical(v,'pos').source,'SOP minima (dagli 1): '+sop.source,'POS minima (dagli 0): '+pos.source];if(manual){const own=M.manualStatus(v,groups,form);exports.push('Gruppi manuali: '+own.source,own.complete?'Copertura completa':'Copertura incompleta');}
  const lines=exports.flatMap(s=>[...s.matchAll(/.{1,60}/g)].map(m=>m[0]).concat([''])),svgHeight=Math.max(620,140+v.length*29,490+lines.length*22);
  const txt=(x,y,s,size=16)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'">'+M.esc(s)+'</text>';
  svg.push('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="'+svgHeight+'" viewBox="0 0 1200 '+svgHeight+'"><rect width="100%" height="100%" fill="'+bg+'"/><g fill="'+ink+'" font-family="monospace" xml:space="preserve">',txt(28,38,'Tabella, funzione e Karnaugh',24),txt(28,76,'Riga   '+M.NAMES.slice(0,n).join('   ')+'   | Y'));
