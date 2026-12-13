@@ -57,13 +57,29 @@
       default:throw Error('Operazione non valida.');
     }
   }
+  // Solo ordine di presentazione: nessun termine viene eliminato o semplificato.
+  function orderKey(ast) {
+    if(ast.op==='var')return ast.name;
+    if(ast.op==='const')return '~'+ast.value;
+    if(ast.op==='not')return orderKey(ast.a)+'~';
+    return factors(ast,ast.op).map(orderKey).sort().join('')+':'+ast.op;
+  }
+  function ordered(ast) {
+    if(ast.op==='not')return {...ast,a:ordered(ast.a)};
+    if(ast.op!=='and'&&ast.op!=='or')return ast;
+    return factors(ast,ast.op).map(ordered).sort((a,b)=>{
+      const x=orderKey(a),y=orderKey(b);return x<y?-1:x>y?1:0;
+    }).reduce((a,b)=>({op:ast.op,a,b}));
+  }
   function plain(ast) {
+    ast=ordered(ast);
     if(ast.op==='var')return ast.name;
     if(ast.op==='const')return String(ast.value);
     if(ast.op==='not')return '!'+(ast.a.op==='var'||ast.a.op==='const'?plain(ast.a):'('+plain(ast.a)+')');
     return '('+plain(ast.a)+(ast.op==='or'?' + ':' · ')+plain(ast.b)+')';
   }
   function math(ast) {
+    ast=ordered(ast);
     if(ast.op==='var')return esc(ast.name);
     if(ast.op==='const')return String(ast.value);
     if(ast.op==='not')return '<span class="bl-not">'+math(ast.a)+'</span>';
@@ -167,6 +183,6 @@
     return {...answer,missing,complete:!missing.length,optimal:!missing.length&&compare(answer,optimum)===0};
   }
   function factors(ast,op){return ast.op===op?[...factors(ast.a,op),...factors(ast.b,op)]:[ast];}
-  const API={NAMES,esc,inputs,parse,evaluate,plain,math,term,completeTerm,construction,validateValues,cubeRows,cubeTerm,groupFromRows,minimize,canonical,compare,solution,layout,manualStatus,factors};
+  const API={NAMES,esc,inputs,parse,evaluate,plain,math,orderKey,term,completeTerm,construction,validateValues,cubeRows,cubeTerm,groupFromRows,minimize,canonical,compare,solution,layout,manualStatus,factors};
   if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.BooleanLab=API;
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -8,6 +8,11 @@
 </header>
 <div id="news-feed" class="news-feed" tabindex="0" role="region" aria-label="Aggiornamenti recenti: scorri per leggere le altre notizie">
 <article class="news-item">
+<time datetime="2026-12-13T06:30:24+01:00">13/12/2026 · 06:30</time>
+<h3><a href="laboratori/logica-booleana.qmd">Karnaugh: raggruppa a mano e verifica il minimo</a></h3>
+<p>La mappa parte senza gruppi già risolti. Una spunta verde segnala un raggruppamento manuale completo e minimo; il pulsante «Mostra il raggruppamento migliore» rivela la soluzione su richiesta, conservando il lavoro dello studente. Le quattro espressioni sono in verticale, con un ordine coerente dei letterali e dei termini.</p>
+</article>
+<article class="news-item">
 <time datetime="2026-12-13T05:55:25+01:00">13/12/2026 · 05:55</time>
 <h3><a href="laboratori/logica-booleana.qmd">Logica booleana: selezione chiara e quattro risultati a confronto</a></h3>
 <p>Corretto il raggruppamento manuale nella mappa di Karnaugh: celle selezionate con spunta, nessuna evidenziazione automatica dell’ultimo termine e osservazione delle righe a scelta. Sempre visibili le forme canoniche dagli 1 e dagli 0, il minimo automatico e l’espressione dei gruppi manuali.</p>

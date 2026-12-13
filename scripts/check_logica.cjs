@@ -8,6 +8,11 @@ function oracle(values,form){
  return [0,0];
 }
 assert.deepEqual(evalAll('A + B*C',3),[0,0,0,1,1,1,1,1]);
+for(const [a,b] of [['C*!A*B','!A*B*C'],['C+!A+B','!A+B+C'],['BC+!AB+AC','AC+BC+!AB'],['(C+A)(B+!A)','(!A+B)(A+C)']]){
+ assert.equal(M.math(M.parse(a,3)),M.math(M.parse(b,3)),'Ordine coerente senza cambiare la funzione');
+ assert.deepEqual(evalAll(M.plain(M.parse(a,3)),3),evalAll(a,3));
+}
+assert.equal(M.math(M.parse('A+A',2)),'A + A','Nessuna semplificazione implicita');
 assert.deepEqual(evalAll("!(A+B)'",2),evalAll('A+B',2));
 assert.deepEqual(evalAll('Y = NOT A AND B OR A B\u0305',2),[0,1,1,0]);
 for(const bad of ['A+','A**B','(A+B','D','process.exit()','A ^ B'])assert.throws(()=>M.parse(bad,3));
