@@ -24,12 +24,23 @@ Scegli da **due a quattro variabili**. Tabella, mappa e formule si aggiornano in
 
 - **Da tutti 0 — somma di prodotti (SOP):** ogni termine prodotto porta a 1 le righe in cui vale 1. Gli 1 già presenti restano 1: la somma è un OR, quindi $1+1=1$.
 - **Da tutti 1 — prodotto di somme (POS):** ogni fattore somma porta a 0 le righe in cui vale 0. Gli zeri già presenti restano 0.
-- **Tabella → funzione:** clicca le uscite per alternare 0, 1 e X. Ottieni le due forme canoniche e le due forme semplificate.
+- **Tabella → funzione:** clicca le uscite per alternare 0, 1 e X. Ottieni le forme canoniche dagli 1 e dagli 0, il minimo automatico e l’espressione dei gruppi manuali.
 - **Funzione → tabella:** scrivi un’espressione con AND, OR, NOT e parentesi; l’app ne calcola la tabella e la mappa.
 
 Nei primi due modi, **cliccare l’uscita di una riga aggiunge il termine completo; un secondo clic lo rimuove**: un mintermine che vale 1 solo lì, oppure un maxtermine che vale 0 solo lì. Lo stesso termine viene inserito una sola volta, anche se scritto in un ordine diverso (per esempio `AB` e `BA`). L’uscita è ricalcolata usando tutti i termini rimasti: se un altro termine copre la stessa riga, rimuovere il solo termine completo può lasciare invariata l’uscita. Da tastiera o con i pulsanti dei letterali puoi inserire anche termini incompleti: per esempio $AB$, con tre variabili, interessa sia $ABC=110$ sia $ABC=111$.
 
-**Avanti** prima evidenzia il contributo di un termine e poi lo applica all’uscita. Usa **Indietro**, **Inizio** o **Riproduci/Pausa** per rivedere la costruzione; il tempo fra i passi è regolabile. Le etichette T identificano i termini, G i gruppi, r gli indici delle righe.
+**Avanti** applica un termine per volta. Usa **Indietro**, **Inizio** o **Riproduci/Pausa** per rivedere la costruzione; il tempo fra i passi è regolabile. Le etichette T identificano i termini, G i gruppi, r gli indici delle righe.
+
+L’aggiunta di un termine non seleziona automaticamente una riga. Per esaminare il **termine completo di una riga**, clicca il suo numero o gli ingressi nella tabella: compaiono la formula e la spiegazione, e la cella corrispondente viene evidenziata nella mappa. Il clic non modifica Y; riclicca per togliere l’evidenziazione. Il termine mostrato è un mintermine quando raggruppi gli 1, un maxtermine quando raggruppi gli 0.
+
+### Quattro risultati a confronto
+
+Sotto tabella e mappa sono sempre visibili:
+
+1. **Dagli 1:** somma di tutti i prodotti completi corrispondenti alle righe a 1, senza semplificazioni.
+2. **Dagli 0:** prodotto di tutte le somme complete corrispondenti alle righe a 0, senza semplificazioni.
+3. **Minimo automatico:** l’app confronta le forme minime SOP e POS e mostra quella di costo minore.
+4. **Con i tuoi gruppi:** l’espressione costruita con il raggruppamento manuale, con l’indicazione delle righe ancora da coprire.
 
 ### Scrivere le negazioni
 
@@ -39,7 +50,7 @@ Puoi scrivere `AB` oppure `A*B` per il prodotto, `A+B` per la somma, `!A` oppure
 
 Una **X** indica che, per quella combinazione degli ingressi, non è richiesto un particolare valore dell’uscita. Non è un terzo valore logico: nella semplificazione la si può trattare come 0 o come 1. Non è necessario includere tutte le X nei gruppi.
 
-La mappa propone automaticamente una copertura minima. Puoi scegliere se raggruppare **gli 1 per la SOP** oppure **gli 0 per la POS**. Attiva **Raggruppamento manuale**, seleziona le celle e premi **Aggiungi gruppo** per costruire una tua espressione. I gruppi devono:
+La mappa parte sempre dai gruppi di **1 per la SOP**. Puoi scegliere esplicitamente di raggruppare **gli 0 per la POS**: la scelta è indipendente dalla forma mostrata come minimo automatico. Attiva **Raggruppamento manuale**, seleziona le celle e premi **Aggiungi gruppo** per costruire una tua espressione. Una **spunta** e un bordo pieno identificano le celle selezionate, anche quando la stessa riga è osservata nella tabella. I gruppi devono:
 
 - contenere 1, 2, 4, 8 o 16 celle, formando rettangoli validi nell’ordine Gray;
 - includere solo il valore scelto e, facoltativamente, X;
