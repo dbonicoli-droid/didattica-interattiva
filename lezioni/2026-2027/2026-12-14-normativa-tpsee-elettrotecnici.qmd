@@ -1,0 +1,37 @@
+---
+title: "Normativa e normazione · Dispensa"
+sidebar: risorse
+date: "2026-12-14"
+date-format: "DD/MM/YYYY"
+classe: "3A ETC"
+materia: "TPSEE"
+description: "Dispensa del Modulo 1 su norme tecniche, regola dell’arte e schemi elettrici, con esempi e domande di autoverifica."
+toc: false
+---
+
+**3A ETC · TPSEE · A.S. 2026–2027**
+
+La dispensa del Modulo 1 spiega come nascono le norme tecniche e come si applica il principio della regola dell’arte. Il punto luce è illustrato con lo schema funzionale, quello di montaggio e l’unifilare. In fondo trovi il sommario per il compito e le risposte alle domande di autoverifica.
+
+<div class="lesson-downloads">
+<a class="btn btn-primary" href="../../downloads/tpsee-elettrotecnici-normativa.pdf" download="tpsee-elettrotecnici-normativa.pdf">Scarica il PDF</a>
+<a class="btn btn-outline-primary" href="../../downloads/tpsee-elettrotecnici-normativa.pdf" target="_blank" rel="noopener">Apri il PDF separatamente</a>
+</div>
+
+## Leggi la dispensa
+
+<div class="lesson-reader" data-pdf="../../downloads/tpsee-elettrotecnici-normativa.pdf" aria-label="Lettore della dispensa di normativa">
+<div class="lesson-toolbar" role="group" aria-label="Controlli del documento">
+<button type="button" data-action="out" disabled aria-label="Riduci zoom">−</button>
+<output class="lesson-zoom" aria-live="polite">Caricamento…</output>
+<button type="button" data-action="in" disabled aria-label="Aumenta zoom">+</button>
+<button type="button" data-action="fit" disabled>Adatta alla larghezza</button>
+<button type="button" data-action="full">Schermo intero</button>
+</div>
+<p class="lesson-status" role="status">Caricamento della dispensa…</p>
+<div class="lesson-scroll" tabindex="0" role="region" aria-label="Pagine della dispensa"><div class="lesson-pages"></div></div>
+<noscript>Abilita JavaScript per il lettore integrato oppure scarica il PDF.</noscript>
+</div>
+<script type="module" src="../../assets/lezioni/reader.js"></script>
+
+[Modulo 1 · Normativa e legislazione](../../corsi/tpsee-elettrotecnici/moduli/modulo-1.qmd#dispensa-normativa) · [Lezioni in classe](../index.qmd)
