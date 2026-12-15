@@ -1,6 +1,5 @@
 ---
 sidebar: tpsee-elettrotecnici
-stato: da-scrivere
 title: "Modulo 1 / Normativa e legislazione"
 subtitle: "Modulo di approfondimento"
 ---
@@ -9,17 +8,7 @@ subtitle: "Modulo di approfondimento"
 
 ## Dispensa di normativa {#dispensa-normativa .unnumbered}
 
-[Normativa e normazione (PDF)](/downloads/tpsee-elettrotecnici-normativa.pdf) tratta le norme tecniche, la regola dell’arte e la rappresentazione degli impianti. Include il punto luce in tre schemi, una tabella dei simboli e il sommario per il compito.
-
-::: {.callout-note icon=false}
-## ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} Approfondimenti in preparazione
-
-Gli approfondimenti in questa pagina e gli esercizi arriveranno con lo svolgimento delle lezioni.
-
-[Vai alla sintesi del modulo 1 →](../modulo-1.qmd){.btn .btn-primary}
-
-Puoi consultare anche i [componenti](/risorse/componenti/index.qmd) e il [laboratorio](/laboratori/index.qmd).
-:::
+[Normativa e normazione (PDF)](/downloads/tpsee-elettrotecnici-normativa.pdf) · [Leggi nel sito con il lettore PDF](/lezioni/2026-2027/2026-12-14-normativa-tpsee-elettrotecnici.qmd)
 
 ::: {.unit-index}
 ## Unità didattiche del modulo {.unnumbered}
@@ -29,14 +18,86 @@ Puoi consultare anche i [componenti](/risorse/componenti/index.qmd) e il [labora
 - [U.D. 1.3 / Leggi principali nel settore elettrico](#ud:1.3)
 :::
 
-## U.D. 1.1 / Normalizzazione, unificazione e armonizzazione ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:1.1}
+## Perché servono regole tecniche comuni {#ud:1.1}
 
-[Vedi nella sintesi →](../modulo-1.qmd#ud:1.1){.wip-link}
+Chi progetta, monta e verifica un impianto deve poter interpretare gli stessi schemi e confrontare prodotti provati nelle stesse condizioni. Le **norme tecniche** sono riferimenti elaborati per consenso che possono contenere definizioni, requisiti, linee guida e metodi di prova. L’attività di elaborazione si chiama **normazione**, detta anche **normalizzazione** in questo contesto.
 
-## U.D. 1.2 / Organismi normatori ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:1.2}
+| Concetto | Che cosa si fa | Perché è utile |
+|---|---|---|
+| **Normalizzazione** | Si definisce un metodo comune per provare la protezione degli involucri. | Il codice IP permette di confrontare involucri di costruttori diversi. |
+| **Unificazione** | Si scelgono dimensioni comuni per l’aggancio a una guida. | Apparecchi con lo stesso attacco possono essere montati sulla stessa guida. Per sostituirli si controllano anche i dati elettrici. |
+| **Armonizzazione** | Si coordinano riferimenti tecnici di paesi diversi, per esempio recependo la stessa norma europea. | I produttori e i tecnici possono lavorare con criteri coerenti in più paesi. |
 
-[Vedi nella sintesi →](../modulo-1.qmd#ud:1.2){.wip-link}
+Unificazione e armonizzazione descrivono **due scopi della normazione**. Uno stesso progetto può definire prove comuni, scegliere un attacco unico e allineare i riferimenti tra paesi. [UNI · La normazione](https://www.uni.com/normazione/)
 
-## U.D. 1.3 / Leggi principali nel settore elettrico ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:1.3}
+## Come collaborano IEC, CENELEC e CEI {#ud:1.2}
 
-[Vedi nella sintesi →](../modulo-1.qmd#ud:1.3){.wip-link}
+| Organismo | Ambito | Che cosa fa |
+|---|---|---|
+| **IEC** | Internazionale | Riunisce gli esperti dei comitati nazionali ed elabora norme elettrotecniche internazionali. |
+| **CENELEC** | Europeo | Elabora norme europee EN. Può adottare documenti IEC, che in questo caso danno origine a norme EN IEC. |
+| **CEI** | Italiano | Elabora norme italiane, partecipa ai lavori internazionali ed europei e recepisce le norme elettrotecniche europee. |
+
+In una sigla come **CEI EN IEC 62680-1-3**, la parte **IEC** indica l’origine internazionale, **EN** l’adozione europea e **CEI** il recepimento italiano. Recepire una EN significa attribuirle lo status di norma nazionale secondo le procedure previste. Una norma IEC pubblicata a livello internazionale richiede un passaggio di adozione. [CEN-CENELEC · Norme europee](https://www.cencenelec.eu/european-standardization/european-standards/)
+
+### Il caso della ricarica USB-C {#usb-c}
+
+1. L’industria elabora nel consorzio **USB-IF** le specifiche per connettori, cavi e funzionamento dell’interfaccia.
+2. L’**IEC** pubblica la serie IEC 62680. La parte **1-3** riguarda cavi e connettori USB-C. La **1-2** riguarda USB Power Delivery, il protocollo che consente a sorgente e dispositivo di concordare le condizioni di alimentazione.
+3. Il **CENELEC** adotta i riferimenti europei. Il **CEI** recepisce le norme EN nel sistema italiano.
+4. L’**Unione europea** introduce l’obbligo giuridico con la Direttiva (UE) 2022/2380. Le prescrizioni si applicano dal **28 dicembre 2024** a categorie che comprendono telefoni e tablet e dal **28 aprile 2026** anche ai portatili, nei casi previsti per i prodotti immessi sul mercato.
+
+Scegliere una porta comune è **unificazione**, definirne requisiti e prove è **normazione**, allineare i riferimenti nei paesi europei è **armonizzazione**. La forma della porta consente di riconoscere il connettore. La potenza di ricarica dipende anche dalle caratteristiche del dispositivo, dell’alimentatore e del cavo. [Commissione europea · Ricarica comune](https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en) · [Direttiva (UE) 2022/2380](https://eur-lex.europa.eu/eli/dir/2022/2380/oj)
+
+### Come cercare una norma CEI {#riferimenti-cei}
+
+Il [catalogo MyNorma CEI](https://mycatalogo.ceinorme.it/) permette di cercare per sigla o argomento. Una volta individuato il documento, si controllano **campo di applicazione**, **edizione** e **aggiornamenti**. Un impianto può richiedere più documenti, ciascuno per un aspetto.
+
+| Che cosa devo esaminare? | Riferimento da cercare |
+|---|---|
+| Impianto utilizzatore in bassa tensione | CEI 64-8 |
+| Identificazione dei conduttori | CEI EN IEC 60445 e CEI 64-8, parte 5 |
+| Lavori su impianti elettrici | CEI 11-27 |
+| Connessione dell’utente a una rete pubblica in bassa tensione | CEI 0-21 |
+| Equipaggiamento elettrico di una macchina | CEI EN 60204-1 |
+| Protezione dell’involucro espressa dal codice IP | CEI EN 60529 |
+
+Per una macchina in laboratorio rientrano quindi in riferimenti diversi **l’equipaggiamento della macchina** e **la linea dell’edificio che la alimenta**. La CEI 64-8 è articolata in più parti, dedicate fra l’altro a protezioni, scelta e posa dei componenti e verifiche. [CEI · Catalogo CEI 64-8](https://mycatalogo.ceinorme.it/book/item/00M000253?lang=it&sso=y)
+
+## Leggi, norme tecniche e regola dell’arte {#ud:1.3}
+
+La **legge** stabilisce gli obblighi applicabili. Una **norma tecnica** fornisce criteri condivisi per progettare, realizzare e verificare. In generale il suo uso è volontario. Determinati requisiti possono diventare obbligatori quando sono imposti da una disposizione applicabile.
+
+### Due modi di dimostrare la regola dell’arte {#regola-dell-arte}
+
+La **legge 186/1968** richiede la realizzazione a regola d’arte. Seguire le **norme CEI pertinenti** è una via riconosciuta dalla legge per soddisfare questo requisito. Per gli impianti degli edifici il **D.M. 37/2008** richiama anche norme pertinenti UNI e di altri enti di normazione di paesi UE o SEE, nel rispetto della normativa vigente.
+
+Una soluzione alternativa si valuta in **casi particolari**. Chi la sceglie deve rispettare tutti gli obblighi applicabili e dimostrarne l’adeguatezza con calcoli, prove e documentazione. Per esempio, un supporto isolante progettato per un montaggio particolare richiede prove coerenti con le condizioni d’uso, comprese le sollecitazioni termiche e meccaniche. Per il lavoro ordinario si parte dalle soluzioni delle norme pertinenti. [Legge 186/1968](https://www.gazzettaufficiale.it/eli/id/1968/03/23/068U0186/sg) · [D.M. 37/2008, art. 6](https://www.normattiva.it/eli/id/2008/03/12/008G0060/CONSOLIDATED)
+
+### Disposizioni da riconoscere {#disposizioni-elettriche}
+
+| Riferimento | Che cosa introduce o disciplina |
+|---|---|
+| **Legge 186/1968** | Obbligo della regola dell’arte e riconoscimento del ruolo delle norme CEI. |
+| **Legge 46/1990**, riferimento storico | Sicurezza degli impianti, imprese abilitate e dichiarazione di conformità. All’art. 7 richiamava messa a terra e differenziale ad alta sensibilità, oppure sistemi di protezione equivalenti. |
+| **D.P.R. 447/1991**, regolamento storico | Attuava la legge 46/1990. Fra i criteri di adeguamento degli impianti preesistenti indicava il differenziale fino a 30 mA, insieme alle altre protezioni previste. |
+| **D.M. 37/2008** | Impianti al servizio degli edifici, abilitazione, progetto, realizzazione, verifiche e dichiarazione di conformità. |
+| **D.Lgs. 81/2008** | Salute e sicurezza sul lavoro. Il Titolo III, Capo III riguarda anche rischio elettrico, controlli e lavori su impianti. |
+
+L’art. 6, comma 3, del D.M. 37/2008 tratta un caso preciso: gli impianti abitativi realizzati prima del **13 marzo 1990**. Il criterio di adeguatezza comprende sezionamento e protezione dalle sovracorrenti all’origine, protezione contro i contatti diretti e protezione contro i contatti indiretti oppure un differenziale con corrente differenziale nominale d’intervento fino a **30 mA**. Per capire che cosa rileva il «salvavita», vedi [magnetotermico, differenziale e PE](modulo-3.qmd#protezioni-circuiti). [D.M. 37/2008](https://www.normattiva.it/eli/id/2008/03/12/008G0060/CONSOLIDATED)
+
+### Dal progetto alla dichiarazione di conformità
+
+Se si aggiunge una linea in un’abitazione, il progetto definisce il lavoro. L’impresa abilitata realizza l’intervento, esegue le verifiche di sua competenza e rilascia al committente la dichiarazione di conformità con gli allegati previsti. Il D.M. 37/2008 distingue i casi in cui il progetto deve essere redatto da un professionista iscritto all’albo. [D.M. 37/2008, artt. 5 e 7](https://www.normattiva.it/eli/id/2008/03/12/008G0060/CONSOLIDATED)
+
+### Ripasso
+
+[Domande su normazione, USB-C e regola dell’arte](../esercizi-metti-insieme-i-moduli.qmd#es:normativa) · [Il punto luce in tre schemi](modulo-2.qmd#ud:2.1) · [Cavi, cassette e protezioni](modulo-3.qmd)
+
+## Corrispondenza con il programma {.unnumbered}
+
+| Unità didattica | Contenuti |
+|---|---|
+| U.D. 1.1 | [Normalizzazione, unificazione e armonizzazione](#ud:1.1) |
+| U.D. 1.2 | [Organismi normatori](#ud:1.2) |
+| U.D. 1.3 | [Leggi principali nel settore elettrico](#ud:1.3) |

@@ -8,6 +8,11 @@
 </header>
 <div id="news-feed" class="news-feed" tabindex="0" role="region" aria-label="Aggiornamenti recenti: scorri per leggere le altre notizie">
 <article class="news-item">
+<time datetime="2026-12-15T14:45:20+01:00">15/12/2026 · 14:45</time>
+<h3><a href="corsi/tpsee-elettrotecnici/index.qmd#moduli">TPSEE Elettrotecnici · Normativa, schemi e componenti</a></h3>
+<p>Nei moduli trovi il caso USB-C, i tre schemi di un punto luce, la tabella dei simboli e le spiegazioni su cavi, grado IP e protezioni. Aggiunti esercizi con soluzioni a comparsa.</p>
+</article>
+<article class="news-item">
 <time datetime="2026-12-13T22:48:10+01:00">13/12/2026 · 22:48</time>
 <h3><a href="corsi/tpsee-elettrotecnici/moduli/modulo-1.qmd#dispensa-normativa">TPSEE Elettrotecnici · Dispensa di normativa</a></h3>
 <p>Nel Modulo 1 è disponibile il PDF su norme tecniche, regola dell’arte e schemi elettrici, con domande di autoverifica e sommario per il compito.</p>

@@ -1,20 +1,10 @@
 ---
-stato: da-scrivere
+sidebar: tpsee-elettrotecnici
 title: "Modulo 4 / Tecnologia dei materiali"
 subtitle: "Modulo di approfondimento"
 ---
 
 [← Programma del corso](../index.qmd#moduli) · [Sintesi del modulo](../modulo-4.qmd) · [Mappa concettuale](../mappe.qmd#mappa-et-modulo-4)
-
-::: {.callout-note icon=false}
-## ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} Questa pagina è ancora da scrivere
-
-Qui trovi per ora solo la struttura: i titoli delle unità didattiche e i rimandi. Le spiegazioni, gli esempi e gli esercizi arriveranno con lo svolgimento delle lezioni. La **sintesi del programma** è invece già scritta.
-
-[Vai alla sintesi del modulo 4 →](../modulo-4.qmd){.btn .btn-primary}
-
-Puoi consultare anche i [componenti](/risorse/componenti/index.qmd) e il [laboratorio](/laboratori/index.qmd).
-:::
 
 ::: {.unit-index}
 ## Unità didattiche del modulo {.unnumbered}
@@ -25,18 +15,41 @@ Puoi consultare anche i [componenti](/risorse/componenti/index.qmd) e il [labora
 - [U.D. 4.4 / Materiali isolanti: caratteristiche. Tipi di isolanti, invecchiamento termico e classi di isolamento](#ud:4.4)
 :::
 
-## U.D. 4.1 / Classificazione dei materiali in base alla loro funzione ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:4.1}
+## Ruolo dei materiali {#ud:4.1}
 
-[Vedi nella sintesi →](../modulo-4.qmd#ud:4.1){.wip-link}
+In un cavo il metallo trasporta la corrente, il rivestimento isolante separa parti a diverso potenziale e la guaina contribuisce alla protezione meccanica e ambientale. [Classificazione dei materiali in base alla funzione](../modulo-4.qmd#ud:4.1)
 
-## U.D. 4.2 / Proprietà dei materiali: meccaniche, elettriche e termiche ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:4.2}
+## Proprietà elettriche, meccaniche e termiche {#ud:4.2}
 
-[Vedi nella sintesi →](../modulo-4.qmd#ud:4.2){.wip-link}
+La scelta del materiale dipende da come lavora il componente. In un supporto isolante contano, per esempio, la tenuta elettrica, il carico meccanico e la temperatura nelle condizioni d’uso. [Proprietà ed esempio di scelta motivata](../modulo-4.qmd#ud:4.2)
 
-## U.D. 4.3 / Materiali conduttori: caratteristiche. Rame e alluminio e loro leghe ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:4.3}
+## Rame e alluminio {#ud:4.3}
 
-[Vedi nella sintesi →](../modulo-4.qmd#ud:4.3){.wip-link}
+A pari lunghezza e sezione, il rame ha resistenza minore dell’alluminio. Cambiando materiale si ricalcola la sezione e si verifica l’idoneità dei morsetti. [Confronto fra rame e alluminio](../modulo-4.qmd#ud:4.3) · [Effetto della temperatura sulla resistenza](../approfondimenti.qmd#app:temperatura)
 
-## U.D. 4.4 / Materiali isolanti: caratteristiche. Tipi di isolanti, invecchiamento termico e classi di isolamento ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:4.4}
+## Isolanti e protezione degli apparecchi {#ud:4.4}
 
-[Vedi nella sintesi →](../modulo-4.qmd#ud:4.4){.wip-link}
+Gli isolanti separano parti a potenziale diverso. Calore, umidità e sollecitazioni ne influenzano la scelta e il deterioramento nel tempo. La **classe termica**, per esempio 155 (F), descrive il comportamento di un sistema isolante al calore. [Materiali isolanti, invecchiamento e classi termiche](../modulo-4.qmd#ud:4.4)
+
+### Classi di protezione I, II e III {#classi-protezione}
+
+La **classe di protezione** dice come l’apparecchio protegge dalle conseguenze di un contatto elettrico. Si legge insieme ai dati dell’involucro e dell’alimentazione. Un apparecchio può avere contemporaneamente, per esempio, **classe I** come protezione elettrica e **IP65** come grado dell’involucro.
+
+| Classe | Come si ottiene la protezione | Come si riconosce |
+|---|---|---|
+| **I** | Isolamento principale e collegamento al PE delle masse, con le protezioni previste dall’impianto. | Si individua il morsetto per il conduttore di protezione, identificato con il simbolo PE. |
+| **II** | Doppio isolamento o isolamento rinforzato. | Simbolo del quadrato dentro un quadrato. |
+| **III** | Alimentazione a bassissima tensione di sicurezza. Le tensioni interne restano entro i limiti previsti per la classe. | Simbolo III dentro un rombo. |
+
+Un circuito **SELV** impiega una sorgente di sicurezza ed è separato dagli altri circuiti e dalla terra. I limiti generali sono 50 V in alternata o 120 V in continua non ondulata. Specifiche applicazioni richiedono valori inferiori.
+
+Il [grado IP](modulo-3.qmd#grado-ip) descrive accesso, solidi e acqua. La [protezione differenziale](modulo-3.qmd#protezioni-circuiti) è una funzione dell’impianto. La classe dell’apparecchio stabilisce invece, fra l’altro, se le masse devono essere collegate al PE. [Elsäkerhetsverket · Classi di protezione](https://elsakerhetsverket.se/en/professionals/manufacturers-importers-and-distributors/the-different-product-requirements/other-markings-on-products/protection-classes-for-electrical-equipment) · [Esercizio su una lampada di classe I](../esercizi-metti-insieme-i-moduli.qmd#es:classe-e-ip)
+
+## Corrispondenza con il programma {.unnumbered}
+
+| Unità didattica | Contenuti |
+|---|---|
+| U.D. 4.1 | [Classificazione dei materiali](#ud:4.1) |
+| U.D. 4.2 | [Proprietà meccaniche, elettriche e termiche](#ud:4.2) |
+| U.D. 4.3 | [Materiali conduttori](#ud:4.3) |
+| U.D. 4.4 | [Materiali isolanti, classi termiche e protezione](#ud:4.4) |

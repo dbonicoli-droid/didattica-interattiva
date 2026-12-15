@@ -213,4 +213,4 @@ Tutti i livelli richiedono sicurezza. Un [impianto](/risorse/glossario/index.qmd
 **Attività.** Confronta due abitazioni immaginarie: una con comandi locali e una con gestione coordinata di luci e carichi. Elenca le funzioni, senza attribuire un livello finché non hai verificato tutti i requisiti applicabili.
 
 
-[Vai al modulo di approfondimento →](moduli/modulo-3.qmd)
+[Approfondisci cavi, cassette e protezioni →](moduli/modulo-3.qmd#ud:3.1)

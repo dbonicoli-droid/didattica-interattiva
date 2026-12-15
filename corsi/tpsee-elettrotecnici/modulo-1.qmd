@@ -18,6 +18,8 @@ Questa pagina offre una **sintesi introduttiva** degli argomenti del programma.
 
 [Dispensa di normativa del Modulo 1 (PDF)](/downloads/tpsee-elettrotecnici-normativa.pdf)
 
+[Approfondisci il caso USB-C, la regola dell’arte e il ruolo delle norme CEI](moduli/modulo-1.qmd#ud:1.1).
+
 []{#mod:1}
 
 **Primo periodo · 10 ore**

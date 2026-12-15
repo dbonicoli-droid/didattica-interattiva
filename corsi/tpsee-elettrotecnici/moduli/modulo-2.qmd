@@ -1,20 +1,10 @@
 ---
-stato: da-scrivere
+sidebar: tpsee-elettrotecnici
 title: "Modulo 2 / Rappresentazione grafica dei componenti elettrici ed elettronici"
 subtitle: "Modulo di approfondimento"
 ---
 
 [← Programma del corso](../index.qmd#moduli) · [Sintesi del modulo](../modulo-2.qmd) · [Mappa concettuale](../mappe.qmd#mappa-et-modulo-2)
-
-::: {.callout-note icon=false}
-## ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} Questa pagina è ancora da scrivere
-
-Qui trovi per ora solo la struttura: i titoli delle unità didattiche e i rimandi. Le spiegazioni, gli esempi e gli esercizi arriveranno con lo svolgimento delle lezioni. La **sintesi del programma** è invece già scritta.
-
-[Vai alla sintesi del modulo 2 →](../modulo-2.qmd){.btn .btn-primary}
-
-Puoi consultare anche i [componenti](/risorse/componenti/index.qmd) e il [laboratorio](/laboratori/index.qmd).
-:::
 
 ::: {.unit-index}
 ## Unità didattiche del modulo {.unnumbered}
@@ -25,18 +15,67 @@ Puoi consultare anche i [componenti](/risorse/componenti/index.qmd) e il [labora
 - [U.D. 2.4 / Disegno di un impianto elettrico in un appartamento](#ud:2.4)
 :::
 
-## U.D. 2.1 / Classificazione degli schemi elettrici ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:2.1}
+## Uno stesso punto luce in tre schemi {#ud:2.1}
 
-[Vedi nella sintesi →](../modulo-2.qmd#ud:2.1){.wip-link}
+Il punto luce comprende l’interruttore unipolare **S1** e la lampada **E1**. Le sigle **L**, **N** e **PE** indicano rispettivamente fase, neutro e conduttore di protezione. **L′** è la fase comandata, cioè il conduttore a valle di S1 verso la lampada. Nel caso rappresentato, il PE collega a terra la **massa** di E1, la parte metallica accessibile che può andare in tensione in caso di guasto d’isolamento.
 
-## U.D. 2.2 / Segni grafici dei componenti elettrici secondo le norme CEI ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:2.2}
+### Schema funzionale
 
-[Vedi nella sintesi →](../modulo-2.qmd#ud:2.2){.wip-link}
+![S1 interrompe la fase L. Il tratto L′ collega S1 a E1.](/assets/dispense/tpsee-elettrotecnici/normativa/punto-luce-funzionale.png){fig-alt="S1 interrompe la fase L. Il tratto L′ collega S1 a E1. Il neutro è collegato a E1 e il PE alla sua massa."}
 
-## U.D. 2.3 / Disegno elettrico con ProgeCAD ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:2.3}
+Lo scopo è capire **come funziona il circuito**. Quando S1 chiude il contatto, si completa il percorso dalla fase alla lampada e al neutro. Quando S1 apre il contatto, interrompe la fase.
 
-[Vedi nella sintesi →](../modulo-2.qmd#ud:2.3){.wip-link}
+### Schema di montaggio
 
-## U.D. 2.4 / Disegno di un impianto elettrico in un appartamento ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:2.4}
+![Collegamenti del punto luce fra cassetta, interruttore e lampada.](/assets/dispense/tpsee-elettrotecnici/normativa/punto-luce-montaggio.png){fig-alt="Collegamenti fra la cassetta D1, i morsetti L e 1 di S1, i morsetti di E1 e la sua massa."}
 
-[Vedi nella sintesi →](../modulo-2.qmd#ud:2.4){.wip-link}
+Lo scopo è capire **quali fili collegano i singoli morsetti**. In D1 arrivano fase, neutro e PE. La fase va al morsetto L di S1, mentre dal morsetto 1 rientra in D1 come L′ e prosegue verso E1. Neutro e PE vanno da D1 a E1. [Colori dei conduttori e comando sulla fase](modulo-3.qmd#colori-e-comandi)
+
+### Schema unifilare
+
+![Una linea per ciascun tratto tra cassetta, interruttore e lampada.](/assets/dispense/tpsee-elettrotecnici/normativa/punto-luce-unifilare.png){fig-alt="L, N e PE arrivano a D1. L e L′ collegano D1 a S1. L′, N e PE collegano D1 a E1."}
+
+Lo scopo è capire **quali conduttori percorrono ciascun tratto**. La linea raggruppa i conduttori dello stesso percorso. Nella convenzione della figura una stanghetta obliqua semplice indica una fase, una stanghetta con punto indica il neutro e una con barretta terminale indica il PE.
+
+| Tratto | Conduttori |
+|---|---|
+| Alimentazione → D1 | L, N, PE |
+| D1 ↔ S1 | L, L′ |
+| D1 → E1 | L′, N, PE |
+
+La **planimetria** aggiunge l’informazione spaziale, per esempio la posizione dell’interruttore accanto alla porta. Il [laboratorio del punto luce da tre punti](/laboratori/luce-tre-punti.qmd#schemi-finali) mostra il confronto su un comando più articolato.
+
+## Leggere i simboli circuitali e di pianta {#ud:2.2}
+
+I **simboli circuitali** rendono leggibile il funzionamento. I **simboli di pianta** identificano apparecchi e comandi nella loro posizione nei locali. Nello schema di montaggio si aggiungono sigle, morsetti e fili. Il repertorio di riferimento per i segni grafici è la [IEC 60617](https://webstore.iec.ch/en/publication/2723).
+
+| Dispositivo | Simbolo circuitale | Simbolo di pianta |
+|---|---|---|
+| Interruttore unipolare S1 | ![Contatto unipolare aperto](/assets/dispense/tpsee-elettrotecnici/normativa/interruttore-circuitale.png){width=110} | ![Cerchio, asta obliqua e breve tratto terminale](/assets/dispense/tpsee-elettrotecnici/normativa/interruttore-pianta.png){width=65} |
+| Pulsante S1 | ![Contatto con azionamento a pulsante](/assets/dispense/tpsee-elettrotecnici/normativa/pulsante-circuitale.png){width=110} | ![Due cerchi concentrici](/assets/dispense/tpsee-elettrotecnici/normativa/pulsante-pianta.png){width=65} |
+| Deviatore S1 | ![Un morsetto comune e due vie](/assets/dispense/tpsee-elettrotecnici/normativa/deviatore-circuitale.png){width=110} | ![Cerchio con due aste](/assets/dispense/tpsee-elettrotecnici/normativa/deviatore-pianta.png){width=65} |
+| Invertitore S1 | ![Due contatti solidali con collegamenti diretti e incrociati](/assets/dispense/tpsee-elettrotecnici/normativa/invertitore-circuitale.png){width=110} | ![Cerchio con quattro aste](/assets/dispense/tpsee-elettrotecnici/normativa/invertitore-pianta.png){width=65} |
+| Lampada E1 | ![Cerchio con croce fra i due terminali](/assets/dispense/tpsee-elettrotecnici/normativa/lampada-circuitale.png){width=110} | ![Cerchio con croce](/assets/dispense/tpsee-elettrotecnici/normativa/lampada-pianta.png){width=65} |
+| Presa 2P+T X1 | ![Contatti della presa per L, N e PE](/assets/dispense/tpsee-elettrotecnici/normativa/presa-circuitale.png){width=110} | ![Simbolo di pianta della presa con contatto di protezione](/assets/dispense/tpsee-elettrotecnici/normativa/presa-pianta.png){width=65} |
+| Relè K1 | ![Bobina A1 e A2 e contatto con la stessa sigla K1](/assets/dispense/tpsee-elettrotecnici/normativa/rele-circuitale.png){width=110} | — |
+| Magnetotermico QF1 | ![Contatto con indicazione delle protezioni termica e da sovracorrente](/assets/dispense/tpsee-elettrotecnici/normativa/magnetotermico-circuitale.png){width=110} | — |
+| Differenziale bipolare QD1 | ![Due contatti solidali con indicazione della funzione differenziale](/assets/dispense/tpsee-elettrotecnici/normativa/differenziale-circuitale.png){width=110} | — |
+
+I contatti sono disegnati nella **condizione di riferimento**, tipicamente a riposo. Il breve tratto in fondo all’asta del simbolo di pianta di S1 indica l’interruttore unipolare. Bobina e contatto del relè si riconoscono dalla sigla comune K1. Nei disegni delle protezioni **I>** e **θ** indicano i rispettivi interventi di massima corrente e termico. **IΔ** identifica la funzione differenziale.
+
+## Dal disegno in scala al progetto {#ud:2.3}
+
+In CAD si disegna il modello nelle dimensioni reali, separando muri, apparecchi, collegamenti, testi e quote in layer. I simboli riutilizzabili diventano blocchi. La scala si sceglie in stampa e si controlla misurando sul foglio una quota nota. [Procedura in ProgeCAD ed esempio in scala 1:50](../modulo-2.qmd#ud:2.3)
+
+### Un appartamento e i suoi elaborati {#ud:2.4}
+
+La planimetria indica dove si trovano punti luce, comandi e prese. Lo schema del quadro identifica i circuiti e le protezioni, mentre gli schemi di collegamento permettono di risalire ai morsetti. Le sigle devono coincidere nei diversi elaborati e nella distinta materiali. [Planimetria e consegna per una stanza](../modulo-2.qmd#ud:2.4)
+
+## Corrispondenza con il programma {.unnumbered}
+
+| Unità didattica | Contenuti |
+|---|---|
+| U.D. 2.1 | [Classificazione degli schemi elettrici](#ud:2.1) |
+| U.D. 2.2 | [Segni grafici dei componenti elettrici](#ud:2.2) |
+| U.D. 2.3 | [Disegno elettrico con ProgeCAD](#ud:2.3) |
+| U.D. 2.4 | [Disegno di un impianto elettrico in un appartamento](#ud:2.4) |

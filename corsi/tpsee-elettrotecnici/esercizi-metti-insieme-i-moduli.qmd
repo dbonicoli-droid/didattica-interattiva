@@ -5,6 +5,59 @@ title: "Esercizi / Metti insieme i moduli"
 
 [← Indice del percorso](index.qmd) · [PDF completo](/downloads/tpsee-elettrotecnici.pdf)
 
+- [Normazione, norme tecniche e leggi](#es:normativa)
+- [Schemi elettrici e collegamenti](#es:tre-schemi)
+- [Cavi, involucri e protezioni](#es:scelta-componenti)
+- [Esercizi trasversali](#sec:sintesi)
+
+## Normazione, norme tecniche e leggi {#es:normativa}
+
+::: {.provenienza}
+[Modulo 1 · Normativa e legislazione](moduli/modulo-1.qmd)
+:::
+
+1. Per l’aggancio su guida si fissano dimensioni e criteri comuni e si recepisce la stessa norma EN in più paesi. Quali decisioni riguardano normazione, unificazione e armonizzazione?
+2. Una nuova interfaccia viene pubblicata come norma IEC e il CEI recepisce la corrispondente EN. Che cosa serve perché quella porta diventi obbligatoria per una categoria di prodotti?
+3. Quali riferimenti tecnici si cercano per l’equipaggiamento elettrico di una macchina e per la linea che la alimenta?
+4. Le prove elettriche di un nuovo supporto isolante danno esito favorevole, ma sotto il carico previsto il supporto si deforma e la distanza fra le parti in tensione scende sotto il minimo richiesto. Quale requisito va rivalutato?
+
+::: {.callout-tip collapse="true" title="Soluzioni"}
+1. Stabilire criteri e prove è normazione. Scegliere dimensioni comuni per l’aggancio è unificazione. Recepire lo stesso riferimento tecnico in più paesi contribuisce all’armonizzazione.
+2. Serve un atto legislativo applicabile a quella categoria, come è avvenuto per la ricarica USB-C.
+3. CEI EN 60204-1 per l’equipaggiamento della macchina. CEI 64-8 per la linea dell’impianto di bassa tensione.
+4. Va verificata la tenuta meccanica nelle condizioni di impiego. La deformazione può compromettere le distanze di isolamento.
+:::
+
+## Schemi elettrici e collegamenti {#es:tre-schemi}
+
+::: {.provenienza}
+[Modulo 2 · Il punto luce nei tre schemi](moduli/modulo-2.qmd#ud:2.1)
+:::
+
+Usa i tre disegni del punto luce. In quale schema si vede che aprire S1 spegne la lampada? Quale permette di identificare il morsetto di uscita di S1? Quanti e quali conduttori attraversano il tratto D1–E1?
+
+::: {.callout-tip collapse="true" title="Soluzione"}
+Lo schema funzionale mostra l’apertura del circuito. Nel montaggio, il morsetto **1** di S1 è collegato alla fase comandata L′. Nell’unifilare D1–E1 passano tre conduttori, **L′**, **N** e **PE**.
+:::
+
+## Cavi, involucri e protezioni {#es:scelta-componenti}
+
+::: {.provenienza}
+[Modulo 3 · Cavi e portata](moduli/modulo-3.qmd#portata-cavi) · [Modulo 3 · Grado IP](moduli/modulo-3.qmd#grado-ip) · [Modulo 4 · Classi di protezione](moduli/modulo-4.qmd#classi-protezione)
+:::
+
+1. In posa B1, con le condizioni della tabella, un carico richiede 18 A e la protezione è da 20 A. Quale sezione fra 1,5 e 2,5 mm² soddisfa il primo criterio $I_B \le I_N \le I_Z$?
+2. Un involucro IP65 è esposto a getti d’acqua. Dalla sola marcatura IP67 di un possibile ricambio si può concludere che abbia superato anche la prova con getti?
+3. []{#es:classe-e-ip} Una lampada di classe I è marcata IP65 e il circuito è protetto da un differenziale. Come si collegano la massa della lampada e il PE? Quale funzione ha ciascuna protezione?
+
+::: {.callout-tip collapse="true" title="Soluzioni"}
+1. Con 1,5 mm², $I_Z=17{,}5$ A e 20 A supera la portata. Con 2,5 mm², $18 \le 20 \le 24$ A. Il criterio richiesto è soddisfatto da 2,5 mm².
+2. La prova IPX7 riguarda l’immersione temporanea. Occorre verificare anche la resistenza ai getti, per esempio con una marcatura IP65/IP67.
+3. La massa della lampada di classe I va collegata al PE, come nello [schema del punto luce](moduli/modulo-2.qmd#ud:2.1). Il grado IP descrive la protezione dell’involucro. Il differenziale rileva lo squilibrio fra le correnti e interrompe l’alimentazione quando interviene.
+:::
+
+## Esercizi trasversali
+
 []{#sec:sintesi}
 
 **1 · Scala e documenti.** Un corridoio lungo 6 m è disegnato in scala 1:50. Quanto misura sul foglio? Quale schema mostra i singoli conduttori?

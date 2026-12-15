@@ -98,4 +98,4 @@ Un locale misura $5\times4$ m. Se lavori in millimetri lo disegni $5000\times400
 **Consegna.** Disegna una stanza $4\times3$ m con una luce comandata all'ingresso e due prese. Inserisci [legenda](/risorse/glossario/index.qmd#gloss-legenda), quote e [cartiglio](/risorse/glossario/index.qmd#gloss-cartiglio). Il numero di punti è un vincolo didattico, non una verifica dei minimi normativi.
 
 
-[Vai al modulo di approfondimento →](moduli/modulo-2.qmd)
+[Confronta i tre schemi dello stesso punto luce e la tabella dei simboli →](moduli/modulo-2.qmd#ud:2.1)

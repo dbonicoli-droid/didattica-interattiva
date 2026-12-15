@@ -115,4 +115,4 @@ Un motore riporta isolamento di classe F. Si può concludere che l'ambiente poss
 **Laboratorio sui materiali.** Confronta campioni identificati di rame, alluminio e isolante. Descrivi massa, flessibilità e funzione. Le prove elettriche vanno eseguite solo con strumenti e procedure indicati dal docente; una misura con il multimetro non qualifica un isolamento per la rete.
 
 
-[Vai al modulo di approfondimento →](moduli/modulo-4.qmd)
+[Confronta le classi di protezione I, II e III →](moduli/modulo-4.qmd#classi-protezione)

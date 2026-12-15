@@ -1,20 +1,10 @@
 ---
-stato: da-scrivere
+sidebar: tpsee-elettrotecnici
 title: "Modulo 3 / Principali componenti degli impianti elettrici"
 subtitle: "Modulo di approfondimento"
 ---
 
 [← Programma del corso](../index.qmd#moduli) · [Sintesi del modulo](../modulo-3.qmd) · [Mappa concettuale](../mappe.qmd#mappa-et-modulo-3)
-
-::: {.callout-note icon=false}
-## ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} Questa pagina è ancora da scrivere
-
-Qui trovi per ora solo la struttura: i titoli delle unità didattiche e i rimandi. Le spiegazioni, gli esempi e gli esercizi arriveranno con lo svolgimento delle lezioni. La **sintesi del programma** è invece già scritta.
-
-[Vai alla sintesi del modulo 3 →](../modulo-3.qmd){.btn .btn-primary}
-
-Puoi consultare anche i [componenti](/risorse/componenti/index.qmd) e il [laboratorio](/laboratori/index.qmd).
-:::
 
 ::: {.unit-index}
 ## Unità didattiche del modulo {.unnumbered}
@@ -26,32 +16,154 @@ Puoi consultare anche i [componenti](/risorse/componenti/index.qmd) e il [labora
 - [U.D. 3.5 / Relè interruttore e relè commutatore](#ud:3.5)
 - [U.D. 3.6 / Luci scale, elettroserrature, suonerie e citofoni](#ud:3.6)
 - [U.D. 3.7 / Livelli prestazionali degli impianti elettrici](#ud:3.7)
+- [Grado IP degli involucri](#grado-ip)
+- [Magnetotermico, differenziale e PE](#protezioni-circuiti)
 :::
 
-## U.D. 3.1 / Cavi elettrici per energia e segnale ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:3.1}
+## Leggere la marcatura e la portata di un cavo {#ud:3.1}
 
-[Vedi nella sintesi →](../modulo-3.qmd#ud:3.1){.wip-link}
+Un cavo di energia alimenta un carico. Un cavo di segnale trasporta un’informazione, per esempio da un sensore al controllore. Materiale e sezione del conduttore, isolamento e guaina si scelgono in funzione dell’uso e della posa. [Struttura dei cavi di energia e di segnale](../modulo-3.qmd#ud:3.1)
 
-## U.D. 3.2 / Tubi protettivi e canali ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:3.2}
+### Tensione nominale $U_0/U$
 
-[Vedi nella sintesi →](../modulo-3.qmd#ud:3.2){.wip-link}
+Per un cavo in corrente alternata, la marcatura **$U_0/U$** dà due valori nominali efficaci. $U_0$ è riferita al conduttore rispetto a terra o allo schermo metallico. $U$ è riferita a due conduttori.
 
-## U.D. 3.3 / Prese e spine elettriche ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:3.3}
+| Marcatura | $U_0$ | $U$ |
+|---|---:|---:|
+| 300/500 V | 300 V | 500 V |
+| 450/750 V | 450 V | 750 V |
+| 0,6/1 kV | 600 V | 1 000 V |
 
-[Vedi nella sintesi →](../modulo-3.qmd#ud:3.3){.wip-link}
+### Sezione, posa e corrente ammissibile {#portata-cavi}
 
-## U.D. 3.4 / Interruttore di comando unipolare e bipolare, deviatore, invertitore ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:3.4}
+La **sezione** $S$ è l’area del metallo che conduce, espressa in mm². La **portata** $I_Z$ è la corrente continuativa che il cavo può sostenere nelle condizioni di posa senza superare la sua temperatura ammessa. Anche a parità di sezione, più circuiti ravvicinati o una temperatura ambiente più alta possono ridurre la portata.
 
-[Vedi nella sintesi →](../modulo-3.qmd#ud:3.4){.wip-link}
+La tabella confronta due pose di riferimento **con rame, isolamento PVC a 70 °C, aria a 30 °C e due conduttori caricati di un solo circuito**. B1 indica conduttori isolati o unipolari in tubo a parete, B2 un multipolare nella posa corrispondente. In altre condizioni si consultano le tabelle pertinenti e si applicano i fattori di correzione.
 
-## U.D. 3.5 / Relè interruttore e relè commutatore ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:3.5}
+| Sezione | B1 | B2 |
+|---:|---:|---:|
+| 1,5 mm² | 17,5 A | 16,5 A |
+| 2,5 mm² | 24 A | 23 A |
+| 4 mm² | 32 A | 30 A |
+| 6 mm² | 41 A | 38 A |
+| 10 mm² | 57 A | 52 A |
+| 16 mm² | 76 A | 69 A |
 
-[Vedi nella sintesi →](../modulo-3.qmd#ud:3.5){.wip-link}
+Per il sovraccarico si confrontano la corrente d’impiego $I_B$, la corrente nominale o regolata della protezione $I_N$ e la portata del cavo $I_Z$.
 
-## U.D. 3.6 / Luci scale, elettroserrature, suonerie e citofoni ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:3.6}
+$$I_B \le I_N \le I_Z.$$
 
-[Vedi nella sintesi →](../modulo-3.qmd#ud:3.6){.wip-link}
+La protezione deve consentire al carico di funzionare nell’uso previsto e intervenire prima che il cavo si surriscaldi. Si verifica anche $I_2 \le 1{,}45 I_Z$, dove $I_2$ è la corrente convenzionale che provoca l’intervento del dispositivo. Per esempio, con un carico da **18 A** e una protezione da **20 A**, nella posa B1 il cavo da **1,5 mm²** ha una portata di 17,5 A. Quello da **2,5 mm²**, con 24 A, soddisfa il primo criterio perché $18 \le 20 \le 24$ A. Il progetto comprende anche le altre verifiche applicabili, fra cui la caduta di tensione.
 
-## U.D. 3.7 / Livelli prestazionali degli impianti elettrici ![](/assets/lavori-in-corso.svg){.wip-icon fig-alt="Contenuti in preparazione"} {#ud:3.7}
+[Tabella B.52.2, due conduttori caricati](https://www.ti-soft.com/en/support/help/electricaldesign/standards/iec-60364-5-52/current-carrying-capacity/table_b_52_2) · [Riferimenti di posa e fattori di correzione · Schneider Electric](https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing) · [Calcolo di caduta di tensione e perdite](../approfondimenti.qmd#app:cavi)
 
-[Vedi nella sintesi →](../modulo-3.qmd#ud:3.7){.wip-link}
+## Tubi, canali e cassette {#ud:3.2}
+
+Tubi protettivi e canali contengono i conduttori e li proteggono secondo il tipo di posa. Nell’esempio del punto luce, la cassetta di derivazione raccoglie i collegamenti e distribuisce le linee. Il comando è montato in una **scatola portafrutti**.
+
+![Cassetta di derivazione e scatola portafrutti.](/assets/dispense/tpsee-elettrotecnici/normativa/cassette-e-portafrutti.png){fig-alt="A sinistra cassetta di derivazione con morsetti e coperchio. A destra scatola portafrutti con supporto, placca e tre apparecchi modulari."}
+
+| Elemento | Funzione |
+|---|---|
+| **Cassetta di derivazione** | Ospita derivazioni e giunzioni con morsetti idonei. Il coperchio permette di accedere ai collegamenti per ispezionarli. |
+| **Scatola portafrutti** | Alloggia i comandi e le prese. I conduttori si collegano ai morsetti dei singoli apparecchi. |
+| **Frutto** | È il singolo apparecchio modulare. Il supporto lo fissa alla scatola e la placca completa la finitura. |
+
+Nei circuiti di questi esempi, entro i tubi i conduttori corrono in tratti continui. Le giunzioni aggiuntive si prevedono di norma nelle cassette accessibili. Lo spazio in cassetta deve permettere di sistemare e raggiungere i morsetti. Il percorso dei tubi deve consentire la sfilabilità quando è richiesta dalla posa adottata. [CEI · Impianti elettrici di bassa tensione](https://mycatalogo.ceinorme.it/book/item/00M000253?lang=it&sso=y)
+
+[Tubi, canali e guaine nella sintesi](../modulo-3.qmd#ud:3.2) · [Schema di montaggio del punto luce](modulo-2.qmd#schema-di-montaggio)
+
+## Come si collegano le prese {#ud:3.3}
+
+In una presa con contatto di protezione, fase e neutro alimentano il carico, mentre il PE collega il suo eventuale conduttore di protezione. Quando i conduttori raggiungono i morsetti di una presa e proseguono verso un’altra si parla di collegamento **entra-esci**. Le due prese risultano **in parallelo**, perché ognuna è collegata tra la stessa fase e lo stesso neutro.
+
+I morsetti devono essere predisposti per il numero e la sezione dei conduttori e adatti alla corrente del circuito. Per le abitazioni si verificano anche le condizioni sulla disposizione delle prese del capitolo 37 della CEI 64-8. [ABB · Guida CEI 64-8, collegamento entra-esci](https://cataloghi.it.abb.com/view/686364055/46/) · [Prese, spine e corrente del carico](../modulo-3.qmd#ud:3.3)
+
+## Conduttori e dispositivi di comando {#ud:3.4}
+
+### Colori dei conduttori e comando sulla fase {#colori-e-comandi}
+
+| Conduttore | Identificazione negli esempi |
+|---|---|
+| **Fase L** | Marrone, nero o grigio. |
+| **Neutro N** | Blu. |
+| **Protezione PE** | Bicolore giallo-verde, riservato alla protezione. |
+| **Fase comandata e fili tra deviatori** | Colori di fase. Sigle o numeri aiutano a distinguere i fili con funzioni diverse. |
+
+Nel [punto luce interrotto](modulo-2.qmd#ud:2.1) il comando unipolare è posto sulla **fase**, in modo che l’apertura stacchi la fase dalla lampada. Se si interrompe soltanto il neutro, la lampada può spegnersi e restare collegata alla fase. Un comando bipolare può interrompere insieme fase e neutro. Il **sezionamento** richiede un dispositivo idoneo. PE e PEN, che svolge insieme le funzioni di neutro e protezione, devono restare continui. Il colore di un filo serve a identificarlo, mentre l’assenza di tensione richiede una verifica.
+
+L’interruttore mantiene la posizione. Il deviatore collega un morsetto comune a una fra due vie. L’invertitore scambia il collegamento fra due coppie di conduttori. [CEI/CNI · Identificazione dei conduttori](https://www.cni.it/images/eventi/2025/Webinar_CEI-CNI_2025_1Battipaglia.pdf#page=67) · [Simula il comando con deviatori e invertitore](/laboratori/luce-tre-punti.qmd#deviatori)
+
+## Separare il comando dal carico con un relè {#ud:3.5}
+
+Nel relè il pulsante comanda la **bobina**, mentre il contatto apre o chiude il circuito del carico. Le due parti si riconoscono dalla sigla comune, per esempio K1. Nel punto luce il contatto che comanda la lampada agisce sulla fase. Un relè interruttore passo-passo può mantenere la posizione raggiunta tra due impulsi. Un relè commutatore può alternare le uscite secondo la sequenza del modello. [Simulazione con pulsanti, bobina e contatto](/laboratori/luce-tre-punti.qmd#rele) · [Esempi dei due tipi di relè](../modulo-3.qmd#ud:3.5)
+
+## Luci scale e servizi dell’abitazione {#ud:3.6}
+
+Nel comando luci scale, il temporizzatore mantiene accesa la lampada per un intervallo definito dopo il comando. Elettroserratura, suoneria e citofono hanno funzioni distinte che si riconoscono seguendo alimentazione, comando e utilizzatore. [Esempi e schema](../modulo-3.qmd#ud:3.6)
+
+## Livelli prestazionali degli impianti {#ud:3.7}
+
+Negli impianti residenziali, i livelli **1, 2 e 3** distinguono dotazioni e funzioni. I requisiti di sicurezza si applicano a ogni livello. [Livelli base, standard e domotico](../modulo-3.qmd#ud:3.7)
+
+## Grado IP degli involucri {#grado-ip}
+
+Il **grado IP** indica che protezione offre un involucro. In **IP65**, **6** indica la tenuta alla polvere e **5** la protezione dai getti d’acqua. Una **X** occupa il posto di una cifra non specificata.
+
+### Prima cifra — solidi e accesso a parti pericolose
+
+| Cifra | Protezione contro corpi solidi | Protezione dall’accesso |
+|---|---|---|
+| 0 | Nessuna | Nessuna |
+| 1 | Diametro da 50 mm | Dorso della mano |
+| 2 | Diametro da 12,5 mm | Dito di prova |
+| 3 | Diametro da 2,5 mm | Attrezzo di prova |
+| 4 | Diametro da 1 mm | Filo di prova |
+| 5 | Ingresso di polvere limitato a quantità non dannose | Filo di prova |
+| 6 | Tenuta alla polvere | Filo di prova |
+
+### Seconda cifra — acqua
+
+| Cifra | Protezione | Caratteristica della prova |
+|---|---|---|
+| 0 | Nessuna | — |
+| 1 | Gocce verticali | Involucro nella posizione prevista |
+| 2 | Gocce verticali | Involucro inclinato fino a 15° |
+| 3 | Acqua spruzzata | Fino a 60° dalla verticale |
+| 4 | Spruzzi | Da tutte le direzioni |
+| 5 | Getti | Ugello da 6,3 mm, portata 12,5 L/min |
+| 6 | Getti potenti | Ugello da 12,5 mm, portata 100 L/min |
+| 7 | Immersione temporanea | 30 minuti alle condizioni di profondità previste |
+| 8 | Immersione continua | Condizioni dichiarate, più severe di IPX7 |
+| 9 | Getti ad alta pressione e temperatura | Acqua a circa 80 °C |
+
+Nella prova **IPX7**, per un involucro alto meno di 850 mm il punto inferiore è a 1 m dalla superficie. Per un involucro più alto o uguale a 850 mm il punto superiore è immerso di 15 cm. **Getti e immersione** comportano prove diverse. Una doppia marcatura **IP65/IP67** identifica un involucro provato per entrambe le esposizioni.
+
+[Elsäkerhetsverket · Lettura del codice IP](https://elsakerhetsverket.se/en/professionals/manufacturers-importers-and-distributors/the-different-product-requirements/other-markings-on-products/ip-code) · [SGS · Prove secondo IEC 60529](https://www.sgs.com.tw/en/service/page/4/2/42-reliability-laboratory-services/336-2021-05-12-07-48-23) · [Classe di protezione dell’apparecchio](modulo-4.qmd#classi-protezione)
+
+## Magnetotermico, differenziale e PE {#protezioni-circuiti}
+
+| Dispositivo o elemento | Funzione |
+|---|---|
+| **Magnetotermico** | Interviene in caso di sovraccarico o cortocircuito. |
+| **Differenziale puro** | Interrompe l’alimentazione quando rileva uno squilibrio di corrente sufficiente. Va coordinato con la protezione dalle sovracorrenti. |
+| **Magnetotermico differenziale** | Riunisce in un apparecchio le due funzioni precedenti. |
+| **PE** | Collega le masse al sistema di protezione e offre un percorso alla corrente di guasto. |
+
+Nel monofase il **differenziale**, detto «salvavita», confronta la corrente di fase con quella di neutro. Se parte della corrente si richiude altrove, per esempio attraverso la terra, le due correnti si sbilanciano. Un guasto d’isolamento può mettere in tensione una carcassa metallica. Chi la tocca può essere attraversato dalla corrente. Una dispersione può anche surriscaldare i materiali. Quando lo squilibrio è sufficiente il differenziale interrompe l’alimentazione. La marcatura **30 mA** indica la corrente differenziale nominale d’intervento. [ABB · Principio del differenziale](https://library.e.abb.com/public/6c0678c5b2c58a4ec1257b1e004824fc/2CSC420004B0901.pdf#page=15)
+
+In laboratorio si lavora con il banco predisposto dal docente. Per un lavoro fuori tensione occorre sezionare, impedire il ripristino involontario e verificare l’assenza di tensione. Il lavoro sotto tensione è ammesso solo nelle condizioni previste dall’art. 82 del D.Lgs. 81/2008. [Sicurezza in laboratorio](../guida-sicurezza.qmd) · [D.Lgs. 81/2008](https://www.normattiva.it/eli/id/2008/04/30/008G0104/CONSOLIDATED)
+
+[Esercizi su cavi, codice IP e protezioni](../esercizi-metti-insieme-i-moduli.qmd#es:scelta-componenti)
+
+## Corrispondenza con il programma {.unnumbered}
+
+| Unità didattica | Contenuti |
+|---|---|
+| U.D. 3.1 | [Cavi per energia e segnale, tensione nominale e portata](#ud:3.1) |
+| U.D. 3.2 | [Tubi, canali e cassette](#ud:3.2) |
+| U.D. 3.3 | [Prese e spine elettriche](#ud:3.3) |
+| U.D. 3.4 | [Comandi e identificazione dei conduttori](#ud:3.4) |
+| U.D. 3.5 | [Relè interruttore e commutatore](#ud:3.5) |
+| U.D. 3.6 | [Luci scale e servizi](#ud:3.6) |
+| U.D. 3.7 | [Livelli prestazionali](#ud:3.7) |
