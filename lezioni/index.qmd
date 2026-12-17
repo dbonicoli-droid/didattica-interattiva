@@ -20,4 +20,9 @@ Gli appunti delle lezioni e i materiali di studio sono consultabili direttamente
 
 ## Anno scolastico 2026–2027
 
+<div class="lesson-downloads">
+<strong>Compito di recupero · ENC ed ETC</strong>
+<a class="btn btn-primary" href="../downloads/lezioni/2026-2027/CompitoRecupero_ABCD.zip?v=aa00fd52e9ca" download="CompitoRecupero_ABCD.zip">Scarica le quattro file (ZIP)</a>
+</div>
+
 Cerca per argomento, classe o materia. Apri una voce per leggere, ingrandire o scaricare il documento.
