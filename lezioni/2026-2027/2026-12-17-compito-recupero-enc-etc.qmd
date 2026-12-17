@@ -1,0 +1,36 @@
+---
+title: "Compito di recupero · ENC ed ETC"
+sidebar: risorse
+date: "2026-12-17"
+date-format: "DD/MM/YYYY"
+classe: "Terze ENC ed ETC"
+materia: "Sistemi automatici"
+description: "Testo del compito di recupero per le terze ENC ed ETC. Fila A in PDF e tutte le file A, B, C e D in un archivio ZIP."
+toc: false
+---
+
+Circuiti elettrici, schemi a blocchi, algebra booleana, controllo di una cisterna e mappe di Karnaugh. Puoi leggere la fila A qui sotto oppure scaricare tutte e quattro le file.
+
+<div class="lesson-downloads">
+<a class="btn btn-primary" href="../../downloads/lezioni/2026-2027/CompitoRecupero_A.pdf?v=edce6b8652de" download="CompitoRecupero_A.pdf">Scarica la fila A (PDF)</a>
+<a class="btn btn-outline-primary" href="../../downloads/lezioni/2026-2027/CompitoRecupero_ABCD.zip?v=aa00fd52e9ca" download="CompitoRecupero_ABCD.zip">Scarica le quattro file (ZIP)</a>
+<a class="btn btn-outline-primary" href="../../downloads/lezioni/2026-2027/CompitoRecupero_A.pdf?v=edce6b8652de" target="_blank" rel="noopener">Apri il PDF separatamente</a>
+</div>
+
+## Leggi la fila A
+
+<div class="lesson-reader" data-pdf="../../downloads/lezioni/2026-2027/CompitoRecupero_A.pdf?v=edce6b8652de" aria-label="Lettore del compito, fila A">
+<div class="lesson-toolbar" role="group" aria-label="Controlli del documento">
+<button type="button" data-action="out" disabled aria-label="Riduci zoom">−</button>
+<output class="lesson-zoom" aria-live="polite">Caricamento…</output>
+<button type="button" data-action="in" disabled aria-label="Aumenta zoom">+</button>
+<button type="button" data-action="fit" disabled>Adatta alla larghezza</button>
+<button type="button" data-action="full">Schermo intero</button>
+</div>
+<p class="lesson-status" role="status">Caricamento del compito…</p>
+<div class="lesson-scroll" tabindex="0" role="region" aria-label="Compito, fila A"><div class="lesson-pages"></div></div>
+<noscript>Usa i collegamenti qui sopra per aprire o scaricare il PDF.</noscript>
+</div>
+<script type="module" src="../../assets/lezioni/reader.js"></script>
+
+[Tutte le lezioni in classe](../index.qmd)

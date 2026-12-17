@@ -8,6 +8,11 @@
 </header>
 <div id="news-feed" class="news-feed" tabindex="0" role="region" aria-label="Aggiornamenti recenti: scorri per leggere le altre notizie">
 <article class="news-item">
+<time datetime="2026-12-17T13:29:34+01:00">17/12/2026 · 13:29</time>
+<h3><a href="lezioni/2026-2027/2026-12-17-compito-recupero-enc-etc.qmd">Compito di recupero · ENC ed ETC</a></h3>
+<p>In Lezioni in classe puoi leggere la fila A nel lettore PDF e scaricare l’archivio con le quattro file.</p>
+</article>
+<article class="news-item">
 <time datetime="2026-12-15T14:45:20+01:00">15/12/2026 · 14:45</time>
 <h3><a href="corsi/tpsee-elettrotecnici/index.qmd#moduli">TPSEE Elettrotecnici · Normativa, schemi e componenti</a></h3>
 <p>Nei moduli trovi il caso USB-C, i tre schemi di un punto luce, la tabella dei simboli e le spiegazioni su cavi, grado IP e protezioni. Aggiunti esercizi con soluzioni a comparsa.</p>

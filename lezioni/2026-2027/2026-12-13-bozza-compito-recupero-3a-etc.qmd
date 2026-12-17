@@ -11,6 +11,8 @@ toc: false
 
 **3A ETC · Sistemi automatici · A.S. 2026–2027**
 
+[Vai al compito definitivo per ENC ed ETC](2026-12-17-compito-recupero-enc-etc.qmd)
+
 Esercizi di preparazione al recupero: circuiti resistivi e relazioni ingresso–uscita, schemi a blocchi, tabelle di verità, controllo di una cisterna, semplificazioni booleane e mappe di Karnaugh.
 
 <div class="lesson-downloads">
