@@ -261,6 +261,11 @@ website:
               text: "Due partitori in cascata"
             - href: laboratori/luce-tre-punti.qmd
               text: "Punto luce da tre punti"
+            - section: "Altro"
+              href: laboratori/index.qmd#altro
+              contents:
+                - href: laboratori/pressione.qmd
+                  text: "Pressione e galleggiamento"
         - section: "Fondamenti condivisi"
           href: risorse/fondamenti/index.qmd
           contents:

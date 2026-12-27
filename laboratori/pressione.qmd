@@ -1,0 +1,149 @@
+---
+sidebar: risorse
+title: "Pressione e galleggiamento"
+description: "Sei esperimenti sulla pressione nei liquidi, le pedane idrauliche e la spinta di Archimede."
+toc: true
+toc-depth: 2
+---
+
+[Laboratorio / Altro](index.qmd#altro)
+
+Quanto aumenta la pressione scendendo sott’acqua? Perché una piccola pedana può sollevare un carico su una pedana più grande? Esplora i sei modelli e confronta le tue previsioni con i risultati.
+
+## Prima di iniziare
+
+La **pressione** misura quanto una forza perpendicolare alla superficie è concentrata su un’area. Se la pressione è uniforme, $p=F/S$ e quindi $F=pS$. Un pascal (Pa) equivale a $1$ N/m². Nelle simulazioni, $1$ kPa equivale a $1000$ Pa.
+
+In acqua ferma, alla profondità $h$ sotto una superficie su cui agisce una pressione $p_0$, vale:
+
+$$p = p_0 + \rho g h.$$
+
+Usiamo acqua con densità $\rho = 1000$ kg/m³ e $g = 9{,}81$ m/s². Scendendo di un metro, la pressione aumenta di $9{,}81$ kPa. La **pressione assoluta** comprende anche l’effetto dell’aria sulla superficie. Sottraendo la pressione atmosferica si ottiene la pressione relativa a quell’atmosfera.
+
+## 1. Vasca aperta {#vasca-aperta}
+
+Muovi la sonda lungo la verticale, poi spostala orizzontalmente alla stessa quota. La pressione dipende dalla profondità, mentre la forza di compressione su una piccola faccia piana dipende anche dalla sua area.
+
+```{=html}
+<div class="pressure-lab" data-pressione-lab="1"></div>
+```
+
+Il valore $F=pS$ riguarda **una sola faccia**, sulla quale si assume pressione uniforme. La forza risultante sull’intero oggetto si ricava considerando tutte le sue superfici. Attiva «Mostra la spinta di Archimede» per vedere la spinta verso l’alto. Il volume immerso è regolabile indipendentemente dall’area della faccia e dal livello dell’acqua. Lo stesso controllo è disponibile nelle altre vasche.
+
+**Prova.** A 2 m sotto la superficie, qual è la pressione assoluta? Quanto vale la forza sulla faccia se l’area è di 100 cm²?
+
+<details>
+<summary>Soluzione</summary>
+
+La pressione idrostatica è $19{,}62$ kPa. Sommando $101{,}325$ kPa di pressione atmosferica si ottengono $120{,}945$ kPa. L’area è $0{,}01$ m², quindi la forza vale $120\,945$ Pa $\cdot\, 0{,}01$ m² $= 1209{,}45$ N.
+
+</details>
+
+## 2. Vasca chiusa con una pedana {#una-pedana}
+
+La pedana chiude la vasca senza perdite e funziona come un pistone ideale, di peso trascurabile. L’aria spinge sulla sua faccia superiore. Un peso $W$ aggiunto sulla pedana produce un contributo ulteriore $W/S$, dove $S$ è l’area della pedana:
+
+$$p=p_\mathrm{atm}+\frac{W}{S}+\rho gh.$$
+
+Quel contributo si trasmette a tutto il liquido. I colori distinguono aria, carico e profondità.
+
+```{=html}
+<div class="pressure-lab" data-pressione-lab="2"></div>
+```
+
+**Prova.** Aggiungi 100 N su una pedana da 200 cm². Di quanto cresce la pressione? Che cosa cambia se dimezzi l’area?
+
+<details>
+<summary>Soluzione</summary>
+
+Con 200 cm² il carico aggiunge $100/0{,}02=5000$ Pa, cioè 5 kPa. Dimezzando l’area, il contributo raddoppia e diventa 10 kPa.
+
+</details>
+
+## 3. Due pedane alla stessa quota {#due-pedane}
+
+Le due pedane comunicano attraverso l’acqua. Scegli quale lasciare in equilibrio come **pedana guida**. Il suo carico e la pressione dell’aria fissano la pressione del liquido. L’altra pedana è tenuta alla quota impostata. Puoi regolare entrambi i pesi, anche a zero.
+
+Per ciascuna pedana l’acqua spinge verso l’alto con forza $p_\mathrm{liq}S$. Aria e peso spingono verso il basso con forza $p_\mathrm{atm}S+W$. La differenza mostra la risultante **prima di includere la forza del vincolo**. Indica in quale verso partirebbe la pedana tenuta ferma se la liberassimo.
+
+```{=html}
+<div class="pressure-lab" data-pressione-lab="3"></div>
+```
+
+**Prova.** Scegli A come guida. Imposta $S_A=100$ cm², $S_B=300$ cm², $W_A=200$ N e $W_B=400$ N. In quale verso partirebbe B?
+
+<details>
+<summary>Soluzione</summary>
+
+La pressione dell’aria è uguale sulle due pedane e si compensa nel bilancio di B. Il carico su A aggiunge $20$ kPa al liquido, che corrispondono a 600 N verso l’alto su B. Tolti i 400 N del peso, restano 200 N verso l’alto.
+
+</details>
+
+## 4. Due pedane che cambiano quota {#spostamento-pedane}
+
+L’acqua è considerata incomprimibile. Se una pedana si abbassa, il volume che sposta fa salire l’altra. Gli spostamenti $\Delta h$ si misurano rispetto alla linea tratteggiata, con segno positivo verso l’alto:
+
+$$S_A\Delta h_A+S_B\Delta h_B=0.$$
+
+A parità di volume spostato, **la pedana più piccola percorre la distanza maggiore**. Cambiando le quote cambia anche il contributo idrostatico fra le due pedane.
+
+```{=html}
+<div class="pressure-lab" data-pressione-lab="4"></div>
+```
+
+**Prova.** Con $S_A=100$ cm² e $S_B=300$ cm², abbassa A di 0,15 m. Di quanto sale B?
+
+<details>
+<summary>Soluzione</summary>
+
+A scende di 15 cm e B sale di 5 cm. La superficie di B è tripla e le due variazioni di volume hanno uguale modulo.
+
+</details>
+
+## 5. Due pedane con pressioni esterne diverse {#pressioni-diverse}
+
+Immagina che sopra ciascuna pedana ci sia una camera d’aria alla propria pressione. Regola le due pressioni esterne in modo indipendente. L’aria sulla pedana guida contribuisce a determinare la pressione nel liquido. L’aria sopra l’altra pedana interviene nel bilancio delle forze di quella pedana. Se la sonda è più in alto della guida, il contributo idrostatico rispetto alla guida è negativo.
+
+```{=html}
+<div class="pressure-lab" data-pressione-lab="5"></div>
+```
+
+**Prova.** Parti con le pedane alla stessa quota e senza pesi. Scegli A come guida e imposta 100 kPa su A, 95 kPa su B. Qual è la risultante su B per $S_B=300$ cm²?
+
+<details>
+<summary>Soluzione</summary>
+
+Il liquido esercita 100 kPa sotto B. Sopra agiscono 95 kPa, per una differenza di 5 kPa verso l’alto. Moltiplicandola per $0{,}03$ m² si ottengono 150 N verso l’alto.
+
+</details>
+
+## 6. Spinta di Archimede e galleggiamento {#archimede}
+
+L’acqua esercita una pressione maggiore sulle parti più profonde dell’oggetto. La risultante delle pressioni è diretta verso l’alto e vale il peso dell’acqua spostata:
+
+$$F_A=\rho g V_\mathrm{immerso}.$$
+
+Regola il peso, il volume e la profondità della faccia inferiore. L’oggetto simulato ha sezione costante lungo un’altezza di 0,50 m: quando emerge, il volume immerso diminuisce. Puoi osservare la forza in una posizione scelta e poi premere «Lascia libero».
+
+```{=html}
+<div class="pressure-lab" data-pressione-lab="6"></div>
+<script type="module" src="../assets/pressione/app.mjs"></script>
+<noscript><p>Le simulazioni richiedono JavaScript. Le spiegazioni e gli esercizi con soluzione sono consultabili anche senza JavaScript.</p></noscript>
+```
+
+Sott’acqua, a volume immerso costante, la spinta resta uguale a ogni profondità. Il pulsante «Palloncino» rappresenta un oggetto leggero a volume costante: risale e resta quasi tutto emerso. L’animazione mostra la direzione e la posizione finale trascurando oscillazioni e variazioni di volume. Quando l’oggetto affonda, il fondo esercita una forza di appoggio.
+
+**Prova.** Un oggetto con volume totale 2 L pesa 9,81 N. Quanta parte del suo volume rimane immersa quando galleggia? Quale peso lo farebbe affondare?
+
+<details>
+<summary>Soluzione</summary>
+
+Completamente immerso riceve una spinta di $19{,}62$ N. Per equilibrare il peso di $9{,}81$ N basta immergere metà dell’oggetto, cioè 1 L. Con un peso superiore a $19{,}62$ N, anche la spinta massima è insufficiente e l’oggetto affonda.
+
+</details>
+
+## Per approfondire
+
+- [Pressione nei fluidi](https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure)
+- [Principio di Pascal](https://openstax.org/books/university-physics-volume-1/pages/14-3-pascals-principle-and-hydraulics)
+- [Principio di Archimede](https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy)
