@@ -2,7 +2,7 @@ import {
   atmosfera, altezzaOggetto, limita, spostamenti, pressione,
   forzaSuSuperficie, forzePedana, spinta, immersione
 } from "./modello.mjs";
-import { vasca, galleggiamento } from "./diagrammi.mjs";
+import { vasca, dettaglioSonda, galleggiamento } from "./diagrammi.mjs";
 
 const numero = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 3 }).format;
 const valore = (n, unita) => `${numero(Math.abs(n) < 0.0005 ? 0 : n)} ${unita}`;
@@ -10,6 +10,13 @@ const segno = (n, unita) => `${n >= 0.0005 ? "+" : ""}${valore(n, unita)}`;
 const direzione = n => Math.abs(n) < 0.0005 ? "equilibrio" : n > 0 ? "verso l’alto" : "verso il basso";
 const riga = (titolo, contenuto, classe = "") => `<div class="${classe}"><dt>${titolo}</dt><dd>${contenuto}</dd></div>`;
 const pulsante = (azione, etichetta) => `<button type="button" class="pl-pulsante" data-azione="${azione}">${etichetta}</button>`;
+const selettoreVettori = `<label class="pl-scelta">Frecce
+  <select data-vettori><option value="pressione">Pressioni</option><option value="forze">Forze</option></select>
+</label>`;
+const dettaglio = `<svg class="pl-svg pl-svg-dettaglio" viewBox="0 0 300 205" role="img"></svg>`;
+const legendaForze = `<span class="pl-idrostatica">Liquido</span> <span class="pl-aria">Aria</span>
+  <span class="pl-carico">Peso</span> <span class="pl-spinta">Spinta di Archimede</span> <span class="pl-totale">Risultante</span>`;
+const legendaPressioni = `<span class="pl-idrostatica">Pressione del liquido</span> <span class="pl-aria">Pressione dell’aria</span>`;
 
 function valoreModificabile(chiave, titolo, unita, min, max, passo, n) {
   return `<div class="pl-controllo">
@@ -39,7 +46,8 @@ function avviaVasca(radice, modo) {
   const iniziale = {
     h: 2.5, areaA: modo === 2 ? 200 : 100, areaB: 300, pesoA: modo === 2 ? 100 : 200,
     pesoB: 400, ariaA: atmosfera, ariaB: atmosfera, zA: 0, quota: 1.5, x: modo > 2 ? 220 : 355,
-    faccia: 100, volume: 2, oggetto: true, mostra: false, guida: "A"
+    faccia: 100, volume: 2, larghezza: 4, oggetto: true, mostra: false, guida: "A",
+    vettori: modo <= 2 ? "pressione" : "forze", zoom: false
   };
   const s = { ...iniziale };
   const due = modo >= 3;
@@ -47,53 +55,83 @@ function avviaVasca(radice, modo) {
   const ariaVariabile = modo === 5;
   const campo = (chiave, titolo, unita, min, max, passo, n = s[chiave]) =>
     valoreModificabile(chiave, titolo, unita, min, max, passo, n);
+  const campiPiscina = `<fieldset class="pl-sezione"><legend>Piscina</legend>
+    <div class="pl-controlli">
+      ${campo("h", "Profondità di riferimento", "m", 0.5, 100, 0.05)}
+      ${modo === 1 ? campo("larghezza", "Larghezza", "m", 1, 5, 0.01) : ""}
+    </div>
+  </fieldset>`;
+  const campiPedana = id => `<div class="pl-scheda"><h4>Pedana${due ? " " + id : ""}</h4>
+    ${campo("area" + id, due ? "Area " + id : "Area", "cm²", 20, 600, 1)}
+    ${campo("peso" + id, due ? "Peso su " + id : "Peso sulla pedana", "N", 0, 1000, 1)}
+    ${ariaVariabile ? campo("aria" + id, "Pressione atmosferica su " + id, "kPa", 80, 120, 0.001) : ""}
+    <dl data-pedana-risultati="${id}"></dl>
+  </div>`;
   radice.innerHTML = `
     <div class="pl-strumento">
-      <svg class="pl-svg pl-svg-sonda" viewBox="0 0 720 345" role="img"></svg>
-      <p class="pl-istruzione">Clicca nell’acqua per posizionare la sonda. Da tastiera, usa il controllo «Quota della sonda dal fondo».</p>
-      <div class="pl-risultati">
-        <div><h4>Pressione alla sonda</h4><dl data-pressione></dl></div>
-        <div data-scheda-oggetto><h4>Oggetto alla quota della sonda</h4><dl data-oggetto></dl></div>
+      <div class="pl-barra">
+        ${selettoreVettori}
+        ${due ? `<label class="pl-scelta">Pedana guida <select data-guida><option>A</option><option>B</option></select></label>` : ""}
+        ${mobili ? `<label class="pl-scelta"><input type="checkbox" data-zoom> Ingrandisci la zona delle pedane</label>` : ""}
       </div>
-      ${due ? '<div class="pl-risultati" data-pedane></div>' : ""}
-    </div>
-    <div class="pl-impostazioni">
-      <fieldset><legend>Vasca e oggetto</legend><div class="pl-controlli">
-        ${campo("h", "Profondità di riferimento", "m", 0.5, 6, 0.05)}
-        ${campo("quota", "Quota della sonda dal fondo", "m", 0, s.h, 0.01)}
-        <label class="pl-scelta"><input type="checkbox" data-oggetto-visibile checked> Mostra un oggetto alla sonda</label>
-        <div class="pl-colonna" data-controlli-oggetto>
-          ${campo("faccia", "Area della faccia", "cm²", 1, 500, 1)}
-          <label class="pl-scelta"><input type="checkbox" data-spinta> Mostra la spinta di Archimede</label>
-          <div data-volume hidden>${campo("volume", "Volume immerso", "L", 0.1, 20, 0.1)}</div>
-        </div>
-      </div></fieldset>
-      ${modo >= 2 ? `
-      <fieldset><legend>${due ? "Pedane" : "Pedana"}</legend>
-        ${due ? `<label class="pl-scelta">Pedana guida <select data-guida><option>A</option><option>B</option></select></label>
-          <p class="pl-istruzione">La pedana guida determina la pressione. L’altra è mantenuta alla quota impostata. La risultante indica il verso in cui partirebbe se liberata.</p>` : ""}
-        <div class="pl-controlli pl-controlli-pedane">
-          <div class="pl-colonna">
-            ${campo("areaA", due ? "Area A" : "Area", "cm²", 20, 600, 1)}
-            ${campo("pesoA", due ? "Peso su A" : "Peso sulla pedana", "N", 0, 1000, 1)}
-            ${mobili ? campo("zA", "Spostamento Δh A", "m", -1, 1, 0.001) : ""}
-            ${ariaVariabile ? campo("ariaA", "Pressione atmosferica su A", "kPa", 80, 120, 0.001) : ""}
+      <div class="${modo === 1 ? "pl-vista-doppia" : ""}">
+        <svg class="pl-svg pl-svg-sonda" viewBox="0 0 720 365" role="img"></svg>
+        ${modo === 1 ? dettaglio : ""}
+      </div>
+      <div class="pl-controlli-figura">
+        <p class="pl-legenda" data-legenda></p>
+        ${mobili ? `<fieldset class="pl-sezione"><legend>Sposta le pedane</legend>
+          <div class="pl-controlli">
+            ${campo("zA", "Spostamento Δh A", "m", -1, 1, 0.001)}
+            ${campo("zB", "Spostamento Δh B", "m", -1, 1, 0.001, 0)}
           </div>
-          ${due ? `<div class="pl-colonna">
-            ${campo("areaB", "Area B", "cm²", 20, 600, 1)}
-            ${campo("pesoB", "Peso su B", "N", 0, 1000, 1)}
-            ${mobili ? campo("zB", "Spostamento Δh B", "m", -1, 1, 0.001, 0) : ""}
-            ${ariaVariabile ? campo("ariaB", "Pressione atmosferica su B", "kPa", 80, 120, 0.001) : ""}
-          </div>` : ""}
-        </div>
-      </fieldset>` : ""}
+          <p class="pl-istruzione">Usa i cursori oppure trascina le pedane nella figura.</p>
+        </fieldset>` : ""}
+        <ul class="pl-sintesi" data-sintesi></ul>
+        <p class="pl-istruzione">Clicca nell’acqua per spostare la sonda, oppure regola la sua quota dal fondo.</p>
+      </div>
+      ${modo === 1 ? campiPiscina : `
+        <fieldset class="pl-sezione"><legend>${due ? "Pedane" : "Pedana"}</legend>
+          <div class="pl-controlli">${campiPedana("A")}${due ? campiPedana("B") : ""}</div>
+        </fieldset>`}
+      <div class="pl-controlli pl-gruppi">
+        <fieldset class="pl-sezione"><legend>Sonda</legend>
+          ${campo("quota", "Quota dal fondo", "m", 0, s.h, 0.01)}
+          <dl data-pressione></dl>
+        </fieldset>
+        <fieldset class="pl-sezione"><legend>Oggetto sonda</legend>
+          <label class="pl-scelta"><input type="checkbox" data-oggetto-visibile checked> Mostra l’oggetto</label>
+          <div class="pl-colonna" data-controlli-oggetto>
+            ${campo("faccia", "Area della faccia quadrata", "cm²", 1, 500, 1)}
+            ${campo("volume", "Volume immerso", "L", 0.1, 20, 0.1)}
+            <label class="pl-scelta"><input type="checkbox" data-spinta> Mostra la spinta di Archimede</label>
+            <dl data-oggetto></dl>
+            ${modo > 1 ? dettaglio : ""}
+          </div>
+        </fieldset>
+      </div>
+      ${modo > 1 ? campiPiscina : ""}
       ${pulsante("ripristina", "Ripristina i valori")}
     </div>`;
-  const svg = radice.querySelector("svg");
+  const svg = radice.querySelector(".pl-svg-sonda");
+  const svgDettaglio = radice.querySelector(".pl-svg-dettaglio");
   const risultatiPressione = radice.querySelector("[data-pressione]");
   const risultatiOggetto = radice.querySelector("[data-oggetto]");
-  const risultatiPedane = radice.querySelector("[data-pedane]");
+  const sintesi = radice.querySelector("[data-sintesi]");
   let mappaSonda;
+  radice.querySelector("[data-vettori]").value = s.vettori;
+
+  function aggiornaPedana(id, z, p, aria, peso, forze) {
+    const risultati = radice.querySelector(`[data-pedana-risultati="${id}"]`);
+    if (!risultati) return;
+    risultati.innerHTML = (mobili ? riga("Spostamento Δh", segno(z, "m")) : "")
+      + (s.vettori === "pressione" ? riga("Pressione del liquido ↑", valore(p, "kPa"), "pl-idrostatica")
+        + riga("Pressione dell’aria ↓", valore(aria, "kPa"), "pl-aria")
+        : riga("Forza del liquido ↑", valore(forze.liquido, "N"), "pl-idrostatica")
+        + riga("Forza dell’aria ↓", valore(forze.aria, "N"), "pl-aria")
+        + riga("Peso ↓", valore(peso, "N"), "pl-carico"))
+      + (due ? riga("Risultante senza vincolo", `${segno(forze.risultante, "N")} · ${direzione(forze.risultante)}`, "pl-totale") : "");
+  }
 
   function aggiorna() {
     const movimento = spostamenti(s.h, s.areaA, s.areaB, s.zA);
@@ -108,58 +146,91 @@ function avviaVasca(radice, modo) {
     const quotaGuida = guidaB ? zB : s.zA;
     const leggi = z => pressione(aria, peso, area, quotaGuida, z);
     const p = leggi(sondaZ);
-    const forzeA = forzePedana(leggi(s.zA).assoluta, s.ariaA, s.pesoA, s.areaA);
-    const forzeB = forzePedana(leggi(zB).assoluta, s.ariaB, s.pesoB, s.areaB);
+    const pA = leggi(s.zA).assoluta, pB = leggi(zB).assoluta;
+    const forzeA = forzePedana(pA, s.ariaA, s.pesoA, s.areaA);
+    const forzeB = forzePedana(pB, s.ariaB, s.pesoB, s.areaB);
+    const forza = forzaSuSuperficie(p.assoluta, s.faccia);
 
     risultatiPressione.innerHTML = riga(due ? `Atmosferica su ${s.guida}` : "Atmosferica", valore(p.aria, "kPa"), "pl-aria")
       + (modo > 1 ? riga(due ? `Carico su ${s.guida}` : "Carico della pedana", valore(p.carico, "kPa"), "pl-carico") : "")
       + riga("Contributo idrostatico", segno(p.idrostatica, "kPa"), "pl-idrostatica")
       + riga("Pressione assoluta", valore(p.assoluta, "kPa"), "pl-totale")
       + riga("Differenza rispetto all’aria" + (due ? ` su ${s.guida}` : ""), segno(p.assoluta - aria, "kPa"));
-    risultatiOggetto.innerHTML = riga("Quota dal fondo", valore(s.quota, "m"))
-      + riga("Forza sulla faccia", valore(forzaSuSuperficie(p.assoluta, s.faccia), "N"), "pl-totale")
+    risultatiOggetto.innerHTML = riga("Forza sulla faccia", valore(forza, "N"), "pl-idrostatica")
       + (s.mostra ? riga("Spinta verso l’alto", valore(spinta(s.volume), "N"), "pl-spinta") : "");
 
-    if (risultatiPedane) {
-      risultatiPedane.innerHTML = [["A", s.zA, forzeA], ["B", zB, forzeB]].map(([id, z, forze]) =>
-        `<div><h4>Pedana ${id}${s.guida === id ? " · guida" : ""}</h4><dl>
-          ${mobili ? riga("Spostamento Δh", segno(z, "m")) : ""}
-          ${riga("Forza del liquido ↑", valore(forze.liquido, "N"), "pl-idrostatica")}
-          ${riga("Aria e peso ↓", valore(forze.esterno, "N"), "pl-carico")}
-          ${riga("Risultante senza vincolo", `${segno(forze.risultante, "N")} · ${direzione(forze.risultante)}`, "pl-totale")}
-        </dl></div>`).join("");
-    }
-
+    aggiornaPedana("A", s.zA, pA, s.ariaA, s.pesoA, forzeA);
+    aggiornaPedana("B", zB, pB, s.ariaB, s.pesoB, forzeB);
+    sintesi.innerHTML = `<li>Sonda <strong>${valore(p.assoluta, "kPa")}</strong></li>`
+      + (modo === 2 ? `<li>Carico <strong>${segno(p.carico, "kPa")}</strong></li>` : "")
+      + (due ? `<li>Risultante A <strong>${segno(forzeA.risultante, "N")}</strong></li>
+        <li>Risultante B <strong>${segno(forzeB.risultante, "N")}</strong></li>` : "")
+      + (modo === 1 && s.oggetto ? `<li>Forza sulla faccia <strong>${valore(forza, "N")}</strong></li>` : "");
+    radice.querySelector("[data-legenda]").innerHTML = s.vettori === "pressione" ? legendaPressioni
+      : (modo === 1 ? '<span class="pl-idrostatica">Forza sulla faccia</span> <span class="pl-spinta">Spinta di Archimede</span>' : legendaForze);
     mappaSonda = vasca(svg, {
-      ...s, modo, zB, forzaA: forzeA.risultante, forzaB: forzeB.risultante,
-      sondaZ, sondaX: s.x, pressione: p.assoluta, mostraSpinta: s.oggetto && s.mostra, numero
+      ...s, modo, zB, pA, pB, forzeA, forzeB, sondaZ, sondaX: s.x, pressione: p.assoluta, numero
     });
+    if (s.oggetto) dettaglioSonda(svgDettaglio, {
+      area: s.faccia, volume: s.volume, pressione: p.assoluta, forza,
+      archimede: s.mostra ? spinta(s.volume) : null, vettori: s.vettori, numero
+    });
+    svgDettaglio.toggleAttribute("hidden", !s.oggetto);
     sincronizza(radice, "quota", s.quota, 0, s.h + Math.max(s.zA, zB));
     if (mobili) {
       sincronizza(radice, "zA", s.zA, -movimento.massimoA, movimento.massimoA);
       sincronizza(radice, "zB", zB, -movimento.massimoB, movimento.massimoB);
     }
-    radice.querySelector("[data-volume]").hidden = !s.mostra;
     radice.querySelector("[data-controlli-oggetto]").hidden = !s.oggetto;
-    radice.querySelector("[data-scheda-oggetto]").hidden = !s.oggetto;
   }
 
-  svg.addEventListener("click", evento => {
+  function puntoSvg(evento) {
     const posizione = svg.createSVGPoint();
     posizione.x = evento.clientX;
     posizione.y = evento.clientY;
-    const punto = posizione.matrixTransform(svg.getScreenCTM().inverse());
-    const selezione = mappaSonda(punto.x, punto.y);
+    return posizione.matrixTransform(svg.getScreenCTM().inverse());
+  }
+
+  let trascinamento;
+  let ignoraClick = false;
+  svg.addEventListener("click", evento => {
+    if (ignoraClick || evento.target.dataset.pedana) return;
+    const punto = puntoSvg(evento);
+    const selezione = mappaSonda.sonda(punto.x, punto.y);
     if (!selezione) return;
     s.x = selezione.x;
     s.quota = selezione.z + s.h;
     aggiorna();
   });
+  if (mobili) {
+    svg.addEventListener("pointerdown", evento => {
+      const id = evento.target.dataset.pedana;
+      if (!id || evento.button !== 0 || trascinamento) return;
+      const attuale = spostamenti(s.h, s.areaA, s.areaB, s.zA);
+      const quotaDaY = mappaSonda.quotaDaY;
+      const offset = (id === "A" ? attuale.a : attuale.b) - quotaDaY(puntoSvg(evento).y);
+      trascinamento = { id, puntatore: evento.pointerId, quotaDaY, offset };
+      svg.setPointerCapture(evento.pointerId);
+      ignoraClick = true;
+    });
+    svg.addEventListener("pointermove", evento => {
+      if (trascinamento?.puntatore !== evento.pointerId) return;
+      const z = trascinamento.quotaDaY(puntoSvg(evento).y) + trascinamento.offset;
+      s.zA = trascinamento.id === "A" ? z : -z * s.areaB / s.areaA;
+      aggiorna();
+    });
+    svg.addEventListener("lostpointercapture", () => {
+      trascinamento = null;
+      setTimeout(() => { ignoraClick = false; }, 0);
+    });
+  }
   radice.addEventListener("input", evento => {
     const el = evento.target;
     if (el.matches("[data-oggetto-visibile]")) s.oggetto = el.checked;
     if (el.matches("[data-spinta]")) s.mostra = el.checked;
     if (el.matches("[data-guida]")) s.guida = el.value;
+    if (el.matches("[data-vettori]")) s.vettori = el.value;
+    if (el.matches("[data-zoom]")) s.zoom = el.checked;
     if (el.dataset.campo) {
       const n = leggiCampo(el);
       if (n === null) return;
@@ -180,6 +251,8 @@ function avviaVasca(radice, modo) {
     for (const chiave of Object.keys(s)) if (typeof s[chiave] === "number") sincronizza(radice, chiave, s[chiave]);
     radice.querySelector("[data-spinta]").checked = false;
     radice.querySelector("[data-oggetto-visibile]").checked = true;
+    radice.querySelector("[data-vettori]").value = s.vettori;
+    if (mobili) radice.querySelector("[data-zoom]").checked = false;
     if (due) radice.querySelector("[data-guida]").value = s.guida;
     aggiorna();
   });
@@ -187,21 +260,32 @@ function avviaVasca(radice, modo) {
 }
 
 function avviaGalleggiamento(radice) {
-  const h = 2.5;
-  const s = { volume: 2, peso: 9.81, profondita: 1.25 };
+  const s = { h: 2.5, larghezza: 4, volume: 2, peso: 9.81, profondita: 1.25, vettori: "forze" };
+  const campo = (chiave, titolo, unita, min, max, passo) =>
+    valoreModificabile(chiave, titolo, unita, min, max, passo, s[chiave]);
   radice.innerHTML = `
     <div class="pl-strumento">
-      <svg class="pl-svg" viewBox="0 0 720 345" role="img"></svg>
+      <div class="pl-barra">${selettoreVettori}</div>
+      <div class="pl-vista-doppia">
+        <svg class="pl-svg pl-svg-vasca" viewBox="0 0 720 365" role="img"></svg>
+        ${dettaglio}
+      </div>
+      <div class="pl-controlli-figura">
+        <p class="pl-legenda" data-legenda></p>
+        ${campo("profondita", "Profondità della faccia inferiore", "m", -0.5, s.h, 0.005)}
+        <div class="pl-azioni">
+          ${pulsante("libera", "Lascia libero")}
+          ${pulsante("pausa", "Ferma")}
+          ${pulsante("partenza", "Torna alla quota iniziale")}
+        </div>
+      </div>
       <div class="pl-risultati">
         <div><h4>Forze e immersione</h4><dl data-forze></dl></div>
         <div><h4>Se lasciato libero</h4><p data-esito></p><p data-stato role="status"></p></div>
       </div>
-    </div>
-    <div class="pl-impostazioni">
-      <fieldset><legend>Oggetto</legend><div class="pl-controlli">
-        ${valoreModificabile("volume", "Volume totale", "L", 0.1, 20, 0.1, s.volume)}
-        ${valoreModificabile("peso", "Forza peso", "N", 0, 250, 0.01, s.peso)}
-        ${valoreModificabile("profondita", "Profondità della faccia inferiore", "m", -0.5, h, 0.005, s.profondita)}
+      <fieldset class="pl-sezione"><legend>Oggetto</legend><div class="pl-controlli">
+        ${campo("volume", "Volume totale", "L", 0.1, 20, 0.1)}
+        ${campo("peso", "Forza peso", "N", 0, 250, 0.01)}
       </div></fieldset>
       <div class="pl-azioni">
         ${pulsante("palloncino", "Palloncino")}
@@ -209,13 +293,14 @@ function avviaGalleggiamento(radice) {
         ${pulsante("neutro", "Equilibrio in immersione")}
         ${pulsante("pesante", "Oggetto che affonda")}
       </div>
-      <div class="pl-azioni">
-        ${pulsante("libera", "Lascia libero")}
-        ${pulsante("pausa", "Ferma")}
-        ${pulsante("partenza", "Torna alla quota iniziale")}
-      </div>
+      <fieldset class="pl-sezione"><legend>Piscina</legend><div class="pl-controlli">
+        ${campo("h", "Profondità", "m", 0.5, 100, 0.05)}
+        ${campo("larghezza", "Larghezza", "m", 1, 5, 0.01)}
+      </div></fieldset>
     </div>`;
-  const svg = radice.querySelector("svg");
+  const svg = radice.querySelector(".pl-svg-vasca");
+  const svgDettaglio = radice.querySelector(".pl-svg-dettaglio");
+  radice.querySelector("[data-vettori]").value = s.vettori;
   const nota = radice.querySelector("[data-stato]");
   const forze = radice.querySelector("[data-forze]");
   const esito = radice.querySelector("[data-esito]");
@@ -236,8 +321,12 @@ function avviaGalleggiamento(radice) {
   }
 
   function aggiorna() {
-    const lettura = immersione(s.volume, s.peso, s.profondita, h);
-    galleggiamento(svg, { ...s, h, archimede: lettura.archimede, numero });
+    s.profondita = limita(s.profondita, -0.5, s.h);
+    const lettura = immersione(s.volume, s.peso, s.profondita, s.h);
+    galleggiamento(svg, svgDettaglio, { ...s, lettura, numero });
+    radice.querySelector("[data-legenda]").innerHTML = s.vettori === "pressione"
+      ? '<span class="pl-idrostatica">Pressione dell’acqua rispetto all’aria</span>'
+      : '<span class="pl-spinta">Spinta</span> <span class="pl-carico">Peso</span> <span class="pl-idrostatica">Appoggio del fondo</span> <span class="pl-totale">Risultante</span>';
     const tipo = lettura.frazione === 1 ? "Completa" : lettura.frazione === 0 ? "Fuori dall’acqua" : "Parziale";
     forze.innerHTML = riga("Immersione", tipo)
       + riga("Volume immerso", valore(s.volume * lettura.frazione, "L"))
@@ -250,13 +339,18 @@ function avviaGalleggiamento(radice) {
     esito.textContent = Math.abs(lettura.arrivo - s.profondita) < 1e-8
       ? "L’oggetto resta nella posizione attuale."
       : esiti[lettura.esito];
-    sincronizza(radice, "profondita", s.profondita);
+    sincronizza(radice, "profondita", s.profondita, -0.5, s.h);
     pausa.disabled = frame === null;
     partenza.disabled = quotaIniziale === null;
     return lettura;
   }
 
   radice.addEventListener("input", ({ target }) => {
+    if (target.matches("[data-vettori]")) {
+      s.vettori = target.value;
+      aggiorna();
+      return;
+    }
     if (!target.dataset.campo) return;
     const n = leggiCampo(target);
     if (n === null) return;
@@ -310,7 +404,8 @@ function avviaGalleggiamento(radice) {
       if (azione === "parziale") Object.assign(s, { volume: 2, peso: 9.81, profondita: 0.4 * altezzaOggetto });
       if (azione === "neutro") s.peso = spinta(s.volume);
       if (azione === "pesante") s.peso = 1.25 * spinta(s.volume);
-      for (const chiave of Object.keys(s)) sincronizza(radice, chiave, s[chiave]);
+      sincronizza(radice, "volume", s.volume);
+      sincronizza(radice, "peso", s.peso);
     }
     aggiorna();
   });

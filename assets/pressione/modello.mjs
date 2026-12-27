@@ -1,6 +1,7 @@
 export const atmosfera = 101.325;
 export const pesoSpecifico = 9.81; // kPa/m per l'acqua, e N/L
 export const altezzaOggetto = 0.5;
+export const differenzaQuoteMassima = 7.5;
 
 export function limita(valore, minimo, massimo) {
   return Math.max(minimo, Math.min(massimo, valore));
@@ -8,8 +9,10 @@ export function limita(valore, minimo, massimo) {
 
 export function spostamenti(profondita, areaA, areaB, richiestaA) {
   const limite = 0.5 * profondita;
-  const massimoA = limite * Math.min(1, areaB / areaA);
-  const massimoB = limite * Math.min(1, areaA / areaB);
+  const volumeMassimo = Math.min(limite * Math.min(areaA, areaB),
+    differenzaQuoteMassima * areaA * areaB / (areaA + areaB));
+  const massimoA = volumeMassimo / areaA;
+  const massimoB = volumeMassimo / areaB;
   const a = limita(richiestaA, -massimoA, massimoA);
   return { a, b: -a * areaA / areaB, massimoA, massimoB };
 }
@@ -26,8 +29,13 @@ export function forzaSuSuperficie(pressioneKPa, areaCm2) {
 
 export function forzePedana(pressioneLiquido, aria, peso, area) {
   const liquido = forzaSuSuperficie(pressioneLiquido, area);
-  const esterno = forzaSuSuperficie(aria, area) + peso;
-  return { liquido, esterno, risultante: forzaSuSuperficie(pressioneLiquido - aria, area) - peso };
+  const forzaAria = forzaSuSuperficie(aria, area);
+  return { liquido, aria: forzaAria, esterno: forzaAria + peso, risultante: forzaSuSuperficie(pressioneLiquido - aria, area) - peso };
+}
+
+export function dimensioniPrisma(areaCm2, volumeLitri) {
+  const area = areaCm2 / 1e4;
+  return { lato: Math.sqrt(area), altezza: (volumeLitri / 1000) / area };
 }
 
 export function spinta(volumeLitri) {

@@ -8,6 +8,11 @@
 </header>
 <div id="news-feed" class="news-feed" tabindex="0" role="region" aria-label="Aggiornamenti recenti: scorri per leggere le altre notizie">
 <article class="news-item">
+<time datetime="2026-12-27T19:42:32+01:00">27/12/2026 · 19:42</time>
+<h3><a href="laboratori/pressione.qmd">Pressione · Frecce e pedane trascinabili</a></h3>
+<p>Le simulazioni mostrano i vettori di pressione e forza, comprendono vasche fino a 100 m e permettono di spostare le pedane dal disegno.</p>
+</article>
+<article class="news-item">
 <time datetime="2026-12-27T18:59:43+01:00">27/12/2026 · 18:59</time>
 <h3><a href="laboratori/pressione.qmd">Fisica · Pressione e galleggiamento</a></h3>
 <p>In Laboratorio → Altro trovi sei simulazioni con esercizi su pressione, pedane idrauliche e spinta di Archimede.</p>

@@ -20,6 +20,8 @@ $$p = p_0 + \rho g h.$$
 
 Usiamo acqua con densità $\rho = 1000$ kg/m³ e $g = 9{,}81$ m/s². Scendendo di un metro, la pressione aumenta di $9{,}81$ kPa. La **pressione assoluta** comprende anche l’effetto dell’aria sulla superficie. Sottraendo la pressione atmosferica si ottiene la pressione relativa a quell’atmosfera.
 
+Il selettore **Frecce** alterna pressioni (kPa) e forze (N). Le frecce indicano direzione e verso. I riquadri mostrano i valori da confrontare. La profondità della piscina si può regolare fino a **100 m**. La scala verticale si adatta alla profondità, mentre quella orizzontale rappresenta la larghezza della vasca o le dimensioni relative delle pedane.
+
 ## 1. Vasca aperta {#vasca-aperta}
 
 Muovi la sonda lungo la verticale, poi spostala orizzontalmente alla stessa quota. La pressione dipende dalla profondità, mentre la forza di compressione su una piccola faccia piana dipende anche dalla sua area.
@@ -28,7 +30,7 @@ Muovi la sonda lungo la verticale, poi spostala orizzontalmente alla stessa quot
 <div class="pressure-lab" data-pressione-lab="1"></div>
 ```
 
-Il valore $F=pS$ riguarda **una sola faccia**, sulla quale si assume pressione uniforme. La forza risultante sull’intero oggetto si ricava considerando tutte le sue superfici. Attiva «Mostra la spinta di Archimede» per vedere la spinta verso l’alto. Il volume immerso è regolabile indipendentemente dall’area della faccia e dal livello dell’acqua. Lo stesso controllo è disponibile nelle altre vasche.
+Il valore $F=pS$ riguarda **la faccia superiore** dell’oggetto sonda, alla stessa quota del punto scelto. L’ingrandimento mostra un prisma con faccia quadrata di lato $\sqrt{S}$ e altezza $V/S$. L’oggetto è rappresentato a parte per leggere le frecce e le dimensioni anche quando la vasca è molto profonda. Il volume immerso regola la geometria e la spinta di Archimede. La pressione alla sonda e la forza sulla faccia dipendono rispettivamente dalla quota e dall’area, anche quando si cambia il volume.
 
 **Prova.** A 2 m sotto la superficie, qual è la pressione assoluta? Quanto vale la forza sulla faccia se l’area è di 100 cm²?
 
@@ -85,7 +87,7 @@ L’acqua è considerata incomprimibile. Se una pedana si abbassa, il volume che
 
 $$S_A\Delta h_A+S_B\Delta h_B=0.$$
 
-A parità di volume spostato, **la pedana più piccola percorre la distanza maggiore**. Cambiando le quote cambia anche il contributo idrostatico fra le due pedane.
+A parità di volume spostato, **la pedana più piccola percorre la distanza maggiore**. Cambiando le quote cambia anche il contributo idrostatico fra le due pedane. Trascina una pedana nella figura oppure usa i due cursori sotto il disegno. Nelle vasche più profonde, l’opzione «Ingrandisci la zona delle pedane» aiuta a vedere gli spostamenti. Il modello limita il dislivello tra le pedane a 7,5 m per mantenere la pressione assoluta positiva nell’intervallo di pressioni esterne simulato.
 
 ```{=html}
 <div class="pressure-lab" data-pressione-lab="4"></div>
@@ -123,7 +125,7 @@ L’acqua esercita una pressione maggiore sulle parti più profonde dell’ogget
 
 $$F_A=\rho g V_\mathrm{immerso}.$$
 
-Regola il peso, il volume e la profondità della faccia inferiore. L’oggetto simulato ha sezione costante lungo un’altezza di 0,50 m: quando emerge, il volume immerso diminuisce. Puoi osservare la forza in una posizione scelta e poi premere «Lascia libero».
+Regola il peso, il volume e la profondità della faccia inferiore. L’oggetto ha una sezione quadrata e un’altezza di 0,50 m. Variando il volume cambia la larghezza del corpo. L’ingrandimento conserva queste proporzioni e mostra le forze o le frecce della pressione dell’acqua rispetto all’aria. Quando l’oggetto emerge, il volume immerso diminuisce. Modifica la profondità e premi «Lascia libero» per osservarne il movimento.
 
 ```{=html}
 <div class="pressure-lab" data-pressione-lab="6"></div>

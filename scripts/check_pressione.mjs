@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {
-  atmosfera, pressione, spostamenti, forzePedana, forzaSuSuperficie, spinta, immersione
+  atmosfera, pressione, spostamenti, forzePedana, forzaSuSuperficie, dimensioniPrisma, spinta, immersione
 } from "../assets/pressione/modello.mjs";
 
 function quasi(a, b) {
@@ -25,6 +25,14 @@ for (const [areaA, areaB] of [[100, 300], [300, 100], [100, 100]]) {
   }
 }
 quasi(spostamenti(2, 100, 300, -0.15).b, 0.05);
+quasi(pressione(atmosfera, 0, 100, 0, -100).idrostatica, 981);
+const movimentoProfondo = spostamenti(100, 20, 600, 100);
+quasi(movimentoProfondo.a - movimentoProfondo.b, 7.5);
+assert.ok(pressione(80, 0, 600, movimentoProfondo.b, movimentoProfondo.a).assoluta > 0);
+const prisma = dimensioniPrisma(100, 2);
+quasi(prisma.lato, 0.1);
+quasi(prisma.altezza, 0.2);
+quasi(dimensioniPrisma(100, 4).altezza, 0.4);
 
 quasi(spinta(2), 19.62);
 const parziale = immersione(2, 9.81, 0.25, 2.5);

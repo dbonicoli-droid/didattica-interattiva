@@ -994,8 +994,7 @@ main.content .news-item h3 { margin-block: var(--bool-gap); font-size: var(--new
   --pl-corpo: #88542e;
   --pl-enfasi: #9edff3;
 }
-.pl-strumento, .pl-impostazioni { padding: var(--pl-padding); }
-.pl-impostazioni { border-top: 1px solid var(--bordo-forte); }
+.pl-strumento { padding: var(--pl-padding); }
 main.content .pressure-lab .pl-strumento .pl-svg {
   display: block;
   width: 100%;
@@ -1003,18 +1002,17 @@ main.content .pressure-lab .pl-strumento .pl-svg {
   border-radius: var(--pl-radius);
 }
 .pl-svg-sonda { cursor: crosshair; }
+.pl-svg-sonda > svg { overflow: hidden; }
+.pl-pedana-presa { fill: transparent; cursor: ns-resize; touch-action: none; }
 .pl-acqua { fill: var(--pl-acqua); }
 .pl-parete, .pl-riferimento, .pl-freccia { fill: none; stroke-linejoin: round; }
 .pl-parete { stroke: var(--testo); stroke-width: 2.5; }
 .pl-riferimento { stroke: var(--testo-tenue); stroke-width: 1; stroke-dasharray: 6 6; }
 .pl-pedana { fill: var(--testo-tenue); }
-.pl-peso { fill: var(--pl-carico); }
 .pl-sonda { fill: var(--sfondo); stroke: var(--pl-enfasi); stroke-width: 3; }
 .pl-corpo { fill: var(--pl-corpo); stroke: var(--pl-carico); stroke-width: 2.5; }
-.pl-freccia { stroke-width: 3; stroke-linecap: round; }
+.pl-freccia { stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 .pl-freccia.pl-netto { stroke: var(--pl-enfasi); }
-.pl-freccia.pl-spinta { stroke: var(--pl-spinta); }
-.pl-freccia.pl-peso-vettore { stroke: var(--pl-carico); }
 .pl-etichetta {
   fill: var(--testo);
   font-family: inherit;
@@ -1025,8 +1023,8 @@ main.content .pressure-lab .pl-strumento .pl-svg {
   stroke-width: 3;
   stroke-linejoin: round;
 }
-.pl-etichetta.pl-spinta { fill: var(--pl-spinta); }
-.pl-etichetta.pl-peso-vettore { fill: var(--pl-carico); }
+.pl-etichetta.pl-idrostatica { fill: var(--pl-idrostatica); }
+.pl-asse { fill: var(--testo-tenue); font-weight: 500; }
 .pl-aria { color: var(--pl-aria); }
 .pl-carico { color: var(--pl-carico); }
 .pl-idrostatica { color: var(--pl-idrostatica); }
@@ -1036,9 +1034,9 @@ main.content .pressure-lab .pl-strumento .pl-svg {
 .pl-risultati, .pl-controlli { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pl-gap); }
 .pl-risultati + .pl-risultati { margin-top: var(--pl-gap); }
 .pl-risultati > div { background: var(--evidenza); padding: var(--pl-padding); border-radius: var(--pl-radius); }
-.pl-risultati h4 { margin: 0 0 .45rem; }
-.pl-risultati dl, .pl-risultati dd, .pl-risultati p { margin: 0; }
-.pl-risultati dl > div {
+.pressure-lab h4 { margin: 0 0 .45rem; }
+.pressure-lab dl, .pressure-lab dd, .pl-risultati p { margin: 0; }
+.pressure-lab dl > div {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: .45rem;
@@ -1046,11 +1044,50 @@ main.content .pressure-lab .pl-strumento .pl-svg {
   padding-block: .2rem;
   font-size: var(--pl-testo-piccolo);
 }
-.pl-risultati dd { text-align: right; font-weight: 650; max-width: 16ch; }
-.pl-risultati dt { font-weight: inherit; }
+.pressure-lab dd { text-align: right; font-weight: 650; }
+.pressure-lab dt { font-weight: inherit; }
 .pl-risultati [data-stato]:not(:empty) { margin-top: .5rem; color: var(--pl-enfasi); font-weight: 600; }
-.pl-impostazioni fieldset { margin-bottom: var(--pl-gap); min-width: 0; }
-.pl-impostazioni legend { font-size: 1rem; font-weight: 700; }
+.pl-sezione {
+  min-width: 0;
+  margin: var(--pl-gap) 0;
+  padding: .5rem var(--pl-padding) var(--pl-padding);
+  border: 1px solid var(--bordo-forte);
+  border-radius: var(--pl-radius);
+}
+.pl-sezione legend {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding-inline: .35rem;
+  color: var(--titolo);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.pl-gruppi { align-items: start; }
+.pl-gruppi > .pl-sezione { margin-top: 0; }
+.pl-sezione dl { margin-top: .55rem; }
+.pl-scheda { min-width: 0; }
+.pl-scheda > .pl-controllo + .pl-controllo { margin-top: .55rem; }
+.pl-vista-doppia { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: var(--pl-gap); align-items: start; }
+.pl-vista-doppia:has(.pl-svg-dettaglio[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.pl-controlli > :only-child { grid-column: 1 / -1; }
+.pl-barra, .pl-legenda, .pl-sintesi { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; }
+.pl-barra { margin-bottom: .6rem; }
+.pl-controlli-figura { padding-block: .45rem .2rem; }
+.pl-controlli-figura .pl-azioni { margin-block: .65rem; }
+.pl-legenda { margin: 0 0 .35rem; font-size: var(--pl-testo-piccolo); font-weight: 650; }
+.pl-legenda span::before { content: "➝ "; }
+.pl-sintesi { margin: .55rem 0; padding: 0; list-style: none; }
+.pl-sintesi li {
+  padding: .25rem .55rem;
+  border-radius: .35rem;
+  background: var(--evidenza);
+  font-size: var(--pl-testo-piccolo);
+}
+.pl-sintesi strong { color: var(--pl-enfasi); margin-inline-start: .2rem; }
+.pl-controlli-figura .pl-sezione { margin: .45rem 0; }
+.pl-controlli-figura .pl-istruzione { margin-bottom: 0; }
+.pl-svg-dettaglio { max-width: 23rem; justify-self: center; }
 .pl-controllo { min-width: 0; }
 .pl-nome-campo { display: block; font-size: var(--pl-testo-piccolo); font-weight: 650; }
 .pl-nome-campo small { font-size: inherit; color: var(--testo-tenue); }
@@ -1067,7 +1104,7 @@ main.content .pressure-lab .pl-strumento .pl-svg {
 }
 .pl-scelta { display: flex; align-items: center; gap: .45rem; font-size: var(--pl-testo-piccolo); }
 .pl-scelta select { width: auto; }
-.pl-colonna { display: grid; gap: .55rem; }
+.pl-colonna { display: grid; gap: .55rem; margin-top: .55rem; }
 .pl-azioni { display: flex; flex-wrap: wrap; gap: .55rem; }
 .pl-azioni + .pl-azioni { margin-top: var(--pl-gap); }
 .pl-pulsante {
@@ -1084,5 +1121,7 @@ main.content .pressure-lab .pl-strumento .pl-svg {
 .pressure-lab [hidden] { display: none; }
 @media (max-width: 590px) {
   .pressure-lab { --pl-padding: .55rem; --pl-gap: .6rem; --pl-svg-testo: 24px; }
-  .pl-risultati, .pl-controlli { grid-template-columns: minmax(0, 1fr); }
+  .pl-risultati, .pl-controlli, .pl-vista-doppia { grid-template-columns: minmax(0, 1fr); }
+  .pl-vista-doppia .pl-svg-dettaglio { max-width: 13rem; }
 }
+.pressure-lab .pl-svg-dettaglio .pl-etichetta { font-size: 14px; }
