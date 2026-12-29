@@ -1,78 +1,32 @@
 ---
 sidebar: risorse
 title: "Laboratorio"
-description: "Esperimenti interattivi e attività guidate per collegare modelli, circuiti e misure."
+description: "Simulazioni ed esercitazioni per argomento."
 toc: false
 ---
 
-Il laboratorio raccoglie **simulazioni, esperimenti interattivi e attività guidate** per mettere alla prova ciò che studi nei percorsi di elettronica, elettrotecnica e automazione.
+::: {#risorse-disponibili .indice-laboratorio}
 
-Ogni risorsa presenta il sistema da esplorare, il modello che lo descrive e alcune domande per guidare il lavoro. Parti da una previsione, modifica i parametri, osserva i risultati e prova a spiegarli usando le formule e le unità di misura.
+## Circuiti e segnali {#circuiti-e-segnali}
 
-## Risorse disponibili
+- [**Resistori in serie e in parallelo**](resistori.qmd) — Legge di Ohm, tensioni e correnti.
+- [**Due partitori in cascata**](partitori-cascata.qmd) — Effetto di carico fra i partitori.
+- [**Circuito RC**](rc.qmd) — Carica del condensatore e costante di tempo.
+- [**Cisterna elettrica**](cisterna.qmd) — Riempimento e prelievo con un condensatore.
+- [**Sinusoidi**](sinusoidi.qmd) — Ampiezza, frequenza, fase e somma di due segnali.
 
-### [Logica booleana e mappe di Karnaugh](logica-booleana.qmd)
+## Logica e comandi {#logica-e-comandi}
 
-Costruisci una funzione partendo da tutti 0 o da tutti 1, modifica una tabella oppure scrivi un’espressione. Segui i termini per passi, confronta forme canoniche e semplificate e raggruppa le celle della mappa automaticamente o a mano, anche con indifferenze X. Da due a quattro variabili.
+- [**Logica booleana e mappe di Karnaugh**](logica-booleana.qmd) — Tabelle di verità e minimizzazione.
+- [**Punto luce comandato da tre punti**](luce-tre-punti.qmd) — Deviatori, invertitore e relè passo-passo.
 
-[Apri il laboratorio di logica →](logica-booleana.qmd){.btn .btn-primary}
+## Altro · Matematica e fisica {#altro}
 
-### [Circuito RC — Due circuiti a confronto](rc.qmd)
+- [**Funzioni matematiche**](funzioni-matematiche.qmd) — Grafici regolabili e studi di funzione.
+- [**Pressione e galleggiamento**](pressione.qmd) — Vasche, pedane idrauliche e spinta di Archimede.
 
-Esplora la **carica del condensatore** e il significato della **costante di tempo**. Confronta due circuiti, modifica resistenza e capacità e misura la tensione sul grafico.
+:::
 
-La risorsa comprende schemi elettrici, spiegazione del modello, un'app interattiva utilizzabile anche offline e attività guidate.
-
-[Apri il circuito RC →](rc.qmd){.btn .btn-primary}
-
-### [Sinusoidi: confronto, somma e differenza](sinusoidi.qmd)
-
-Regola ampiezza, frequenza e fase di due sinusoidi. Confronta somma e differenza, esplora i battimenti e i preset delle forniture domestiche italiana e statunitense. Esporta il grafico con i parametri impostati.
-
-[Apri il laboratorio delle sinusoidi →](sinusoidi.qmd){.btn .btn-primary}
-
-### [Resistori: serie e parallelo](resistori.qmd)
-
-Parti da un generatore di tensione e un solo resistore per esplorare la legge di Ohm, poi confronta tensioni e correnti nei circuiti serie e parallelo. Scegli un generatore ideale di tensione o di corrente, modifica le resistenze e osserva i valori direttamente sui circuiti.
-
-[Apri il laboratorio dei resistori](resistori.qmd){.btn .btn-primary}
-
-### [Due partitori in cascata](partitori-cascata.qmd)
-
-Prevedi e misura il comportamento di due partitori, prima separati e poi collegati. Confronta i casi 220 Ω → 22 kΩ e 22 kΩ → 220 Ω, oppure regola tutte e quattro le resistenze.
-
-[Apri l’esercitazione sui partitori →](partitori-cascata.qmd){.btn .btn-primary}
-
-### [Un punto luce comandato da tre punti](luce-tre-punti.qmd)
-
-Confronta due deviatori con un invertitore e tre pulsanti con un relè passo-passo. Aziona i comandi, segui i contatti e distingui il percorso elettrico dalla memoria del relè. Due app indipendenti, disponibili anche come HTML autonomi.
-
-[Apri l’esercitazione sul punto luce →](luce-tre-punti.qmd){.btn .btn-primary}
-
-### [Cisterna elettrica: carica e prelievo](cisterna.qmd)
-
-Usa un condensatore come cisterna: aziona due interruttori manuali per carica e prelievo, osserva livello, correnti e grafico con alimentazione regolabile, inizialmente a 5 V. Le soglie del 10% e del 90% dell’alimentazione sono riferimenti visivi; il comando automatico sarà affrontato in seguito.
-
-[Apri il laboratorio della cisterna →](cisterna.qmd){.btn .btn-primary}
-
-### [Funzioni matematiche](funzioni-matematiche.qmd)
-
-Sei app per seno, coseno, tangente, esponenziale, logaritmo e parabola con radici regolabili; cinque studi di funzione per la quinta, con parametri regolabili, grafici, derivate, dominio, segno, estremi, flessi, limiti e asintoti. In fondo, una funzione libera da tastiera per esplorazioni numeriche.
-
-[Apri il laboratorio delle funzioni →](funzioni-matematiche.qmd){.btn .btn-primary}
-
-L'indice si arricchirà di nuove risorse durante lo sviluppo dei moduli didattici.
-
-## Altro {#altro}
-
-### [Fisica · Pressione e galleggiamento](pressione.qmd)
-
-Misura la pressione in una vasca, confronta le forze su due pedane idrauliche e osserva che cosa succede quando lasci libero un oggetto immerso. La pagina comprende sei simulazioni e altrettanti esercizi con soluzione.
-
-[Apri il laboratorio sulla pressione](pressione.qmd){.btn .btn-primary}
-
-## Componenti: risorse comuni ai percorsi
-
-Prima o durante un esperimento puoi consultare le pagine di [resistore](../risorse/componenti/resistore.qmd), [condensatore](../risorse/componenti/condensatore.qmd), [induttore](../risorse/componenti/induttore.qmd), [diodo](../risorse/componenti/diodo.qmd) e [transistor](../risorse/componenti/transistor.qmd).
-
-[Esplora i componenti e i livelli di approfondimento →](../risorse/componenti/index.qmd)
+::: {#componenti-risorse-comuni-ai-percorsi}
+Consulta anche le [schede dei componenti](../risorse/componenti/index.qmd).
+:::

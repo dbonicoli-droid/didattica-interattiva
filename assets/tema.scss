@@ -122,6 +122,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   outline: 3px solid var(--fuoco); outline-offset: 3px; border-radius: 3px;
 }
 
+.indice-laboratorio {
+  --spazio-argomenti: 1.25rem;
+  --spazio-voci: .3rem;
+  --rientro-elenco: 1.25rem;
+  --interlinea-voci: 1.4;
+}
+.indice-laboratorio h2 { margin-top: var(--spazio-argomenti); }
+.indice-laboratorio ul { padding-inline-start: var(--rientro-elenco); }
+.indice-laboratorio li { line-height: var(--interlinea-voci); }
+.indice-laboratorio li + li { margin-top: var(--spazio-voci); }
+
 /* Le tabelle sono blocchi di dati, non testo in corsa: staccate dal
    paragrafo da margini ampi, un contorno e un'intestazione piena. */
 main.content table {
